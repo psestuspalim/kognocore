@@ -911,13 +911,40 @@ const mockClient = {
         },
         update: async (id, data) => {
           const items = getItems(entityName);
-          let index = items.findIndex(item => item.id === id);
+          let index = items.findIndex(item => String(item.id) === String(id));
+          const config = REMOTE_ENTITIES[entityName] || (CATALOG_ENTITIES.includes(entityName) ? { offline: false } : null);
+
           // Recover an attempt that only has a saved quiz session, for example
           // after an older client failed while creating its identity record.
           if (index === -1 && entityName === 'QuizAttempt' && data.quiz_id && (data.learner_id || data.user_email)) {
             items.push({ id, created_date: new Date().toISOString() });
             index = items.length - 1;
           }
+
+          // When localStorage is full (e.g. >5MB of quizzes), a remote item may not be in
+          // the local cache. Resolve it from remote or update directly on the server instead
+          // of throwing "Item not found".
+          if (index === -1 && config) {
+            let baseItem = null;
+            if (CATALOG_ENTITIES.includes(entityName)) {
+              try {
+                const remoteCatalog = await requestJson(`/api/catalog?kind=${encodeURIComponent(entityName)}`);
+                const list = Array.isArray(remoteCatalog?.items) ? remoteCatalog.items : [];
+                baseItem = list.find(item => String(item.id) === String(id)) || null;
+              } catch (_err) { /* fall back to direct payload */ }
+            }
+            const nextItem = cleanRemoteItem({
+              ...(baseItem || {}),
+              ...data,
+              id,
+              updated_date: new Date().toISOString()
+            });
+            const response = await persistRemoteEntity(entityName, nextItem, 'update');
+            const savedItem = response?.quiz || response?.attempt || response?.enrollment || response?.item || nextItem;
+            saveItems(entityName, [...items, savedItem]);
+            return savedItem;
+          }
+
           if (index !== -1) {
             const nextItem = cleanRemoteItem({
               ...items[index],
@@ -925,7 +952,6 @@ const mockClient = {
               id,
               updated_date: new Date().toISOString()
             });
-            const config = REMOTE_ENTITIES[entityName] || (CATALOG_ENTITIES.includes(entityName) ? { offline: false } : null);
 
             if (config) {
               // Persist the new state locally before waiting for the network. A
@@ -944,13 +970,13 @@ const mockClient = {
                   _sync_error: error.message
                 };
                 saveItems(entityName, getItems(entityName).map(item =>
-                  item.id === id && JSON.stringify(cleanRemoteItem(item)) === JSON.stringify(nextItem) ? pendingItem : item));
+                  String(item.id) === String(id) && JSON.stringify(cleanRemoteItem(item)) === JSON.stringify(nextItem) ? pendingItem : item));
                 return pendingItem;
               }
             }
 
             const latest = getItems(entityName);
-            const latestIndex = latest.findIndex(item => item.id === id);
+            const latestIndex = latest.findIndex(item => String(item.id) === String(id));
             if (latestIndex >= 0 && JSON.stringify(cleanRemoteItem(latest[latestIndex])) === JSON.stringify(nextItem)) {
               latest[latestIndex] = nextItem;
               saveItems(entityName, latest);
@@ -962,9 +988,9 @@ const mockClient = {
         delete: async (id) => {
           let items = getItems(entityName);
           const initialLength = items.length;
-          items = items.filter(item => item.id !== id);
-          if (items.length !== initialLength) {
-            const config = REMOTE_ENTITIES[entityName] || (CATALOG_ENTITIES.includes(entityName) ? { offline: false } : null);
+          items = items.filter(item => String(item.id) !== String(id));
+          const config = REMOTE_ENTITIES[entityName] || (CATALOG_ENTITIES.includes(entityName) ? { offline: false } : null);
+          if (items.length !== initialLength || config) {
             if (config) {
               try {
                 await deleteRemoteEntity(entityName, id);
@@ -974,7 +1000,7 @@ const mockClient = {
               }
             }
 
-            saveItems(entityName, items);
+            if (items.length !== initialLength) saveItems(entityName, items);
             return { success: true };
           }
           throw new Error('Item not found');

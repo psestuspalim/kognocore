@@ -1,6 +1,7 @@
 import { correctAnswerText, answerOutcome } from '@/lib/answer-report';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { client, approveStudentAnswer, reassignQuizAttempt } from '@/api/client';
+import { useAuth } from '@/lib/AuthContext';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,11 +9,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { Search, TrendingUp, AlertCircle, Calendar, Trash2, Eye, ChevronDown, ChevronUp, FileDown, ArrowLeft, LayoutDashboard, ArrowRightLeft } from 'lucide-react';
+import { Search, TrendingUp, AlertCircle, Calendar, Trash2, Eye, ChevronDown, ChevronUp, FileDown, ArrowRightLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
-import { Link, useSearchParams } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
+import { useSearchParams } from 'react-router-dom';
+import AdminShell from '@/components/admin/AdminShell';
+import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import MathText from '../components/quiz/MathText';
 import { fromCompactFormat, isCompactFormat } from '../components/utils/quizFormats';
 import AttemptDetailModal from '../components/admin/AttemptDetailModal';
@@ -22,10 +24,22 @@ import AttemptQuizReviewer from '../components/quiz/AttemptQuizReviewer';
 import { normalizeQuizQuestion } from '@/lib/quiz-normalization';
 import { buildStudentDirectory, attemptActivityTimestamp, activityTimestamp, isInternalStudentEmail } from '@/lib/student-activity';
 
+const safeFormatDate = (value, pattern = 'dd/MM/yyyy HH:mm') => {
+  const ts = activityTimestamp(value);
+  if (!ts) return 'Sin fecha';
+  try {
+    return format(new Date(ts), pattern);
+  } catch {
+    return 'Sin fecha';
+  }
+};
+
 export default function AdminProgress() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [searchTerm, setSearchTerm] = useState('');
   const [showPendingStudents, setShowPendingStudents] = useState(false);
-  const [selectedStudent, setSelectedStudent] = useState(null);
+  const [selectedStudentKey, setSelectedStudentKey] = useState(null);
   const [selectedAttempt, setSelectedAttempt] = useState(null);
   const [reviewQuizAttempt, setReviewQuizAttempt] = useState(null);
   const [reassignTarget, setReassignTarget] = useState(null);
@@ -43,7 +57,6 @@ export default function AdminProgress() {
     }),
     onSuccess: (attempt) => {
       queryClient.setQueryData(['quiz-attempts'], (previous = []) => previous.map(item => item.id === attempt.id ? attempt : item));
-      setSelectedStudent(null);
       setSelectedAttempt(null);
       queryClient.invalidateQueries({ queryKey: ['quiz-attempts'] });
       toast.success(`Respuesta validada. Calificación: ${attempt.score}/${attempt.total_questions}`);
@@ -54,12 +67,15 @@ export default function AdminProgress() {
   const { data: attempts = [], isLoading: attemptsLoading, isError: attemptsError } = useQuery({
     queryKey: ['quiz-attempts'],
     queryFn: () => client.entities.QuizAttempt.list('-created_date', 2000),
+    enabled: isAdmin,
+    retry: 1,
   });
 
   const deleteAttemptMutation = useMutation({
     mutationFn: (id) => client.entities.QuizAttempt.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries(['quiz-attempts']);
+      queryClient.invalidateQueries({ queryKey: ['quiz-attempts'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-home-attempts'] });
       toast.success('Intento eliminado');
       setSelectedAttempt(null);
     },
@@ -82,24 +98,37 @@ export default function AdminProgress() {
   const { data: quizzes = [], isLoading: quizzesLoading, isError: quizzesError } = useQuery({
     queryKey: ['quizzes'],
     queryFn: () => client.entities.Quiz.list(),
+    enabled: isAdmin,
+    retry: 1,
   });
 
   const { data: subjects = [], isLoading: subjectsLoading, isError: subjectsError } = useQuery({
     queryKey: ['subjects'],
     queryFn: () => client.entities.Subject.list(),
+    enabled: isAdmin,
+    retry: 1,
   });
 
   const { data: users = [], isLoading: usersLoading, isError: usersError } = useQuery({
     queryKey: ['all-users'],
     queryFn: () => client.entities.User.list('-created_date', 1000),
+    enabled: isAdmin,
+    retry: 1,
   });
 
   const { data: enrollments = [], isLoading: enrollmentsLoading, isError: enrollmentsError } = useQuery({
     queryKey: ['admin-progress-enrollments'],
     queryFn: () => client.entities.CourseEnrollment.list(),
+    enabled: isAdmin,
+    retry: 1,
   });
 
-  const allStudents = buildStudentDirectory(users, enrollments, attempts);
+  const allStudents = useMemo(() => buildStudentDirectory(users, enrollments, attempts), [users, enrollments, attempts]);
+  const selectedStudent = useMemo(
+    () => (selectedStudentKey ? allStudents.find(student => student.key === selectedStudentKey) || null : null),
+    [allStudents, selectedStudentKey]
+  );
+  const setSelectedStudent = (student) => setSelectedStudentKey(student ? student.key : null);
   const directoryLoading = attemptsLoading || usersLoading || enrollmentsLoading;
   const directoryError = attemptsError || usersError || enrollmentsError;
   const pendingStudentsCount = allStudents.filter(student => !student.hasUsed).length;
@@ -286,97 +315,207 @@ export default function AdminProgress() {
   const openPrintWindow = (title, bodyHtml) => {
     const htmlContent = `
       <!DOCTYPE html>
-      <html>
+      <html lang="es">
       <head>
         <meta charset="utf-8">
-        <title>${title}</title>
+        <title>${escapeHtml(title)}</title>
         <style>
-          body { font-family: Arial, sans-serif; padding: 30px; max-width: 920px; margin: 0 auto; color: #111827; }
-          h1 { color: #0f172a; margin-bottom: 8px; }
-          h2 { color: #1e293b; margin-top: 24px; margin-bottom: 8px; }
-          .meta { color: #475569; margin-bottom: 20px; }
-          .summary { display: flex; gap: 16px; margin-bottom: 20px; }
-          .kpi { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; min-width: 140px; }
-          .kpi strong { font-size: 20px; color: #0f172a; display: block; }
-          .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-bottom: 10px; page-break-inside: avoid; }
-          .ok { border-left: 4px solid #16a34a; background: #f0fdf4; }
-          .ko { border-left: 4px solid #dc2626; background: #fef2f2; }
-          .qa { margin-top: 8px; font-size: 14px; color: #334155; }
-          .muted { color: #64748b; font-size: 12px; }
-          .opts { margin-top: 8px; display: grid; gap: 6px; }
-          .opt { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: start; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; background: #ffffff; }
-          .opt.correct { border-color: #86efac; background: #f0fdf4; }
-          .opt.selected { border-color: #fca5a5; background: #fef2f2; }
-          .opt.selected-correct { border-color: #34d399; background: #ecfdf5; }
-          .opt-letter { color: #475569; font-weight: 700; }
-          .opt-text { color: #0f172a; }
-          .opt-tags { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-          .tag { border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
-          .tag-selected { background: #fee2e2; color: #991b1b; }
-          .tag-correct { background: #dcfce7; color: #166534; }
-          .footer { margin-top: 26px; color: #94a3b8; font-size: 12px; text-align: center; }
-          @media print { body { padding: 12px; } }
+          @page { size: letter; margin: 14mm; }
+          * { box-sizing: border-box; }
+          body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #0f172a;
+            background: #ffffff;
+            margin: 0 auto;
+            padding: 24px;
+            max-width: 820px;
+            font-size: 13px;
+            line-height: 1.5;
+          }
+          .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+          }
+          .toolbar button {
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+          }
+          .header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+          }
+          .brand { font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; }
+          h1 { margin: 4px 0 0; font-size: 22px; color: #0f172a; line-height: 1.2; }
+          .meta { color: #475569; margin: 6px 0 0; font-size: 12px; }
+          h2 {
+            font-size: 15px;
+            color: #0f172a;
+            margin: 22px 0 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #cbd5e1;
+            page-break-after: avoid;
+          }
+          .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+          }
+          .kpi {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: #f8fafc;
+          }
+          .kpi span { display: block; font-size: 11px; color: #475569; }
+          .kpi strong { display: block; font-size: 20px; color: #0f172a; margin-top: 2px; font-variant-numeric: tabular-nums; }
+          .kpi.good strong { color: #15803d; }
+          .kpi.bad strong { color: #b91c1c; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px; }
+          th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+          th { background: #f1f5f9; color: #334155; font-weight: 700; }
+          td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+          .pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+          }
+          .pill.good { background: #dcfce7; color: #166534; }
+          .pill.mid { background: #fef3c7; color: #92400e; }
+          .pill.bad { background: #fee2e2; color: #991b1b; }
+          .q-item {
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #dc2626;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
+          .q-item.ok { border-left-color: #16a34a; }
+          .q-head { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: #64748b; margin-bottom: 4px; }
+          .q-stem { font-weight: 600; color: #0f172a; margin-bottom: 6px; }
+          .q-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; margin-top: 4px; }
+          .q-ans > div { background: #f8fafc; border-radius: 4px; padding: 5px 8px; }
+          .q-ans .wrong { background: #fef2f2; color: #991b1b; }
+          .q-ans .right { background: #f0fdf4; color: #166534; }
+          .q-exp { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e2e8f0; font-size: 11.5px; color: #334155; }
+          .muted { color: #64748b; font-size: 11.5px; }
+          .footer { margin-top: 24px; padding-top: 8px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 11px; text-align: center; }
+          @media print {
+            body { padding: 0; max-width: none; }
+            .no-print { display: none !important; }
+          }
         </style>
       </head>
-      <body>${bodyHtml}</body>
+      <body>
+        <div class="toolbar no-print">
+          <span style="font-weight:600;color:#334155;">Vista previa del reporte</span>
+          <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+        </div>
+        ${bodyHtml}
+      </body>
       </html>
     `;
 
     const printWindow = window.open('', '_blank');
     if (!printWindow) {
-      toast.error('No se pudo abrir la ventana de impresión');
+      toast.error('No se pudo abrir la ventana de impresión. Permite ventanas emergentes en tu navegador.');
       return;
     }
+    printWindow.document.open();
     printWindow.document.write(htmlContent);
     printWindow.document.close();
-    printWindow.onload = () => printWindow.print();
+    setTimeout(() => {
+      try { printWindow.focus(); printWindow.print(); } catch { /* user can click print button */ }
+    }, 250);
   };
+
+  const pillClass = (pct) => (pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad');
+
+  const renderQuestionCardHtml = (row, idx, isCorrect) => `
+    <div class="q-item ${isCorrect ? 'ok' : ''}">
+      <div class="q-head">
+        <span><strong>#${idx + 1}</strong> · ${escapeHtml(row.quizTitle || '')}</span>
+        <span>${safeFormatDate(row.attemptDate)}</span>
+      </div>
+      <div class="q-stem">${escapeHtml(row.question)}</div>
+      <div class="q-ans">
+        <div class="${isCorrect ? 'right' : 'wrong'}"><strong>Respondió:</strong> ${escapeHtml(row.selected_answer || 'Sin respuesta')}</div>
+        <div class="right"><strong>Correcta:</strong> ${escapeHtml(row.correct_answer || 'No disponible')}</div>
+      </div>
+      ${row.explanation ? `<div class="q-exp"><strong>Justificación:</strong> ${escapeHtml(row.explanation)}</div>` : ''}
+    </div>
+  `;
 
   const generateQuizPDF = (student, quizStat) => {
     const rows = quizStat.attempts.flatMap((attempt) =>
       getAttemptQuestionRows(attempt).map((row) => ({
         ...row,
+        quizTitle: quizStat.quizTitle,
         attemptDate: attempt.completed_at || attempt.created_date
       }))
     );
     const correctRows = rows.filter((r) => r.is_correct);
     const wrongRows = rows.filter((r) => !r.is_correct);
+    const pct = rows.length > 0 ? Math.round((correctRows.length / rows.length) * 100) : 0;
 
     openPrintWindow(
-      `Reporte ${quizStat.quizTitle}`,
+      `Reporte - ${quizStat.quizTitle}`,
       `
-      <h1>Reporte por Quiz</h1>
-      <p class="meta"><strong>Estudiante:</strong> ${student.username || 'Sin nombre'} · <strong>Email:</strong> ${student.email || 'N/A'} · <strong>Quiz:</strong> ${quizStat.quizTitle}</p>
-      <div class="summary">
-        <div class="kpi"><span>Total respuestas</span><strong>${rows.length}</strong></div>
-        <div class="kpi"><span>Correctas</span><strong>${correctRows.length}</strong></div>
-        <div class="kpi"><span>Incorrectas</span><strong>${wrongRows.length}</strong></div>
+      <div class="header">
+        <div>
+          <div class="brand">KOGNOCORE · REPORTE POR CUESTIONARIO</div>
+          <h1>${escapeHtml(quizStat.quizTitle)}</h1>
+          <p class="meta"><strong>Estudiante:</strong> ${escapeHtml(student.full_name || student.username || 'Sin nombre')} · <strong>Fecha:</strong> ${safeFormatDate(new Date())}</p>
+        </div>
+        <span class="pill ${pillClass(pct)}" style="font-size:15px;padding:6px 12px;">${pct}%</span>
       </div>
-      <h2>Preguntas Correctas</h2>
-      <p class="muted">Marcadas como correctas por el alumno: ${correctRows.filter(row => row.self_correction).length}. Correctas tras editar y reevaluar: ${correctRows.filter(row => row.answer_revisions?.length && !row.self_correction).length}.</p>
-      ${quizStat.attempts.some(attempt => !attempt.answer_log?.length) ? '<p class="muted">Hay intentos antiguos sin detalle de aciertos. Sus respuestas correctas no se pueden identificar y no se incluyen en este listado.</p>' : ''}
-      ${correctRows.length === 0 ? '<p class="muted">Sin respuestas correctas registradas.</p>' : correctRows.map((row, idx) => `
-        <div class="card ok">
-          <strong>${idx + 1}. ${escapeHtml(row.question)}</strong>
-          <div class="qa"><strong>Respondió:</strong> ${escapeHtml(row.selected_answer || row.correct_answer || 'No disponible en este registro')}</div>
-          <div class="qa"><strong>Respuesta correcta:</strong> ${escapeHtml(row.correct_answer || 'No disponible en este registro')}</div>
-          ${buildOutcomeHtml(row)}
-          ${buildOptionsHtml(row)}
-          <div class="muted">${format(new Date(row.attemptDate), 'dd/MM/yyyy HH:mm')}</div>
-        </div>
-      `).join('')}
-      <h2>Preguntas Incorrectas</h2>
-      ${wrongRows.length === 0 ? '<p class="muted">Sin respuestas incorrectas registradas.</p>' : wrongRows.map((row, idx) => `
-        <div class="card ko">
-          <strong>${idx + 1}. ${escapeHtml(row.question)}</strong>
-          <div class="qa"><strong>Respondió:</strong> ${escapeHtml(row.selected_answer || 'N/A')}</div>
-          <div class="qa"><strong>Respuesta correcta:</strong> ${escapeHtml(row.correct_answer || 'No disponible en este registro')}</div>
-          ${buildOutcomeHtml(row)}
-          ${buildOptionsHtml(row)}
-          <div class="muted">${format(new Date(row.attemptDate), 'dd/MM/yyyy HH:mm')}</div>
-        </div>
-      `).join('')}
-      <div class="footer">Generado automáticamente · ${format(new Date(), 'dd/MM/yyyy HH:mm')}</div>
+      <div class="kpi-grid">
+        <div class="kpi"><span>Intentos</span><strong>${quizStat.attempts.length}</strong></div>
+        <div class="kpi"><span>Respuestas</span><strong>${rows.length}</strong></div>
+        <div class="kpi good"><span>Correctas</span><strong>${correctRows.length}</strong></div>
+        <div class="kpi bad"><span>Incorrectas</span><strong>${wrongRows.length}</strong></div>
+      </div>
+      <h2>Preguntas incorrectas (${wrongRows.length})</h2>
+      ${wrongRows.length === 0 ? '<p class="muted">No hay respuestas incorrectas registradas.</p>' : wrongRows.map((row, idx) => renderQuestionCardHtml(row, idx, false)).join('')}
+      <h2>Preguntas correctas (${correctRows.length})</h2>
+      ${correctRows.length === 0 ? '<p class="muted">No hay respuestas correctas registradas.</p>' : `
+        <table>
+          <thead><tr><th style="width:36px;">#</th><th>Pregunta</th><th>Respuesta</th><th class="num">Fecha</th></tr></thead>
+          <tbody>
+            ${correctRows.map((row, idx) => `
+              <tr>
+                <td class="num">${idx + 1}</td>
+                <td>${escapeHtml(row.question)}</td>
+                <td>${escapeHtml(row.selected_answer || row.correct_answer || '—')}</td>
+                <td class="num">${safeFormatDate(row.attemptDate, 'dd/MM/yy')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `}
+      <div class="footer">Generado por Kognocore · ${safeFormatDate(new Date())}</div>
     `
     );
   };
@@ -390,51 +529,69 @@ export default function AdminProgress() {
       }))
     );
 
-    if (rows.length === 0) {
-      toast.info('Este estudiante no tiene respuestas registradas');
+    if (student.attempts.length === 0) {
+      toast.info('Este estudiante no tiene intentos registrados');
       return;
     }
 
-    const correctRows = rows.filter((r) => r.is_correct);
     const wrongRows = rows.filter((r) => !r.is_correct);
+    const overallPct = student.totalQuestions > 0 ? Math.round((student.totalCorrect / student.totalQuestions) * 100) : 0;
+    const subjectStats = getSubjectStats(student);
+    const quizStats = getQuizStats(student);
+    const displayName = student.full_name || student.username || 'Estudiante';
 
     openPrintWindow(
-      `Reporte de rendimiento ${student.username || student.email || student.learner_id}`,
+      `Rendimiento - ${displayName}`,
       `
-      <h1>Reporte de Rendimiento del Estudiante</h1>
-      <p class="meta"><strong>Estudiante:</strong> ${student.username || 'Sin nombre'} · <strong>Email:</strong> ${student.email || 'N/A'} · <strong>Learner ID:</strong> ${student.learner_id || 'N/A'}</p>
-      <div class="summary">
-        <div class="kpi"><span>Intentos</span><strong>${student.totalQuizzes}</strong></div>
-        <div class="kpi"><span>Correctas</span><strong>${correctRows.length}</strong></div>
-        <div class="kpi"><span>Incorrectas</span><strong>${wrongRows.length}</strong></div>
+      <div class="header">
+        <div>
+          <div class="brand">KOGNOCORE · REPORTE DE RENDIMIENTO</div>
+          <h1>${escapeHtml(displayName)}</h1>
+          <p class="meta">
+            ${student.username ? `<strong>Usuario:</strong> ${escapeHtml(student.username)} · ` : ''}
+            ${student.email && !isInternalStudentEmail(student.email) ? `<strong>Correo:</strong> ${escapeHtml(student.email)} · ` : ''}
+            <strong>Generado:</strong> ${safeFormatDate(new Date())}
+          </p>
+        </div>
+        <span class="pill ${pillClass(overallPct)}" style="font-size:16px;padding:6px 14px;">${overallPct}%</span>
       </div>
-      <h2>Preguntas Correctas</h2>
-      <p class="muted">Marcadas como correctas por el alumno: ${correctRows.filter(row => row.self_correction).length}. Correctas tras editar y reevaluar: ${correctRows.filter(row => row.answer_revisions?.length && !row.self_correction).length}.</p>
-      ${student.attempts.some(attempt => !attempt.answer_log?.length) ? '<p class="muted">Hay intentos antiguos sin detalle de aciertos. Sus respuestas correctas no se pueden identificar y no se incluyen en este listado.</p>' : ''}
-      ${correctRows.length === 0 ? '<p class="muted">No hay respuestas correctas registradas.</p>' : correctRows.map((row, idx) => `
-        <div class="card ok">
-          <strong>${idx + 1}. ${escapeHtml(row.question)}</strong>
-          <div class="qa"><strong>Quiz:</strong> ${escapeHtml(row.quizTitle)}</div>
-          <div class="qa"><strong>Respondió:</strong> ${escapeHtml(row.selected_answer || row.correct_answer || 'No disponible en este registro')}</div>
-          <div class="qa"><strong>Respuesta correcta:</strong> ${escapeHtml(row.correct_answer || 'No disponible en este registro')}</div>
-          ${buildOutcomeHtml(row)}
-          ${buildOptionsHtml(row)}
-          <div class="muted">${format(new Date(row.attemptDate), 'dd/MM/yyyy HH:mm')}</div>
-        </div>
-      `).join('')}
-      <h2>Preguntas Incorrectas</h2>
-      ${wrongRows.length === 0 ? '<p class="muted">No hay respuestas incorrectas registradas.</p>' : wrongRows.map((row, idx) => `
-        <div class="card ko">
-          <strong>${idx + 1}. ${escapeHtml(row.question)}</strong>
-          <div class="qa"><strong>Quiz:</strong> ${escapeHtml(row.quizTitle)}</div>
-          <div class="qa"><strong>Respondió:</strong> ${escapeHtml(row.selected_answer || 'N/A')}</div>
-          <div class="qa"><strong>Respuesta correcta:</strong> ${escapeHtml(row.correct_answer || 'No disponible en este registro')}</div>
-          ${buildOutcomeHtml(row)}
-          ${buildOptionsHtml(row)}
-          <div class="muted">${format(new Date(row.attemptDate), 'dd/MM/yyyy HH:mm')}</div>
-        </div>
-      `).join('')}
-      <div class="footer">Generado automáticamente · ${format(new Date(), 'dd/MM/yyyy HH:mm')}</div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><span>Promedio general</span><strong>${overallPct}%</strong></div>
+        <div class="kpi"><span>Intentos totales</span><strong>${student.totalQuizzes}</strong></div>
+        <div class="kpi good"><span>Aciertos totales</span><strong>${student.totalCorrect}</strong></div>
+        <div class="kpi bad"><span>Errores registrados</span><strong>${Math.max(0, student.totalQuestions - student.totalCorrect)}</strong></div>
+      </div>
+
+      <h2>Resumen por materia</h2>
+      ${subjectStats.length === 0 ? '<p class="muted">Sin datos por materia.</p>' : `
+        <table>
+          <thead><tr><th>Materia</th><th class="num">Intentos</th><th class="num">Aciertos</th><th class="num">Promedio</th></tr></thead>
+          <tbody>
+            ${subjectStats.map(s => {
+              const pct = Math.round(s.avgPercentage || 0);
+              return `<tr><td><strong>${escapeHtml(s.subjectName)}</strong></td><td class="num">${s.attempts.length}</td><td class="num">${s.totalCorrect}/${s.totalQuestions}</td><td class="num"><span class="pill ${pillClass(pct)}">${pct}%</span></td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `}
+
+      <h2>Historial de cuestionarios</h2>
+      <table>
+        <thead><tr><th>Cuestionario</th><th class="num">Intentos</th><th class="num">Mejor</th><th class="num">Promedio</th></tr></thead>
+        <tbody>
+          ${quizStats.map(q => {
+            const avg = Math.round(q.avgScore || 0);
+            const best = Math.round(q.bestScore || 0);
+            return `<tr><td>${escapeHtml(q.quizTitle)}</td><td class="num">${q.totalAttempts}</td><td class="num">${best}%</td><td class="num"><span class="pill ${pillClass(avg)}">${avg}%</span></td></tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+
+      <h2>Preguntas incorrectas para repasar (${wrongRows.length})</h2>
+      ${wrongRows.length === 0 ? '<p class="muted">No hay preguntas incorrectas registradas.</p>' : wrongRows.map((row, idx) => renderQuestionCardHtml(row, idx, false)).join('')}
+
+      <div class="footer">Reporte generado por Kognocore · ${safeFormatDate(new Date())}</div>
     `
     );
   };
@@ -493,47 +650,27 @@ export default function AdminProgress() {
 
     return Object.values(subjectStats).map(stat => ({
       ...stat,
-      avgPercentage: (stat.totalCorrect / stat.totalQuestions) * 100
+      avgPercentage: stat.totalQuestions > 0 ? (stat.totalCorrect / stat.totalQuestions) * 100 : 0
     }));
   };
 
   return (
-    <div className="min-h-dvh bg-linear-to-br from-gray-50 to-gray-100 p-3 sm:p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-6 sm:mb-8">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
-            <Link to={createPageUrl('AdminHome')}>
-              <Button variant="outline" size="sm" className="gap-2">
-                <LayoutDashboard className="w-4 h-4" />
-                Dashboard admin
-              </Button>
-            </Link>
-            <Link to={createPageUrl('Quizzes')}>
-              <Button variant="outline" size="sm" className="gap-2">
-                <ArrowLeft className="w-4 h-4" />
-                Salir de esta sección
-              </Button>
-            </Link>
+    <AdminShell>
+      <AdminPageHeader
+        icon={TrendingUp}
+        title="Progreso y respuestas"
+        subtitle="Seguimiento de rendimiento, reportes en PDF, revisión de respuestas y reasignación de intentos."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="outline" className="text-sm py-1 px-3">
+              {attempts.filter(attempt => attempt.is_completed).length} completados
+            </Badge>
+            <Badge variant="outline" className="text-sm py-1 px-3">
+              {attempts.filter(attempt => !attempt.is_completed).length} incompletos
+            </Badge>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2">
-                Progreso de Estudiantes
-              </h1>
-              <p className="text-sm sm:text-base text-gray-600">
-                Panel administrativo para seguimiento de rendimiento
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="outline" className="text-sm py-1 px-3">
-                {attempts.filter(attempt => attempt.is_completed).length} completados
-              </Badge>
-              <Badge variant="outline" className="text-sm py-1 px-3">
-                {attempts.filter(attempt => !attempt.is_completed).length} incompletos
-              </Badge>
-            </div>
-          </div>
-        </div>
+        }
+      />
 
         <Tabs value={currentTab} onValueChange={(val) => setSearchParams(prev => { const n = new URLSearchParams(prev); n.set('tab', val); return n; }, { replace: true })} className="mb-6">
           <TabsList className="h-auto flex-wrap">
@@ -1056,7 +1193,6 @@ export default function AdminProgress() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      </div>
-    </div>
+    </AdminShell>
   );
 }

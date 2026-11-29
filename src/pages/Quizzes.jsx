@@ -15,7 +15,9 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/AuthContext';
 import LogoutButton from '@/components/auth/LogoutButton';
 import { getOrCreateStudentAlias, getOrCreateLearnerId } from '@/lib/learner-id';
-import { Plus, ArrowLeft, BookOpen, FolderPlus, Folder, Upload, Video, Search, X, CheckCircle2 } from 'lucide-react';
+import { Plus, ArrowLeft, BookOpen, FolderPlus, Folder, Upload, Video, X, FolderInput, FolderTree, TrendingUp, Shield } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { contentPath, parseContentKey } from '@/lib/content-organization';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { buildContainers } from '../components/utils/contentTree';
@@ -305,6 +307,9 @@ export default function QuizzesPage() {
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [showGlobalUploaderDialog, setShowGlobalUploaderDialog] = useState(false);
   const [importDestination, setImportDestination] = useState(null);
+  const [movingQuiz, setMovingQuiz] = useState(null);
+  const [moveTargetKey, setMoveTargetKey] = useState('');
+  const [isMovingQuiz, setIsMovingQuiz] = useState(false);
 
   // Resource states
   const [showResourceEditor, setShowResourceEditor] = useState(false);
@@ -881,19 +886,48 @@ export default function QuizzesPage() {
           <button onClick={handleHome} className="font-bold text-lg tracking-tight text-slate-900 hover:text-primary transition-colors shrink-0">
             Kognocore
           </button>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          {currentUser?.username && currentUser?.role !== 'admin' && (
-            <span className="hidden max-w-36 truncate items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800 min-[390px]:inline-flex">
-              {currentUser.username}
+          {isAdmin && (
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+              <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+              Modo Admin
             </span>
           )}
-          {isAdmin && <AdminMenu />}
-          <LogoutButton />
         </div>
+        <nav aria-label={isAdmin ? 'Menú de administrador' : 'Menú de estudiante'} className="flex flex-wrap items-center gap-2 shrink-0">
+          {isAdmin ? (
+            <>
+              <Button
+                variant={explorerMode ? 'default' : 'outline'}
+                size="sm"
+                className="min-h-10 gap-1.5"
+                onClick={() => setExplorerMode((prev) => !prev)}
+              >
+                <FolderTree className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{explorerMode ? 'Ver cursos' : 'Explorador'}</span>
+              </Button>
+              <AdminMenu />
+              <LogoutButton />
+            </>
+          ) : (
+            <>
+              <Button asChild variant="outline" size="sm" className="min-h-10 gap-1.5">
+                <Link to="/Progress">
+                  <TrendingUp className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span>Mi progreso</span>
+                </Link>
+              </Button>
+              {currentUser?.username && (
+                <span className="hidden max-w-36 truncate items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800 min-[390px]:inline-flex">
+                  {currentUser.username}
+                </span>
+              )}
+              <LogoutButton />
+            </>
+          )}
+        </nav>
       </div>
       {breadcrumbs.length > 0 && <nav aria-label="Ubicación en el curso" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-3 pb-3 text-sm sm:px-6 lg:px-8">
-        <button onClick={handleHome} className="min-h-9 rounded px-1 text-slate-600 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">Mis cursos</button>
+        <button onClick={handleHome} className="min-h-9 rounded px-1 text-slate-600 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">{isAdmin ? 'Todos los cursos' : 'Mis cursos'}</button>
         {breadcrumbs.map((node, index) => <span key={node.id} className="inline-flex min-w-0 items-center gap-2">
           <span aria-hidden="true" className="text-slate-400">/</span>
           <button onClick={() => navigateToContainer(node)} aria-current={index === breadcrumbs.length - 1 ? 'page' : undefined}
@@ -1729,31 +1763,6 @@ export default function QuizzesPage() {
         <DragDropContext onDragEnd={handleDragEnd}>
           <div className={view === 'quiz' ? "h-dvh overflow-y-auto overscroll-contain" : "min-h-dvh"}>
             <div className={view === 'quiz' ? "" : "max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-8"}>
-              {catalogVisible && <section aria-label="Buscar y filtrar cuestionarios" className="mb-6 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 sm:p-5">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-semibold text-slate-900">Tu próxima práctica</p>
-                  <span className="inline-flex items-center gap-2 text-sm text-slate-600"><CheckCircle2 className="h-4 w-4 text-indigo-700" aria-hidden="true" />{scopeCompleted} de {scopeQuizzes.length} cuestionarios completados</span>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
-                  <div>
-                    <Label htmlFor="catalog-search" className="mb-1.5 block text-sm">Buscar en {breadcrumbs.at(-1)?.name || 'mis cursos'}</Label>
-                    <div className="relative"><Search className="pointer-events-none absolute left-3 top-3 h-5 w-5 text-slate-500" aria-hidden="true" />
-                      <Input id="catalog-search" type="search" value={catalogSearch} onChange={event => setCatalogSearch(event.target.value)}
-                        placeholder="Tema, cuestionario o carpeta…" className="h-11 bg-white pl-10 text-base" />
-                    </div>
-                  </div>
-                  <div><Label htmlFor="catalog-status" className="mb-1.5 block text-sm">Mi avance</Label>
-                    <select id="catalog-status" value={catalogStatus} onChange={event => setCatalogStatus(event.target.value)} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-primary">
-                      <option value="all">Todos</option><option value="not-started">Sin iniciar</option><option value="in-progress">En progreso</option><option value="completed">Completados</option>
-                    </select>
-                  </div>
-                  <div><Label htmlFor="catalog-sort" className="mb-1.5 block text-sm">Ordenar</Label>
-                    <select id="catalog-sort" value={catalogSort} onChange={event => setCatalogSort(event.target.value)} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-primary">
-                      <option value="course">Orden del curso</option><option value="title">Nombre</option><option value="newest">Más recientes</option>
-                    </select>
-                  </div>
-                </div>
-              </section>}
               {catalogVisible && catalogFiltering && <section className="space-y-4" aria-label="Resultados de cuestionarios">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h1 className="text-xl font-bold text-slate-900" aria-live="polite">{catalogResults.length} {catalogResults.length === 1 ? 'cuestionario encontrado' : 'cuestionarios encontrados'}</h1>
@@ -1825,8 +1834,14 @@ export default function QuizzesPage() {
 
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                       <div>
-                        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Mis cursos</h1>
-                        <p className="text-base text-slate-600 mt-1">Explora los temas, retoma tu avance y practica a tu ritmo.</p>
+                        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                          {isAdmin ? 'Todos los cursos' : 'Mis cursos'}
+                        </h1>
+                        <p className="text-base text-slate-600 mt-1">
+                          {isAdmin
+                            ? 'Administra cursos, materias, carpetas y cuestionarios.'
+                            : 'Explora los temas, retoma tu avance y practica a tu ritmo.'}
+                        </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {isAdmin && <Button
@@ -2263,6 +2278,7 @@ export default function QuizzesPage() {
                                       isAdmin={canEdit}
                                       onStart={handleStartQuiz}
                                       onEdit={setEditingQuiz}
+                                      onMove={(q) => { setMovingQuiz(q); setMoveTargetKey(''); }}
                                       onDelete={(id) => deleteQuizMutation.mutate(id)}
                                     />
                                   ))}
@@ -2448,6 +2464,7 @@ export default function QuizzesPage() {
                                     isAdmin={isAdmin}
                                     onStart={handleStartQuiz}
                                     onEdit={setEditingQuiz}
+                                    onMove={(q) => { setMovingQuiz(q); setMoveTargetKey(''); }}
                                     onDelete={(id) => deleteQuizMutation.mutate(id)}
                                   />
                                 </DraggableItem>
@@ -2588,6 +2605,77 @@ export default function QuizzesPage() {
             />
           )
         }
+        {/* Move Quiz to Specific Folder / Subject / Course Dialog */}
+        <Dialog open={Boolean(movingQuiz)} onOpenChange={(open) => { if (!open) { setMovingQuiz(null); setMoveTargetKey(''); } }}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                <FolderInput className="h-5 w-5 text-primary" aria-hidden="true" />
+                Mover cuestionario
+              </DialogTitle>
+            </DialogHeader>
+            {movingQuiz && (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+                  <p className="font-semibold text-slate-900">{movingQuiz.title || 'Cuestionario'}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">Elige el curso, materia o carpeta destino.</p>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="move-quiz-destination">Carpeta o destino</Label>
+                  <select
+                    id="move-quiz-destination"
+                    value={moveTargetKey}
+                    onChange={(e) => setMoveTargetKey(e.target.value)}
+                    disabled={isMovingQuiz}
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <option value="">Selecciona un destino…</option>
+                    <option value="root">Directorio general (sin carpeta)</option>
+                    {[...catalogContainers]
+                      .sort((a, b) => contentPath(a, catalogContainers).localeCompare(contentPath(b, catalogContainers), 'es', { sensitivity: 'base' }))
+                      .map((entry) => (
+                        <option key={`${entry.type}-${entry.id}`} value={`${entry.type}-${entry.id}`}>
+                          {contentPath(entry, catalogContainers)}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <Button variant="outline" disabled={isMovingQuiz} onClick={() => { setMovingQuiz(null); setMoveTargetKey(''); }}>
+                    Cancelar
+                  </Button>
+                  <Button
+                    disabled={!moveTargetKey || isMovingQuiz}
+                    onClick={async () => {
+                      setIsMovingQuiz(true);
+                      try {
+                        const target = moveTargetKey === 'root' ? { id: null, type: null } : parseContentKey(moveTargetKey);
+                        await moveItemsInBackend([{ id: movingQuiz.id, type: 'quiz' }], target.id, target.type, {
+                          updateFolder: updateFolderMutation.mutateAsync,
+                          updateSubject: updateSubjectMutation.mutateAsync,
+                          updateQuiz: updateQuizMutation.mutateAsync,
+                          containers: catalogContainers,
+                          quizzes
+                        });
+                        queryClient.invalidateQueries({ queryKey: ['quizzes'] });
+                        toast.success('Cuestionario movido correctamente');
+                        setMovingQuiz(null);
+                        setMoveTargetKey('');
+                      } catch (error) {
+                        toast.error(error?.message || 'No se pudo mover el cuestionario');
+                      } finally {
+                        setIsMovingQuiz(false);
+                      }
+                    }}
+                  >
+                    {isMovingQuiz ? 'Moviendo…' : 'Mover aquí'}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
         {/* Global Import JSON Dialog */}
         <Dialog open={showGlobalUploaderDialog} onOpenChange={setShowGlobalUploaderDialog}>
           <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
