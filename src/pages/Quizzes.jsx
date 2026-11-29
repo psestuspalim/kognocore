@@ -1278,10 +1278,12 @@ export default function QuizzesPage() {
     const isLastQuestion = currentQuestionIndex >= selectedQuiz.questions.length - 1;
     const answeredCount = currentQuestionIndex + 1;
 
-    saveActiveQuizSession({ selectedQuiz, currentQuestionIndex, score: newScore,
+    saveActiveQuizSession({
+      selectedQuiz, currentQuestionIndex, score: newScore,
       wrongAnswers: newWrongAnswers, correctAnswers: isCorrect ? [...correctAnswers, answerEntry] : correctAnswers,
       answerLog: newAnswerLog, markedQuestions, responseTimes: newResponseTimes,
-      currentAttemptId, currentSessionId, deckType }, currentUser);
+      currentAttemptId, currentSessionId, deckType
+    }, currentUser);
 
     if (currentAttemptId) {
       const attemptData = {
@@ -1325,8 +1327,8 @@ export default function QuizzesPage() {
     if (correctionLock.current) return;
     const index = Number.isInteger(answerOrIndex) ? answerOrIndex
       : Number.isInteger(answerOrIndex?.answer_index) ? answerOrIndex.answer_index
-      : answerLog.findIndex(entry => !entry.is_correct && entry.question === answerOrIndex?.question
-        && entry.selected_answer === answerOrIndex?.selected_answer);
+        : answerLog.findIndex(entry => !entry.is_correct && entry.question === answerOrIndex?.question
+          && entry.selected_answer === answerOrIndex?.selected_answer);
     if (!selectedQuiz?.questions?.[index]) throw new Error('Pregunta no disponible.');
     const corrected = selfCorrectAnswer(answerLog, index, normalizeQuizQuestion(selectedQuiz.questions[index]), inputs,
       (question, payload) => motorAnatomia.calificar(question, payload));
@@ -1344,8 +1346,10 @@ export default function QuizzesPage() {
       wrong_questions: corrected.wrongAnswers, answer_log: corrected.answerLog,
       response_times: responseTimes, is_completed: corrected.answerLog.length >= selectedQuiz.questions.length
     };
-    if (view === 'quiz') saveActiveQuizSession({ selectedQuiz, currentQuestionIndex, ...corrected,
-      markedQuestions, responseTimes, currentAttemptId, currentSessionId, deckType }, currentUser);
+    if (view === 'quiz') saveActiveQuizSession({
+      selectedQuiz, currentQuestionIndex, ...corrected,
+      markedQuestions, responseTimes, currentAttemptId, currentSessionId, deckType
+    }, currentUser);
     try {
       const saved = currentAttemptId
         ? await updateAttemptMutation.mutateAsync({ id: currentAttemptId, data })
@@ -1358,8 +1362,10 @@ export default function QuizzesPage() {
       // Preserve the correction for offline recovery, including completed attempts.
       try {
         const stored = JSON.parse(localStorage.getItem('app_quiz_attempts') || '[]');
-        const item = { ...stored.find(a => a.id === currentAttemptId), ...data, id: currentAttemptId,
-          updated_date: new Date().toISOString(), _sync_status: 'pending', _sync_operation: 'update' };
+        const item = {
+          ...stored.find(a => a.id === currentAttemptId), ...data, id: currentAttemptId,
+          updated_date: new Date().toISOString(), _sync_status: 'pending', _sync_operation: 'update'
+        };
         localStorage.setItem('app_quiz_attempts', JSON.stringify([...stored.filter(a => a.id !== currentAttemptId), item]));
         toast.info('Respuesta corregida en este dispositivo. Pendiente de sincronización.');
       } catch { toast.error('No se pudo guardar la corrección. Mantén esta página abierta.'); }
@@ -1375,8 +1381,10 @@ export default function QuizzesPage() {
       const nextIndex = currentQuestionIndex + 1;
       setCurrentQuestionIndex(nextIndex);
       setQuestionStartTime(Date.now());
-      saveActiveQuizSession({ selectedQuiz, currentQuestionIndex: nextIndex, score, wrongAnswers,
-        correctAnswers, answerLog, markedQuestions, responseTimes, currentAttemptId, currentSessionId, deckType }, currentUser);
+      saveActiveQuizSession({
+        selectedQuiz, currentQuestionIndex: nextIndex, score, wrongAnswers,
+        correctAnswers, answerLog, markedQuestions, responseTimes, currentAttemptId, currentSessionId, deckType
+      }, currentUser);
     } else {
       clearActiveQuizSession(currentUser, selectedQuiz.id);
       if (currentSessionId) client.entities.QuizSession.update(currentSessionId, { is_active: false }).catch(console.error);
@@ -1700,7 +1708,7 @@ export default function QuizzesPage() {
     buildContainers(courses, folders, subjects), quizzes.filter(q => isAdmin || !q.is_hidden));
 
   const quizProgressById = Object.fromEntries(quizzes.map(quiz => [quiz.id,
-    summarizeQuizProgress(quiz, attempts, getActiveQuizSession(currentUser, quiz.id))]));
+  summarizeQuizProgress(quiz, attempts, getActiveQuizSession(currentUser, quiz.id))]));
 
   // Auto-assign alias if missing (students get a persistent random alias)
   if (currentUser && !currentUser.username && currentUser.role !== 'admin') {
@@ -2624,20 +2632,20 @@ export default function QuizzesPage() {
                 <QuizTemplatePanel />
               </TabsContent>
               <TabsContent value="import" forceMount className="mt-4 data-[state=inactive]:hidden">
-              <FileUploader
-                onUploadSuccess={async (data) => {
-                  if (!isAdmin || !importDestination) return;
-                  const { name, ...destination } = importDestination;
-                  const payload = destination.folder_id || destination.subject_id || destination.course_id
-                    ? { ...data, ...destination }
-                    : buildQuizPayload(data);
-                  await client.entities.Quiz.create(payload);
-                  setShowGlobalUploaderDialog(false);
-                  queryClient.invalidateQueries({ queryKey: ['quizzes'] });
-                  toast.success('Cuestionario importado en ' + name);
-                }}
-                jsonOnly={true}
-              />
+                <FileUploader
+                  onUploadSuccess={async (data) => {
+                    if (!isAdmin || !importDestination) return;
+                    const { name, ...destination } = importDestination;
+                    const payload = destination.folder_id || destination.subject_id || destination.course_id
+                      ? { ...data, ...destination }
+                      : buildQuizPayload(data);
+                    await client.entities.Quiz.create(payload);
+                    setShowGlobalUploaderDialog(false);
+                    queryClient.invalidateQueries({ queryKey: ['quizzes'] });
+                    toast.success('Cuestionario importado en ' + name);
+                  }}
+                  jsonOnly={true}
+                />
               </TabsContent>
             </Tabs>
           </DialogContent>

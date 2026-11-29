@@ -173,8 +173,27 @@ const initializeStorage = () => {
     }
   }
 
-  if (!localStorage.getItem('app_resources')) {
-    localStorage.setItem('app_resources', JSON.stringify(mockResources));
+  try {
+    let storedResources = JSON.parse(localStorage.getItem('app_resources') || '[]');
+    if (!Array.isArray(storedResources)) storedResources = [];
+    let modRes = false;
+    for (const repoRes of mockResources) {
+      if (!repoRes) continue;
+      const existingIdx = storedResources.findIndex(r => r && String(r.id) === String(repoRes.id));
+      if (existingIdx < 0) {
+        storedResources.push(repoRes);
+        modRes = true;
+      } else {
+        storedResources[existingIdx] = { ...repoRes, ...storedResources[existingIdx] };
+      }
+    }
+    if (modRes || !localStorage.getItem('app_resources')) {
+      localStorage.setItem('app_resources', JSON.stringify(storedResources));
+    }
+  } catch (e) {
+    if (!localStorage.getItem('app_resources')) {
+      localStorage.setItem('app_resources', JSON.stringify(mockResources));
+    }
   }
   if (!localStorage.getItem('app_quiz_settings')) {
     localStorage.setItem('app_quiz_settings', JSON.stringify([mockQuizSettings]));

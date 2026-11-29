@@ -168,16 +168,20 @@ export default function ResourceViewer({ open, onOpenChange, resource }) {
           </div>
         );
 
-      case 'html':
+      case 'html': {
+        const isUrl = typeof resource.content === 'string' && (resource.content.startsWith('/') || resource.content.startsWith('http://') || resource.content.startsWith('https://'));
+        const targetUrl = resource.url || (isUrl ? resource.content : null);
+
         return (
           <div className="space-y-4">
-            <div className="border border-slate-200 rounded-2xl p-4 bg-white overflow-auto max-h-[70vh]">
+            <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs">
               <iframe
                 title={resource.title || "Recurso HTML"}
-                srcDoc={resource.content}
+                srcDoc={isUrl ? undefined : resource.content}
+                src={isUrl ? resource.content : undefined}
                 sandbox=""
                 referrerPolicy="no-referrer"
-                className="w-full h-[60vh] border-0"
+                className="w-full h-[70vh] border-0"
               />
             </div>
             {resource.description && (
@@ -185,8 +189,27 @@ export default function ResourceViewer({ open, onOpenChange, resource }) {
                 {resource.description}
               </p>
             )}
+            <div className="flex justify-end gap-2">
+              <a
+                href={targetUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (!targetUrl && resource.content && typeof window !== 'undefined') {
+                    e.preventDefault();
+                    const blob = new Blob([resource.content], { type: 'text/html' });
+                    const blobUrl = URL.createObjectURL(blob);
+                    window.open(blobUrl, '_blank');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors shadow-xs"
+              >
+                <span>↗</span> Abrir en pantalla completa
+              </a>
+            </div>
           </div>
         );
+      }
 
       case 'mermaid':
         return (

@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fisiología en modelos · Tubo digestivo</title><meta name="theme-color" content="#f7f5f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{
+  --paper:#f7f5f0; --card:#fffefb; --ink:#1f1d1a; --ink2:#3d3a35; --muted:#6f695f; --rule:#e2ddd2; --rule2:#cfc8ba;
+  --acc:#2f6f8f; --red:#a63d2f;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+
+/* ---- barra superior ---- */
+header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+header.top .bar{display:flex;align-items:center;gap:14px;height:52px;padding:0 22px}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand small{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:10px;letter-spacing:0}
+.spacer{flex:1}
+#menu{display:none;border:1px solid var(--rule2);background:var(--card);border-radius:6px;padding:5px 12px;font-size:13.5px}
+
+/* ---- estructura ---- */
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:calc(100vh - 52px)}
+#toc{position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;border-right:1px solid var(--rule);padding:18px 14px 40px 18px;font-size:13.5px}
+#scrim{display:none}
+@media (max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  #menu{display:inline-block}
+  #toc{position:fixed;top:52px;left:0;bottom:0;width:290px;height:auto;background:var(--paper);z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:none}
+  body.drawer #toc{transform:none;box-shadow:0 0 0 100vmax rgba(31,29,26,.25)}
+  body.drawer #scrim{display:block;position:fixed;inset:52px 0 0 0;z-index:35}
+  .brand small{display:none}
+}
+.toc-home{display:block;padding:6px 8px;border-radius:5px;font-weight:600;margin-bottom:10px}
+.toc-home.on,.toc-home:hover{background:#efebe3}
+.toc-group{margin-bottom:16px}
+.toc-cap{display:flex;gap:8px;align-items:baseline;padding:4px 8px 6px;border-bottom:1px solid var(--rule);margin-bottom:4px;font-size:12px;color:var(--muted)}
+.toc-capn{font-weight:600;font-size:12px}
+.toc-item{display:grid;grid-template-columns:24px 1fr;gap:6px;padding:5px 8px;border-radius:5px;color:var(--ink2);line-height:1.35;border-left:2px solid transparent}
+.toc-item:hover{background:#efebe3}
+.toc-item.on{background:var(--card);border-left-color:var(--acc);color:var(--ink);font-weight:600}
+.toc-num{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding-top:1px}
+
+.page{max-width:1120px;padding:28px 34px 60px}
+@media (max-width:700px){.page{padding:20px 16px 50px}}
+
+/* ---- portada ---- */
+.intro{padding:14px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.kicker{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+.intro p{max-width:640px;margin:0;color:var(--ink2);font-size:16px}
+.filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 0}
+.filters input[type=search]{flex:1;min-width:220px;max-width:420px;border:1px solid var(--rule2);background:var(--card);border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink)}
+.filters input[type=search]:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.chk{display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.chk input{accent-color:var(--ink);width:15px;height:15px}
+.count{font-size:13px;color:var(--muted)}
+.chapter{margin:26px 0 8px}
+.chhead{display:flex;justify-content:space-between;align-items:end;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--ink);border-image:linear-gradient(90deg,var(--acc) 0 72px,var(--ink) 72px) 1}
+.chnum{font-family:var(--serif);font-size:44px;line-height:.9;color:var(--acc);font-weight:500}
+.chhead h2{font-family:var(--serif);font-weight:500;font-size:23px;margin:0;line-height:1.15;letter-spacing:-.01em}
+.chhead p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.row{display:grid;grid-template-columns:64px 112px minmax(0,1fr) 64px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row:hover{background:linear-gradient(90deg,transparent,#f0ece4 12%,#f0ece4 88%,transparent)}
+.row:hover .rtitle{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rnum{font-family:var(--mono);font-size:13px;color:var(--muted);padding-left:2px}
+.rthumb{width:112px;height:52px;background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden;display:block}
+.rthumb svg{width:100%;height:100%;display:block}
+.rbody{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rtitle{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.2}
+.rq{color:var(--ink2);font-size:14px}
+.rpatho{color:var(--red);font-size:12.5px;margin-top:2px}
+.rmeta{font-size:12.5px;color:var(--muted);text-align:right;font-family:var(--mono)}
+@media (max-width:700px){.row{grid-template-columns:34px minmax(0,1fr) 46px;gap:10px}.rthumb{display:none}}
+.ptable{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+@media (max-width:800px){.ptable{grid-template-columns:1fr}}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.prow:hover .pt{text-decoration:underline;text-underline-offset:3px}
+.pt{font-weight:500}
+.pm{color:var(--muted);font-size:12.5px;text-align:right;white-space:nowrap}
+.empty{color:var(--muted);padding:20px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:720px}
+
+/* ---- modelo ---- */
+.crumbs{display:flex;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.crumbs a{text-decoration:underline;text-underline-offset:3px}
+.mhead{border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:18px}
+.mhead h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.mq{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--acc);margin:0 0 8px}
+.mdesc{margin:0;color:var(--ink2);max-width:760px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+@media (max-width:1180px){.grid2{grid-template-columns:minmax(0,1fr) 290px}}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.colmain{display:flex;flex-direction:column;gap:18px;min-width:0}
+.colside{position:sticky;top:68px;display:flex;flex-direction:column;gap:0;max-height:calc(100vh - 84px);overflow-y:auto;padding-bottom:6px}
+@media (max-width:860px){.colside{position:static;max-height:none}}
+.stage{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.stage svg.main{display:block;width:100%;height:auto;touch-action:manipulation}
+.phead{font-size:12px;font-weight:600;color:var(--muted);padding:0 2px 6px;letter-spacing:.02em}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:4px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.panel h4.psec{margin:10px 0 -4px;padding-top:10px;border-top:1px solid var(--rule);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.panel h4.psec:first-child{border-top:0;padding-top:4px}
+.ctrl{display:flex;flex-direction:column;gap:3px}
+.ctrl .lab{display:flex;justify-content:space-between;font-size:13.5px;gap:8px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--ink2);white-space:nowrap}
+.ctrl .hint{font-size:12px;color:var(--muted);line-height:1.35}
+input[type=range]{width:100%;accent-color:var(--ink);height:20px;margin:0}
+.seg{display:flex;border:1px solid var(--rule2);border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--card);padding:6px 4px;font-size:12.5px;border-right:1px solid var(--rule2)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;cursor:pointer;user-select:none}
+.tog .sw{width:34px;height:19px;border-radius:4px;background:var(--rule2);position:relative;flex:none;transition:.15s}
+.tog .sw::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:3px;background:var(--card);transition:.15s}
+.tog.on .sw{background:var(--ink)}
+.tog.on .sw::after{left:17px}
+.readouts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin-top:-2px}
+.ro{padding:7px 2px 6px;border-bottom:1px solid var(--rule)}
+.ro:nth-child(odd):not(.wide){padding-right:10px;border-right:1px solid var(--rule)}
+.ro:nth-child(even):not(.wide){padding-left:10px}
+.ro .k{font-size:11.5px;color:var(--muted);line-height:1.25}
+.ro .v{font-family:var(--mono);font-size:16px;font-weight:500;margin-top:1px}
+.ro .v small{font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.ro .v.txt{font-family:var(--sans);font-size:13.5px;line-height:1.3;font-weight:500}
+.ro.wide{grid-column:1/-1;border-right:0!important;padding-left:2px!important}
+.ro.alert .v{color:var(--red)}
+.ro.alert .k::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--rule2);background:var(--card);border-radius:6px;padding:6px 12px;font-size:13px}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.wide{width:100%;margin-top:12px}
+
+/* recorrido */
+.guide{background:var(--card);border:1px solid var(--rule);border-radius:6px}
+.ghead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.glabel{font-weight:600;font-size:13.5px}
+.gcount{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+.gsp{flex:1}
+.gbody{padding:14px 16px 6px}
+.gbody h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 6px;line-height:1.2}
+.gbody p{margin:0;color:var(--ink2);max-width:740px;font-size:15px;line-height:1.6}
+.glist{list-style:none;counter-reset:g;margin:8px 0 0;padding:6px 10px 10px;display:flex;flex-wrap:wrap;gap:4px}
+.glist li{counter-increment:g;font-size:12.5px;padding:4px 9px;border-radius:5px;cursor:pointer;color:var(--muted);border:1px solid transparent}
+.glist li::before{content:counter(g) ". ";font-family:var(--mono)}
+.glist li:hover{border-color:var(--rule2);color:var(--ink)}
+.glist li.done{color:var(--ink2)}
+.glist li.on{background:var(--ink);color:var(--paper)}
+
+/* lateral */
+.mside{display:flex;flex-direction:column}
+.box{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px 14px}
+.box h4{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.box.clin{border-left:3px solid var(--red)}
+.box.clin h4{color:var(--red)}
+.clinitem{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:9px 0}
+.clinitem:first-of-type{border-top:0}
+.clinitem b{font-size:13.5px;font-weight:600;display:block}
+.clinitem span{font-size:12.5px;color:var(--ink2);line-height:1.45;display:block;margin-top:2px}
+.clinitem:hover b,.clinitem.on b{color:var(--red)}
+.notes summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted)}
+.notes ul{margin:8px 0 2px;padding-left:16px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;border-top:1px solid var(--rule);padding-top:16px}
+.pg{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.pg:hover{border-color:var(--ink)}
+.pg small{font-size:12px;color:var(--muted)}
+.pg span{font-family:var(--serif);font-size:17px}
+.pg.next{text-align:right}
+svg text{font-family:'IBM Plex Sans',system-ui,sans-serif}
+svg .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.glabel,.gcount{white-space:nowrap}
+@media (max-width:860px){
+  .grid2{display:flex;flex-direction:column;gap:14px}
+  .colmain,.colside{display:contents}
+  .stage{order:1}.phead{order:2;margin-bottom:-10px}.panel{order:3}.guide{order:4}.mside{order:5}
+  .mside .box:first-child{margin-top:0}
+}
+@media (max-width:480px){.ghead{flex-wrap:wrap}.gsp{flex-basis:100%;height:0}.ghead .btn{flex:1}}
+
+.chcount{font-size:12.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+.toc-dot{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none;align-self:center}
+.toc-cap{font-weight:600;color:var(--ink2)}
+.recnote{margin-top:10px!important;font-size:14px!important;color:var(--muted)!important}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.mtop .crumbs{margin:0}
+.recbtn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.recdot{width:9px;height:9px;border-radius:50%;background:#c2412d;display:inline-block}
+
+/* ===== modo grabación ===== */
+body.rec header.top,body.rec #toc{display:none}
+body.rec .shell{display:block;min-height:100vh}
+.rview{position:fixed;inset:0;background:#2a2824;display:flex;flex-direction:column;color:#e9e5dd;z-index:50}
+.rtools{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#1f1d1a;font-size:13px;flex-wrap:wrap}
+.rexit{padding:5px 10px;border:1px solid #4a463f;border-radius:6px}
+.rexit:hover{border-color:#e9e5dd}
+.rname{color:#a9a294;margin-left:6px}
+.rseg{display:flex;border:1px solid #4a463f;border-radius:6px;overflow:hidden}
+.rseg button,.rtog{background:transparent;border:0;color:#cfc9bd;padding:5px 11px;font-size:12.5px}
+.rseg button{border-right:1px solid #4a463f}.rseg button:last-child{border-right:0}
+.rseg button.on{background:#e9e5dd;color:#1f1d1a}
+.rtog{border:1px solid #4a463f;border-radius:6px}
+.rtog.on{background:#3b3832;color:#fff;border-color:#6b665c}
+.rbody{flex:1;display:flex;min-height:0}
+.rarea{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+.rdock{display:none;width:330px;flex:none;overflow-y:auto;padding:12px;background:#1f1d1a}
+.rview.dockon .rdock{display:block}
+.rdock .phead{color:#a9a294}
+.rdock .panel{color:var(--ink)}
+.rhints{font-size:12px;color:#9c9588;padding:6px 14px 8px;text-align:center}
+.rview.noui .rtools,.rview.noui .rhints{display:none}
+.rview.noui{background:var(--paper)}
+.rscale{position:relative;flex:none}
+.frame{position:absolute;top:0;left:0;transform-origin:0 0;background:var(--paper);color:var(--ink);overflow:hidden;--fs:1;cursor:pointer;user-select:none}
+.frame.nocur{cursor:none}
+.frame.enter{animation:fin .55s ease both}
+.frame.leave{opacity:0;transition:opacity .4s ease}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.ftopic{color:var(--acc);font-weight:600;font-size:26px;letter-spacing:.01em}
+.ftitle{font-family:var(--serif);font-weight:500;font-size:74px;line-height:1.02;letter-spacing:-.02em;margin-top:4px}
+.fstage{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}
+.fsvg{display:block;width:100%;height:100%}
+.fside{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:0;overflow:hidden}
+.fcap{transition:opacity .26s ease,transform .26s ease}
+.fcap.out{opacity:0;transform:translateY(16px)}
+.clabel{font-family:var(--mono);font-size:calc(22px*var(--fs));color:var(--muted)}
+.clabel:empty{display:none}
+.ctitle{font-family:var(--serif);font-weight:500;font-size:calc(48px*var(--fs));line-height:1.1;margin:10px 0 16px;letter-spacing:-.01em}
+.ctext{font-size:calc(28px*var(--fs));line-height:1.5;color:var(--ink2)}
+.fro .readouts{grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin:0}
+.fro .ro{padding:calc(12px*var(--fs)) 4px}
+.fro .ro .k{font-size:calc(19px*var(--fs))}
+.fro .ro .v{font-size:calc(36px*var(--fs))}
+.fro .ro .v small{font-size:calc(19px*var(--fs))}
+.fro .ro .v.txt{font-size:calc(25px*var(--fs))}
+.fro .ro.alert .k::before{width:10px;height:10px}
+.frame.noro .fro{display:none}
+.fprog{display:flex;gap:10px}
+.fprog i{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.fprog i.done{background:var(--ink2)}
+.fprog i.on{background:var(--acc)}
+.fmark{position:absolute;font-family:var(--serif);font-size:26px;color:var(--muted)}
+.frame.nomark .fmark{display:none}
+.fcover,.fend{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.fcover.on,.fend.on{opacity:1}
+.cv-topic{color:var(--acc);font-weight:600;font-size:34px;margin-bottom:18px}
+.cv-title{font-family:var(--serif);font-weight:500;font-size:132px;line-height:.98;letter-spacing:-.025em}
+.cv-title.sm{font-size:104px}
+.cv-q{font-family:var(--serif);font-style:italic;font-size:48px;line-height:1.25;color:var(--ink2);margin-top:28px;max-width:1400px}
+.fcover::after,.fend::after{content:'';position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--acc)}
+
+/* 16:9 */
+.f16x9{display:grid;grid-template-columns:minmax(0,1fr) 640px;grid-template-rows:auto minmax(0,1fr) auto;column-gap:64px;row-gap:36px;padding:60px 84px 54px}
+.f16x9 .fhead{grid-column:1/-1;padding-right:360px}
+.f16x9 .fstage{grid-column:1;grid-row:2}
+.f16x9 .fside{grid-column:2;grid-row:2}
+.f16x9 .fprog{grid-column:1/-1;grid-row:3}
+.f16x9 .fmark{top:64px;right:84px}
+.f16x9 .fcover,.f16x9 .fend{padding:0 160px}
+.f16x9 .fro .readouts{grid-template-columns:1fr 1fr}
+
+/* 9:16 · zonas seguras de Reels/Shorts */
+.f9x16{display:flex;flex-direction:column;gap:34px;padding:230px 70px 330px}
+.f9x16 .fstage{flex:none}
+.f9x16 .fsvg{height:auto}
+.f9x16 .fside{flex:1}
+.f9x16 .ftitle{font-size:80px}
+.f9x16 .ctitle{font-size:calc(52px*var(--fs))}
+.f9x16 .ctext{font-size:calc(30px*var(--fs))}
+.f9x16 .fro .readouts{grid-template-columns:1fr 1fr 1fr}
+.f9x16 .fro .ro:nth-child(odd):not(.wide),.f9x16 .fro .ro:nth-child(even):not(.wide){padding:calc(10px*var(--fs)) 8px;border-right:1px solid var(--rule)}
+.f9x16 .fprog{position:absolute;left:70px;right:70px;bottom:290px}
+.f9x16 .fmark{bottom:236px;right:70px}
+.f9x16 .fcover,.f9x16 .fend{padding:230px 90px 330px}
+.f9x16 .cv-title{font-size:116px}.f9x16 .cv-title.sm{font-size:96px}
+.f9x16 .cv-q{font-size:46px}
+
+/* 4:5 */
+.f4x5{display:flex;flex-direction:column;gap:26px;padding:64px 64px 74px}
+.f4x5 .fhead{padding-right:300px}
+.f4x5 .fstage{flex:none}
+.f4x5 .fsvg{height:auto}
+.f4x5 .fside{flex:1}
+.f4x5 .ftitle{font-size:62px}
+.f4x5 .ctitle{font-size:calc(40px*var(--fs));margin:6px 0 10px}
+.f4x5 .ctext{font-size:calc(25px*var(--fs))}
+.f4x5 .fro .readouts{grid-template-columns:1fr 1fr 1fr}
+.f4x5 .fro .ro:nth-child(odd):not(.wide),.f4x5 .fro .ro:nth-child(even):not(.wide){padding:calc(8px*var(--fs)) 8px;border-right:1px solid var(--rule)}
+.f4x5 .fprog{position:absolute;left:64px;right:64px;bottom:40px}
+.f4x5 .fmark{top:70px;right:64px;font-size:22px}
+.f4x5 .fcover,.f4x5 .fend{padding:0 100px}
+.f4x5 .cv-title{font-size:104px}.f4x5 .cv-title.sm{font-size:86px}
+.f4x5 .cv-q{font-size:40px}
+
+/* ===== presentación ===== */
+.recnote{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mono{font-family:var(--mono)}
+.frame.deck{display:block;padding:0}
+.mlayer{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 580px;grid-template-rows:auto minmax(0,1fr) auto;column-gap:64px;row-gap:34px;padding:56px 84px 56px}
+.mlayer.in{animation:fin .5s ease both}
+.mlayer .fhead{grid-column:1/-1;padding-right:200px}
+.mlayer .fstage{grid-column:1;grid-row:2}
+.mlayer .fside{grid-column:2;grid-row:2}
+.mlayer .fprog{grid-column:1/-1;grid-row:3}
+.fprog i.cl{background:#ecd3cf}
+.fprog i.cl.done{background:#c98a80}
+.fprog i.cl.on{background:var(--red)}
+.snum{position:absolute;top:60px;right:84px;font-family:var(--mono);font-size:22px;color:var(--muted)}
+.fslide{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .45s ease;display:flex;flex-direction:column;justify-content:center;padding:0 170px}
+.fslide.on{opacity:1}
+.fslide::after{content:'';position:absolute;left:0;top:0;bottom:0;width:20px;background:var(--acc)}
+.fslide .cv-title{font-size:124px}
+.fslide.model .cv-title{font-size:110px}
+.agenda{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;max-width:1500px}
+.ag{display:grid;grid-template-columns:22px 1fr auto;gap:16px;align-items:baseline;font-size:34px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.ag i{width:18px;height:18px;border-radius:4px;display:inline-block}
+.ag b{font-weight:500}.ag span{font-size:22px;color:var(--muted);font-family:var(--mono)}
+.mlist{margin:50px 0 0;padding:0;list-style:none;font-size:34px;line-height:1.5;color:var(--ink2);columns:2;column-gap:80px;max-width:1550px}
+.mlist li{break-inside:avoid;padding:4px 0}
+.mlist .mono{color:var(--acc);font-size:26px;margin-right:10px}
+.mlist.steps{counter-reset:st;font-size:30px}
+.mlist.steps li{counter-increment:st}
+.mlist.steps li::before{content:counter(st) '.';font-family:var(--mono);color:var(--acc);margin-right:14px;font-size:24px}
+.dov{position:absolute;inset:0;background:rgba(20,19,17,.72);display:none;align-items:center;justify-content:center;z-index:5}
+.dov.on{display:flex}
+.dov-in{background:var(--paper);color:var(--ink);border-radius:10px;width:min(1200px,94vw);max-height:88vh;overflow:auto;padding:16px 20px}
+.dov-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dov-h .rtog{color:var(--ink);border-color:var(--rule2)}
+.dov-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.dov-cols{grid-template-columns:1fr 1fr}}
+.dov-col{display:flex;flex-direction:column;gap:2px}
+.dov-it{text-align:left;background:none;border:0;padding:4px 6px;border-radius:4px;font-size:12.5px;color:var(--ink2);white-space:pre-wrap}
+.dov-it:hover{background:#ebe6dc}
+.dov-it.on{background:var(--ink);color:var(--paper)}
+.dov-it.topic{font-weight:600;color:var(--acc);border-bottom:2px solid var(--acc);border-radius:0;margin-bottom:4px}
+.dov-it.mod{font-weight:600;margin-top:6px}
+.dov-it.cl{color:var(--red)}
+.dov-it.big{font-weight:600}
+.hpres{font-size:13px;padding:5px 12px}
+
+/* controles visibles en la diapositiva */
+.ctrl{border-radius:6px;transition:background .3s,box-shadow .3s}
+.ctrl.chg{background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 55%,transparent)}
+.mlayer{grid-template-rows:auto minmax(0,1fr) auto auto}
+.mlayer .fctrl{grid-column:1;grid-row:3}
+.mlayer .fside{grid-row:2/4}
+.mlayer .fprog{grid-row:4}
+.mlayer.noctl .fctrl{display:none}
+.fctrl .panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 26px;align-items:end;cursor:default}
+.fctrl .panel h4.psec,.fctrl .panel .readouts,.fctrl .panel .box{display:none}
+.fctrl .ctrl{padding:6px 8px;margin:-6px -8px}
+.fctrl .ctrl.segc{grid-column:span 2}
+.fctrl .ctrl .lab{font-size:19px}
+.fctrl .ctrl .lab span:last-child{font-size:18px;color:var(--ink)}
+.fctrl .ctrl .hint{display:none}
+.fctrl .tog{font-size:19px}
+.fctrl .tog .sw{width:46px;height:26px}
+.fctrl .tog .sw::after{width:20px;height:20px;top:3px;left:3px}
+.fctrl .tog.on .sw{background:var(--acc)}
+.fctrl .tog.on .sw::after{left:23px}
+.fctrl .seg button{font-size:17px;padding:8px 6px}
+.fctrl .seg button.on{background:var(--acc);border-color:var(--acc)}
+.fctrl .btnrow .btn{font-size:18px;padding:8px 16px}
+.fctrl input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer}
+.fctrl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--rule)}
+.fctrl input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--rule)}
+.fctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--acc);margin-top:-9px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--acc)}
+.fctrl input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid var(--card)}
+</style></head><body>
+<header class="top"><div class="bar"><button id="menu" aria-label="Abrir índice">Índice</button><a class="brand" href="#">Fisiología en modelos<small>Tubo digestivo</small></a><div class="spacer"></div><a class="btn hpres" href="#presentacion">▶ Presentar</a></div></header>
+<div class="shell"><nav id="toc" aria-label="Índice de modelos"></nav><div id="scrim"></div><main id="app"></main></div>
+<script>
+/* ===== Núcleo: utilidades, catálogo, rutas, controles ===== */
+const C = {ink:'#1f1d1a',muted:'#6f695f',line:'#d6d0c4',faint:'#ebe6dc',bg:'#f4f1ea',
+  red:'#e5484d',blue:'#3b82f6',teal:'#14b8a6',amber:'#f59e0b',violet:'#8b5cf6',green:'#16a34a',
+  pink:'#ec4899',sky:'#0ea5e9',orange:'#f97316',brown:'#a16207',
+  tissue:'#fde4e6',tissue2:'#f9c9ce',edge:'#e8909b',muscle:'#f4a6ae',lumen:'#fff7ed',blood:'#dc2626',vein:'#4f46e5',lymph:'#eab308'};
+const TOPICS=[
+  {k:'motilidad',t:'Motilidad',sub:'Ritmo eléctrico, peristaltismo, deglución, vaciamiento y defecación',hex:'#2f6f8f',ids:['ondas-lentas','peristaltismo','deglucion','vaciamiento','defecacion']},
+  {k:'control',t:'Control neurohormonal y circulación',sub:'Hormonas gastrointestinales y flujo esplácnico',hex:'#4d7a45',ids:['hormonas','flujo-esplacnico']},
+  {k:'secrecion',t:'Secreción',sub:'Saliva, ácido gástrico, páncreas y bilis',hex:'#7b4f8c',ids:['saliva','acido-gastrico','pancreas','bilis']},
+  {k:'absorcion',t:'Digestión y absorción',sub:'Superficie mucosa, agua y electrólitos, grasas',hex:'#a8692a',ids:['superficie','absorcion-sodio','grasas']}];
+const PATHO={t:'Trastornos',sub:'Cada trastorno abre el modelo que lo explica, ya configurado.',hex:'#a63d2f'};
+const topicOf=m=>TOPICS.find(t=>t.ids.includes(m.id))||TOPICS[0];
+const SHORT={'ondas-lentas':'Ondas lentas y potenciales en espiga','peristaltismo':'Peristaltismo y ley del intestino','hormonas':'Hormonas gastrointestinales','flujo-esplacnico':'Circulación esplácnica','deglucion':'Deglución','vaciamiento':'Vaciamiento gástrico','defecacion':'Defecación','saliva':'Secreción salival','acido-gastrico':'Secreción ácida gástrica','pancreas':'Secreción pancreática','bilis':'Bilis y circulación enterohepática','absorcion-sodio':'Absorción de Na⁺, glucosa y agua','superficie':'Superficie de absorción','grasas':'Digestión y absorción de grasas'};
+const NS='http://www.w3.org/2000/svg';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt=(v,d=0)=>(v==null||isNaN(v))?'—':Number(v).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v)}for(const k of kids.flat()){if(k==null)continue;e.append(k.nodeType?k:document.createTextNode(k))}return e}
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs||{})){if(k==='text')e.textContent=v;else e.setAttribute(k,v)}if(parent)parent.appendChild(e);return e}
+function setA(e,attrs){for(const[k,v]of Object.entries(attrs)){if(k==='text')e.textContent=v;else e.setAttribute(k,v)}return e}
+/* texto multilínea en SVG */
+function T(parent,x,y,str,o={}){const t=S('text',{x,y,'font-size':o.size||12,fill:o.fill||C.ink,'text-anchor':o.anchor||'start','font-weight':o.weight||400},parent);if(o.cls)t.setAttribute('class',o.cls);if(o.opacity!=null)t.setAttribute('opacity',o.opacity);const lines=String(str).split('\n');lines.forEach((ln,i)=>{const ts=S('tspan',{x,dy:i?(o.lh||(o.size||12)*1.25):0},t);ts.textContent=ln});return t}
+/* flecha con cabeza; grosor ~ magnitud */
+let _mk=0;
+function arrowDefs(svg){const d=S('defs',{},svg);return d}
+function arrow(parent,x1,y1,x2,y2,o={}){const g=S('g',{},parent);const w=o.w||2.5,col=o.color||C.ink;const ang=Math.atan2(y2-y1,x2-x1);const hl=o.head||Math.max(8,w*3.2),hw=Math.max(5,w*2.2);const bx=x2-hl*Math.cos(ang),by=y2-hl*Math.sin(ang);const line=S('line',{x1,y1,x2:bx,y2:by,stroke:col,'stroke-width':w,'stroke-linecap':'round'},g);if(o.dash)line.setAttribute('stroke-dasharray',o.dash);const p1=[bx+hw*Math.sin(ang),by-hw*Math.cos(ang)],p2=[bx-hw*Math.sin(ang),by+hw*Math.cos(ang)];S('path',{d:`M${x2},${y2}L${p1}L${p2}Z`,fill:col},g);if(o.opacity!=null)g.setAttribute('opacity',o.opacity);return g}
+function setArrow(g,x1,y1,x2,y2,o={}){while(g.firstChild)g.removeChild(g.firstChild);if(o.hide){return g}const tmp=arrow(g,x1,y1,x2,y2,o);return g}
+
+/* gráfica XY simple dentro de un SVG */
+function Plot(parent,{x,y,w,h,xmin=0,xmax=1,ymin=0,ymax=1,xlab='',ylab='',xticks=[],yticks=[],title=''}){
+  const g=S('g',{transform:`translate(${x},${y})`},parent);
+  S('rect',{x:0,y:0,width:w,height:h,fill:'#fff',stroke:C.faint},g);
+  const sx=v=>(v-xmin)/(xmax-xmin)*w, sy=v=>h-(v-ymin)/(ymax-ymin)*h;
+  yticks.forEach(t=>{const yy=sy(Array.isArray(t)?t[0]:t);S('line',{x1:0,x2:w,y1:yy,y2:yy,stroke:C.faint},g);T(g,-5,yy+4,Array.isArray(t)?t[1]:t,{size:10,fill:C.muted,anchor:'end',cls:'mono'})});
+  xticks.forEach(t=>{const xx=sx(Array.isArray(t)?t[0]:t);S('line',{x1:xx,x2:xx,y1:h,y2:h+4,stroke:C.line},g);T(g,xx,h+15,Array.isArray(t)?t[1]:t,{size:10,fill:C.muted,anchor:'middle',cls:'mono'})});
+  if(xlab)T(g,w,h+28,xlab,{size:10.5,fill:C.muted,anchor:'end'});
+  if(ylab)T(g,0,-7,ylab,{size:10.5,fill:C.muted});
+  if(title)T(g,w,-7,title,{size:11,fill:C.ink,anchor:'end',weight:600});
+  const clip='c'+(++_mk);const cp=S('clipPath',{id:clip},g);S('rect',{x:0,y:0,width:w,height:h},cp);
+  const layer=S('g',{'clip-path':`url(#${clip})`},g);
+  return {g,layer,sx,sy,w,h,
+    line(pts,o={}){const p=S('path',{d:'',fill:'none',stroke:o.color||C.ink,'stroke-width':o.w||2,'stroke-linejoin':'round'},layer);if(o.dash)p.setAttribute('stroke-dasharray',o.dash);const api={el:p,set(pts){p.setAttribute('d',pts.length?'M'+pts.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join('L'):'')}};if(pts)api.set(pts);return api},
+    hline(v,o={}){const l=S('line',{x1:0,x2:w,y1:sy(v),y2:sy(v),stroke:o.color||C.muted,'stroke-dasharray':o.dash||'4 3','stroke-width':o.w||1},layer);if(o.label)T(layer,o.lx??w-4,sy(v)-4,o.label,{size:10,fill:o.color||C.muted,anchor:'end'});return {el:l,set(v){setA(l,{y1:sy(v),y2:sy(v)})}}},
+    dot(o={}){const c=S('circle',{r:o.r||5,fill:o.color||C.ink,stroke:'#fff','stroke-width':2},g);return {el:c,set(xv,yv){setA(c,{cx:sx(clamp(xv,xmin,xmax)),cy:sy(clamp(yv,ymin,ymax))})}}}
+  };
+}
+
+/* ===== Registro de modelos ===== */
+const MODELS=[];
+function model(def){MODELS.push(def)}
+
+/* ===== Constructor de UI por modelo ===== */
+function makeCtx(def,panel,stage){
+  const state={},ctrls={},readouts={};let onChange=()=>{};
+  const pulse=w=>{w.classList.add('chg');clearTimeout(w._t);w._t=setTimeout(()=>w.classList.remove('chg'),1400)};
+  const ctx={state,svg:null,
+    onChange(fn){onChange=fn},
+    section(t){panel.append(el('h4',{class:'psec'},t))},
+    slider({key,label,min,max,step=1,val,unit='',dec=0,hint,fmtv}){
+      state[key]=val;const valSpan=el('span');const inp=el('input',{type:'range',min,max,step,value:val});
+      const show=()=>{valSpan.textContent=(fmtv?fmtv(state[key]):fmt(state[key],dec))+(unit?' '+unit:'')};
+      const wrap=el('div',{class:'ctrl'},el('div',{class:'lab'},el('span',{},label),valSpan),inp,hint?el('div',{class:'hint'},hint):null);
+      inp.addEventListener('input',()=>{state[key]=+inp.value;show();pulse(wrap);clearStep();onChange(key)});
+      inp.addEventListener('pointerup',()=>inp.blur());
+      ctrls[key]={set(v){if(Math.abs(v-state[key])>1e-9)pulse(wrap);state[key]=v;inp.value=v;show()}};show();
+      panel.append(wrap);
+    },
+    toggle({key,label,val=false,hint}){
+      state[key]=val;const t=el('div',{class:'tog'+(val?' on':'')},el('span',{},label),el('span',{class:'sw'}));
+      const wrap=el('div',{class:'ctrl tg'},t,hint?el('div',{class:'hint'},hint):null);
+      t.addEventListener('click',()=>{state[key]=!state[key];t.classList.toggle('on',state[key]);pulse(wrap);clearStep();onChange(key)});
+      ctrls[key]={set(v){if(!!v!==!!state[key])pulse(wrap);state[key]=!!v;t.classList.toggle('on',!!v)}};
+      panel.append(wrap);
+    },
+    seg({key,label,options,val}){
+      state[key]=val;const box=el('div',{class:'seg'});const wrap=el('div',{class:'ctrl segc'},label?el('div',{class:'lab'},el('span',{},label)):null,box);
+      const btns=options.map(([v,l])=>{const b=el('button',{},l);b.addEventListener('click',()=>{state[key]=v;mark();pulse(wrap);clearStep();onChange(key)});box.append(b);return [v,b]});
+      const mark=()=>btns.forEach(([v,b])=>b.classList.toggle('on',v===state[key]));mark();
+      ctrls[key]={set(v){if(v!==state[key])pulse(wrap);state[key]=v;mark()}};
+      panel.append(wrap);
+    },
+    buttons(list){const r=el('div',{class:'btnrow'});list.forEach(([l,fn,dark])=>r.append(el('button',{class:'btn sm'+(dark?' dark':''),onclick:fn},l)));panel.append(r);return r},
+    readouts(list){
+      const box=el('div',{class:'readouts'});
+      list.forEach(([key,label,unit='',wide])=>{const v=el('div',{class:'v'});const ro=el('div',{class:'ro'+(wide?' wide':'')},el('div',{class:'k'},label),v);box.append(ro);
+        readouts[key]=(val,dec=0,alert=false)=>{v.classList.toggle('txt',typeof val==='string'&&val.length>4);v.innerHTML=(typeof val==='string'?val:fmt(val,dec))+(unit?`<small>${unit}</small>`:'');ro.classList.toggle('alert',!!alert)}});
+      panel.append(box);
+    },
+    ro(key,val,dec,alert){readouts[key]&&readouts[key](val,dec,alert)},
+    set(patch){for(const[k,v]of Object.entries(patch)){if(ctrls[k])ctrls[k].set(v);else state[k]=v}onChange('*')},
+    tween(patch,dur=1000){if(ctx._tw)cancelAnimationFrame(ctx._tw);const num={},other={};for(const[k,v]of Object.entries(patch)){if(typeof v==='number'&&typeof state[k]==='number')num[k]=[state[k],v];else other[k]=v}
+      for(const[k,v]of Object.entries(other)){if(ctrls[k])ctrls[k].set(v);else state[k]=v}if(Object.keys(other).length)onChange('*');
+      const keys=Object.keys(num);if(!keys.length)return;const t0=performance.now();const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+      const tick=now=>{const t=Math.min(1,(now-t0)/dur),e=ease(t);keys.forEach(k=>{const [a,b]=num[k];const v=t>=1?b:a+(b-a)*e;if(ctrls[k])ctrls[k].set(v);else state[k]=v});onChange('*');if(t<1)ctx._tw=requestAnimationFrame(tick);else ctx._tw=0};ctx._tw=requestAnimationFrame(tick)}
+  };
+  let clearStep=()=>{};ctx._setClear=f=>clearStep=f;
+  return ctx;
+}
+
+/* ===== Vistas ===== */
+let current=null,raf=0,pendingClinic=null,keyHandler=null,cleanup=[];
+const num=m=>String(MODELS.indexOf(m)+1).padStart(2,'0');
+const title=m=>SHORT[m.id]||m.q;
+function stopModel(){cancelAnimationFrame(raf);raf=0;if(current&&current.destroy)current.destroy();current=null;if(keyHandler){document.removeEventListener('keydown',keyHandler);keyHandler=null}cleanup.forEach(f=>f());cleanup=[];document.body.classList.remove('rec')}
+function thumbSVG(def){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 300 140');s.setAttribute('preserveAspectRatio','xMidYMid meet');try{def.thumb&&def.thumb(s)}catch(e){}return s}
+function sortModels(){const order=TOPICS.flatMap(t=>t.ids);MODELS.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))}
+function clinicItems(){const it=[];MODELS.forEach(m=>(m.clinic||[]).forEach((c,i)=>it.push({m,c,i})));return it}
+
+/* índice lateral */
+function renderToc(activeId){
+  const toc=document.getElementById('toc');toc.innerHTML='';
+  toc.append(el('a',{class:'toc-home'+(activeId?'':' on'),href:'#'},'Índice general'));
+  TOPICS.forEach(tp=>{
+    const g=el('div',{class:'toc-group'});
+    g.append(el('div',{class:'toc-cap'},el('i',{class:'toc-dot',style:`background:${tp.hex}`}),el('span',{},tp.t)));
+    MODELS.filter(m=>tp.ids.includes(m.id)).forEach(m=>g.append(el('a',{class:'toc-item'+(m.id===activeId?' on':''),href:'#'+m.id,style:`--acc:${tp.hex}`},el('span',{class:'toc-num'},num(m)),el('span',{},title(m)))));
+    toc.append(g)});
+  const g=el('div',{class:'toc-group'});g.append(el('div',{class:'toc-cap'},el('i',{class:'toc-dot',style:`background:${PATHO.hex}`}),el('span',{},PATHO.t)));
+  g.append(el('a',{class:'toc-item',href:'#',onclick:e=>{e.preventDefault();location.hash='';setTimeout(()=>{const t=document.getElementById('trastornos');t&&t.scrollIntoView({behavior:'smooth'})},60)}},el('span',{class:'toc-num'},'—'),el('span',{},'Índice de trastornos')));
+  toc.append(g);
+}
+
+/* portada */
+let query='',onlyPatho=false;
+function renderHome(){
+  stopModel();renderToc(null);const app=document.getElementById('app');app.innerHTML='';
+  const w=el('div',{class:'page'});
+  w.append(el('section',{class:'intro'},
+    el('div',{class:'kicker'},'Fisiología gastrointestinal'),
+    el('h1',{},'Fisiología en modelos'),
+    el('p',{},'Catorce modelos del tubo digestivo que puedes manipular. Cada uno tiene controles, lecturas en vivo y un recorrido que lo ajusta paso a paso. Los trastornos están integrados en los modelos que los explican.'),
+    el('p',{class:'recnote'},el('a',{class:'btn dark',href:'#presentacion',onclick:()=>{deckStart=null;deckIdx=0}},'▶ Presentar todo (16:9)'),' ',el('span',{},'Diapositivas sin scroll, paso a paso y con animaciones. Cada modelo tiene además un modo grabación (16:9, 9:16 o 4:5) para YouTube o Instagram.'))));
+  const search=el('input',{type:'search',placeholder:'Buscar: gastrina, acalasia, micelas…',value:query,'aria-label':'Buscar modelo'});
+  const chk=el('label',{class:'chk'},el('input',{type:'checkbox'}),el('span',{},'Solo con fisiopatología'));chk.querySelector('input').checked=onlyPatho;
+  const count=el('span',{class:'count'});
+  w.append(el('div',{class:'filters'},search,chk,count));
+  const list=el('div',{class:'chapters'});w.append(list);
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  function draw(){list.innerHTML='';let n=0;const q=norm(query.trim());
+    TOPICS.forEach(tp=>{
+      const ms=MODELS.filter(m=>tp.ids.includes(m.id)).filter(m=>!onlyPatho||(m.clinic&&m.clinic.length)).filter(m=>!q||norm([title(m),m.q,m.desc,...(m.clinic||[]).map(x=>x.t),...(m.guide||[]).map(x=>x.t)].join(' ')).includes(q));
+      if(!ms.length)return;n+=ms.length;
+      const sec=el('section',{class:'chapter',style:`--acc:${tp.hex}`});
+      sec.append(el('header',{class:'chhead'},el('div',{},el('h2',{},tp.t),el('p',{},tp.sub)),el('span',{class:'chcount'},ms.length+(ms.length===1?' modelo':' modelos'))));
+      ms.forEach(m=>sec.append(el('a',{class:'row',href:'#'+m.id},
+          el('span',{class:'rnum'},num(m)),el('span',{class:'rthumb'},thumbSVG(m)),
+          el('span',{class:'rbody'},el('span',{class:'rtitle'},title(m)),el('span',{class:'rq'},m.q),
+            m.clinic&&m.clinic.length?el('span',{class:'rpatho'},'Fisiopatología: '+m.clinic.map(x=>x.t).join('; ')):null),
+          el('span',{class:'rmeta'},m.min+' min'))));
+      list.append(sec)});
+    const fi=clinicItems().filter(x=>!q||norm(x.c.t+' '+x.c.d).includes(q));
+    if(fi.length){const sec=el('section',{class:'chapter',id:'trastornos',style:`--acc:${PATHO.hex}`});
+      sec.append(el('header',{class:'chhead'},el('div',{},el('h2',{},PATHO.t),el('p',{},PATHO.sub)),el('span',{class:'chcount'},fi.length+' casos')));
+      const tb=el('div',{class:'ptable'});
+      fi.forEach(x=>tb.append(el('a',{class:'prow',href:'#'+x.m.id,onclick:()=>{pendingClinic={id:x.m.id,i:x.i}}},el('span',{class:'pt'},x.c.t),el('span',{class:'pm'},num(x.m)+' · '+title(x.m)))));
+      sec.append(tb);list.append(sec)}
+    count.textContent=n===MODELS.length?'':n+' de '+MODELS.length+' modelos';
+    if(!list.children.length)list.append(el('p',{class:'empty'},'Nada coincide con «'+query+'».'))}
+  search.addEventListener('input',()=>{query=search.value;draw()});
+  chk.querySelector('input').addEventListener('change',e=>{onlyPatho=e.target.checked;draw()});
+  draw();
+  w.append(el('footer',{class:'foot'},'Modelos esquemáticos y semicuantitativos. Usan valores de referencia de fisiología médica; las ecuaciones son simplificaciones didácticas y cada modelo declara sus supuestos.'));
+  app.append(w);window.scrollTo(0,0);
+}
+
+/* vista de modelo */
+function renderModel(def){
+  stopModel();renderToc(def.id);closeDrawer();
+  const app=document.getElementById('app');app.innerHTML='';
+  const tp=topicOf(def);const idx=MODELS.indexOf(def);const prev=MODELS[idx-1],next=MODELS[idx+1];
+  const w=el('div',{class:'page model',style:`--acc:${tp.hex}`});
+  w.append(el('div',{class:'mtop'},el('nav',{class:'crumbs'},el('a',{href:'#'},'Índice'),el('span',{},'/'),el('span',{},tp.t),el('span',{},'/'),el('span',{},num(def))),
+    el('div',{class:'btnrow'},el('a',{class:'btn recbtn',href:'#presentacion',onclick:()=>{deckStart=def.id}},'▶ Presentar desde aquí'),el('a',{class:'btn recbtn',href:'#rec-'+def.id},el('i',{class:'recdot'}),'Modo grabación'))));
+  w.append(el('header',{class:'mhead'},el('h1',{},title(def)),el('p',{class:'mq'},def.q),el('p',{class:'mdesc'},def.desc)));
+  const stage=el('figure',{class:'stage'});const panel=el('div',{class:'panel'});
+  const vb=def.vb||[800,480];
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','main');svg.setAttribute('viewBox',`0 0 ${vb[0]} ${vb[1]}`);
+  stage.append(svg);
+  const guide=el('section',{class:'guide'});const side=el('aside',{class:'mside'});
+  w.append(el('div',{class:'grid2'},el('div',{class:'colmain'},stage,guide),el('div',{class:'colside'},el('div',{class:'phead'},'Controles'),panel,side)));
+  w.append(el('nav',{class:'pager'},
+    prev?el('a',{href:'#'+prev.id,class:'pg prev'},el('small',{},'Anterior · '+num(prev)),el('span',{},title(prev))):el('span'),
+    next?el('a',{href:'#'+next.id,class:'pg next'},el('small',{},'Siguiente · '+num(next)),el('span',{},title(next))):el('span')));
+  app.append(w);
+  const ctx=makeCtx(def,panel,stage);ctx.svg=svg;
+  const steps=def.guide||[];let cur=-1;let clinEls=[];
+  const gTitle=el('h3'),gText=el('p'),gCount=el('span',{class:'gcount'});
+  const bPrev=el('button',{class:'btn'},'Anterior'),bNext=el('button',{class:'btn dark'},'Comenzar');
+  const olist=el('ol',{class:'glist'});
+  guide.append(el('div',{class:'ghead'},el('span',{class:'glabel'},'Recorrido guiado'),gCount,el('span',{class:'gsp'}),bPrev,bNext),el('div',{class:'gbody'},gTitle,gText),olist);
+  const items=steps.map((s,i)=>{const li=el('li',{},s.t);li.onclick=()=>go(i);olist.append(li);return li});
+  function paint(){gCount.textContent=cur<0?steps.length+' pasos':'Paso '+(cur+1)+' de '+steps.length;
+    if(cur<0){gTitle.textContent='Empieza por aquí';gText.textContent='El recorrido ajusta los controles en cada paso para que veas el mecanismo en orden. Puedes moverlos tú en cualquier momento.'}
+    else{gTitle.textContent=steps[cur].t;gText.textContent=steps[cur].d}
+    bPrev.disabled=cur<=0;bNext.textContent=cur<0?'Comenzar':(cur>=steps.length-1?'Fin':'Siguiente');bNext.disabled=cur>=steps.length-1;
+    items.forEach((li,i)=>{li.classList.toggle('on',i===cur);li.classList.toggle('done',i<cur)})}
+  function go(i){cur=clamp(i,0,steps.length-1);const s=steps[cur];clinEls.forEach(x=>x.classList.remove('on'));if(s.set)ctx.tween(s.set,900);if(s.do)s.do(ctx,inst);paint()}
+  bPrev.onclick=()=>go(cur-1);bNext.onclick=()=>go(cur+1);
+  ctx._setClear(()=>{clinEls.forEach(x=>x.classList.remove('on'))});
+  const inst=def.init(ctx)||{};current=inst;paint();
+  if(def.clinic&&def.clinic.length){const b=el('div',{class:'box clin'},el('h4',{},'Fisiopatología'));
+    def.clinic.forEach(c=>{const e=el('button',{class:'clinitem'},el('b',{},c.t),el('span',{},c.d));e.onclick=()=>{if(c.set)ctx.tween(c.set,900);if(c.do)c.do(ctx,inst);clinEls.forEach(x=>x.classList.remove('on'));e.classList.add('on')};b.append(e);clinEls.push(e)});side.append(b)}
+  if(def.reset)side.append(el('button',{class:'btn wide',onclick:()=>{ctx.tween(def.reset,700);clinEls.forEach(x=>x.classList.remove('on'));cur=-1;paint()}},'Restablecer valores normales'));
+  if(def.notes)side.append(el('details',{class:'box notes'},el('summary',{},'Supuestos del modelo'),el('ul',{},...def.notes.map(n=>el('li',{},n)))));
+  startLoop(inst);
+  if(pendingClinic&&pendingClinic.id===def.id&&clinEls[pendingClinic.i]){const ce=clinEls[pendingClinic.i];ce.click();setTimeout(()=>ce.scrollIntoView({block:'nearest'}),50)}
+  pendingClinic=null;
+  keyHandler=e=>{const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight'&&steps.length){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'&&steps.length&&cur>0){e.preventDefault();go(cur-1)}};
+  document.addEventListener('keydown',keyHandler);
+  window.scrollTo(0,0);
+}
+function startLoop(inst){let last=performance.now();const loop=now=>{const dt=clamp((now-last)/1000,0,0.05);last=now;if(inst.frame)inst.frame(dt,now/1000);raf=requestAnimationFrame(loop)};if(inst.frame)raf=requestAnimationFrame(loop);if(inst.update)inst.update()}
+
+/* ===== Modo grabación ===== */
+const FORMATS={'16x9':{w:1920,h:1080,l:'16:9',d:'YouTube'},'9x16':{w:1080,h:1920,l:'9:16',d:'Reels · Shorts · TikTok'},'4x5':{w:1080,h:1350,l:'4:5',d:'Instagram'}};
+let REC={fmt:'16x9',mark:true,ro:true,dock:false,ui:true,inctl:true};
+try{const s=JSON.parse(localStorage.getItem('fem-rec')||'null');if(s)REC=Object.assign(REC,s)}catch(e){}
+const saveRec=()=>{try{localStorage.setItem('fem-rec',JSON.stringify(REC))}catch(e){}};
+let recScene=null;
+function renderRecord(def,startAt){
+  stopModel();document.body.classList.add('rec');closeDrawer();
+  const app=document.getElementById('app');app.innerHTML='';
+  const tp=topicOf(def);const idx=MODELS.indexOf(def);const prev=MODELS[idx-1],next=MODELS[idx+1];
+  const F=FORMATS[REC.fmt];const steps=def.guide||[];
+  // herramientas (fuera del cuadro)
+  const fmtSeg=el('div',{class:'rseg'},...Object.entries(FORMATS).map(([k,f])=>{const b=el('button',{class:REC.fmt===k?'on':'',title:f.d},f.l);b.onclick=()=>{REC.fmt=k;saveRec();renderRecord(def,sc)};return b}));
+  const tg=(key,label)=>{const b=el('button',{class:'rtog'+(REC[key]?' on':'')},label);b.onclick=()=>{REC[key]=!REC[key];saveRec();b.classList.toggle('on',REC[key]);apply()};return b};
+  const fsBtn=el('button',{class:'rtog'},'Pantalla completa');fsBtn.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+  const tools=el('div',{class:'rtools'},
+    el('a',{class:'rexit',href:'#'+def.id},'← Salir'),el('span',{class:'rname'},num(def)+' · '+title(def)),el('span',{class:'gsp'}),
+    fmtSeg,tg('ro','Lecturas'),tg('mark','Marca'),tg('dock','Controles'),fsBtn);
+  const hints=el('div',{class:'rhints'},'→ / espacio: siguiente · ←: anterior · clic en el cuadro: avanzar · C: controles · H: ocultar herramientas · F: pantalla completa · Esc: salir');
+  // cuadro
+  const frame=el('div',{class:'frame f'+REC.fmt,style:`--acc:${tp.hex};width:${F.w}px;height:${F.h}px`});
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','fsvg');const vb=def.vb||[800,480];svg.setAttribute('viewBox',`0 0 ${vb[0]} ${vb[1]}`);
+  const fStage=el('div',{class:'fstage'},svg);
+  const fHead=el('div',{class:'fhead'},el('div',{class:'ftopic'},tp.t),el('div',{class:'ftitle'},title(def)));
+  const cLabel=el('div',{class:'clabel'}),cTitle=el('div',{class:'ctitle'}),cText=el('div',{class:'ctext'});
+  const fCap=el('div',{class:'fcap'},cLabel,cTitle,cText);
+  const fRo=el('div',{class:'fro'});
+  const prog=el('div',{class:'fprog'},...steps.map(()=>el('i')));
+  const mark=el('div',{class:'fmark'},'Fisiología en modelos');
+  const cover=el('div',{class:'fcover'},el('div',{class:'cv-topic'},tp.t),el('div',{class:'cv-title'},title(def)),el('div',{class:'cv-q'},def.q));
+  const endc=el('div',{class:'fend'},next?el('div',{},el('div',{class:'cv-topic'},'Siguiente'),el('div',{class:'cv-title sm'},title(next)),el('div',{class:'cv-q'},next.q)):el('div',{},el('div',{class:'cv-title sm'},'Fin')));
+  const fSide=el('div',{class:'fside'},fCap,fRo);
+  frame.append(fHead,fStage,fSide,prog,mark,cover,endc);
+  const scaler=el('div',{class:'rscale'},frame);const area=el('div',{class:'rarea'},scaler);
+  const panel=el('div',{class:'panel'});const dock=el('aside',{class:'rdock'},el('div',{class:'phead'},'Controles (no aparecen en el cuadro)'),panel);
+  const view=el('div',{class:'rview'},tools,el('div',{class:'rbody'},area,dock),hints);
+  app.append(view);
+  // modelo
+  const ctx=makeCtx(def,panel,fStage);ctx.svg=svg;
+  const inst=def.init(ctx)||{};current=inst;
+  const ro=panel.querySelector('.readouts');if(ro)fRo.append(ro);
+  if(def.clinic&&def.clinic.length){const b=el('div',{class:'box clin'},el('h4',{},'Fisiopatología'));def.clinic.forEach(c=>{const e=el('button',{class:'clinitem'},el('b',{},c.t));e.onclick=()=>{showClinic(c)};b.append(e)});panel.append(b)}
+  startLoop(inst);
+  // escenas: -1 portada · 0..n-1 pasos · n cierre
+  let sc=startAt!=null?clamp(startAt,-1,steps.length):-1;
+  function fit(){let f=1;frame.style.setProperty('--fs',1);while(f>0.66&&fSide.scrollHeight>fSide.clientHeight+1){f-=0.04;frame.style.setProperty('--fs',f.toFixed(2))}}
+  function caption(label,t,d,instant){const upd=()=>{cLabel.textContent=label;cTitle.textContent=t;cText.textContent=d;fCap.classList.remove('out');fit();setTimeout(fit,400)};if(instant)upd();else{fCap.classList.add('out');setTimeout(upd,260)}}
+  function showClinic(c){if(c.set)ctx.tween(c.set,1000);if(c.do)c.do(ctx,inst);caption('Fisiopatología',c.t,c.d)}
+  function scene(n,first){sc=n;cover.classList.toggle('on',sc<0);endc.classList.toggle('on',sc>=steps.length);
+    [...prog.children].forEach((e,i)=>{e.classList.toggle('done',i<sc);e.classList.toggle('on',i===sc)});
+    if(sc>=0&&sc<steps.length){const s=steps[sc];if(s.set)ctx.tween(s.set,first?10:1000);if(s.do)s.do(ctx,inst);caption('Paso '+(sc+1)+' de '+steps.length,s.t,s.d,first)}
+    else if(sc<0){if(def.reset)ctx.set(def.reset);caption('',def.q,def.desc,first)}}
+  function nextS(){if(sc>=steps.length){if(next)go2(next.id,-1);return}scene(sc+1)}
+  function prevS(){if(sc<0){if(prev)go2(prev.id,(prev.guide||[]).length);return}scene(sc-1)}
+  function go2(id,at){frame.classList.add('leave');setTimeout(()=>{recScene=at;location.hash='rec-'+id},420)}
+  frame.addEventListener('click',e=>{const r=frame.getBoundingClientRect();if(e.clientX-r.left<r.width/3)prevS();else nextS()});
+  // escala
+  function apply(){view.classList.toggle('noui',!REC.ui);view.classList.toggle('dockon',REC.dock);frame.classList.toggle('nomark',!REC.mark);frame.classList.toggle('noro',!REC.ro);setTimeout(fit,30);
+    requestAnimationFrame(()=>{const aw=area.clientWidth-(REC.ui?32:0),ah=area.clientHeight-(REC.ui?32:0);const s=Math.min(aw/F.w,ah/F.h);frame.style.transform=`scale(${s})`;scaler.style.width=F.w*s+'px';scaler.style.height=F.h*s+'px'})}
+  const onR=()=>apply();window.addEventListener('resize',onR);document.addEventListener('fullscreenchange',onR);
+  cleanup.push(()=>{window.removeEventListener('resize',onR);document.removeEventListener('fullscreenchange',onR)});
+  // cursor oculto en reposo
+  let ct;const mv=()=>{frame.classList.remove('nocur');clearTimeout(ct);ct=setTimeout(()=>frame.classList.add('nocur'),1500)};view.addEventListener('mousemove',mv);mv();cleanup.push(()=>clearTimeout(ct));
+  keyHandler=e=>{const t=e.target.tagName;if(t==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();nextS()}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prevS()}
+    else if(k==='h'||k==='H'){REC.ui=!REC.ui;saveRec();apply()}else if(k==='c'||k==='C'){REC.dock=!REC.dock;saveRec();apply()}
+    else if(k==='f'||k==='F'){fsBtn.click()}else if(k==='Escape'&&!document.fullscreenElement){location.hash=def.id}};
+  document.addEventListener('keydown',keyHandler);
+  apply();scene(sc,true);frame.classList.add('enter');
+}
+
+
+/* ===== Modo presentación (diapositivas 16:9) ===== */
+let deckStart=null,deckIdx=0;
+function buildSlides(){const L=[{k:'title'}];TOPICS.forEach(tp=>{L.push({k:'topic',tp});MODELS.filter(m=>tp.ids.includes(m.id)).forEach(m=>{L.push({k:'m',m,sc:-1});(m.guide||[]).forEach((g,i)=>L.push({k:'m',m,sc:i}));(m.clinic||[]).forEach((c,i)=>L.push({k:'m',m,cl:i}))})});L.push({k:'end'});return L}
+function renderDeck(){
+  stopModel();document.body.classList.add('rec');closeDrawer();
+  const app=document.getElementById('app');app.innerHTML='';
+  const SL=buildSlides();if(deckStart){const i=SL.findIndex(x=>x.k==='m'&&x.m.id===deckStart&&x.sc===-1);if(i>=0)deckIdx=i;deckStart=null}deckIdx=clamp(deckIdx,0,SL.length-1);
+  const F={w:1920,h:1080};
+  const counter=el('span',{class:'rname mono'});
+  const tg=(key,label)=>{const b=el('button',{class:'rtog'+(REC[key]?' on':'')},label);b.onclick=()=>{REC[key]=!REC[key];saveRec();b.classList.toggle('on',REC[key]);apply()};return b};
+  const fsBtn=el('button',{class:'rtog'},'Pantalla completa');fsBtn.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+  const ovBtn=el('button',{class:'rtog'},'Diapositivas');ovBtn.onclick=()=>toggleOv();
+  const tools=el('div',{class:'rtools'},el('a',{class:'rexit',href:'#'},'← Salir'),el('span',{class:'rname'},'Presentación · Fisiología en modelos'),el('span',{class:'gsp'}),counter,ovBtn,tg('inctl','Controles en la diapositiva'),tg('ro','Lecturas'),fsBtn);
+  const hints=el('div',{class:'rhints'},'→ / espacio / AvPág: siguiente · ← / RePág: anterior · clic: avanzar · G: diapositivas · K: controles en la diapositiva · H: ocultar herramientas · F: pantalla completa · Esc: salir');
+  const frame=el('div',{class:'frame f16x9 deck',style:`width:${F.w}px;height:${F.h}px`});
+  const layer=el('div',{class:'mlayer'});
+  const over=el('div',{class:'fslide'});
+  const num2=el('div',{class:'snum'});
+  frame.append(layer,over,num2);
+  const scaler=el('div',{class:'rscale'},frame);const area=el('div',{class:'rarea'},scaler);
+  const panel=el('div',{class:'panel'});const dock=el('aside',{class:'rdock'},el('div',{class:'phead'},'Controles (no aparecen en la diapositiva)'),panel);
+  const ov=el('div',{class:'dov'});
+  const view=el('div',{class:'rview'},tools,el('div',{class:'rbody'},area,dock),hints,ov);
+  app.append(view);
+  // carga de modelo
+  let curM=null,ctx=null,inst=null,parts={};
+  function loadModel(m){cancelAnimationFrame(raf);raf=0;if(inst&&inst.destroy)inst.destroy();layer.innerHTML='';panel.innerHTML='';
+    const tp=topicOf(m);frame.style.setProperty('--acc',tp.hex);
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','fsvg');const vb=m.vb||[800,480];svg.setAttribute('viewBox',`0 0 ${vb[0]} ${vb[1]}`);
+    const fHead=el('div',{class:'fhead'},el('div',{class:'ftopic'},tp.t+' · '+num(m)),el('div',{class:'ftitle'},title(m)));
+    const fStage=el('div',{class:'fstage'},svg);
+    const cLabel=el('div',{class:'clabel'}),cTitle=el('div',{class:'ctitle'}),cText=el('div',{class:'ctext'});
+    const fCap=el('div',{class:'fcap'},cLabel,cTitle,cText);const fRo=el('div',{class:'fro'});const fSide=el('div',{class:'fside'},fCap,fRo);
+    const n=(m.guide||[]).length+(m.clinic||[]).length;const prog=el('div',{class:'fprog'},...Array.from({length:n},(_,i)=>el('i',{class:i>=(m.guide||[]).length?'cl':''})));
+    const fCtl=el('div',{class:'fctrl'});layer.append(fHead,fStage,fCtl,fSide,prog);
+    ctx=makeCtx(m,panel,fStage);ctx.svg=svg;inst=m.init(ctx)||{};current=inst;
+    const ro=panel.querySelector('.readouts');if(ro)fRo.append(ro);
+    startLoop(inst);curM=m;parts={fSide,fCap,cLabel,cTitle,cText,prog,fCtl};placeCtl();
+    layer.classList.remove('in');void layer.offsetWidth;layer.classList.add('in')}
+  function placeCtl(){if(!parts.fCtl)return;(REC.inctl?parts.fCtl:dock).append(panel);layer.classList.toggle('noctl',!REC.inctl);view.classList.toggle('dockon',!REC.inctl&&REC.dock)}
+  function fit(){if(!parts.fSide)return;let f=1;frame.style.setProperty('--fs',1);while(f>0.66&&parts.fSide.scrollHeight>parts.fSide.clientHeight+1){f-=0.04;frame.style.setProperty('--fs',f.toFixed(2))}}
+  function caption(label,t,d,instant){const p=parts;const upd=()=>{p.cLabel.textContent=label;p.cTitle.textContent=t;p.cText.textContent=d;p.fCap.classList.remove('out');fit();setTimeout(fit,400)};if(instant)upd();else{p.fCap.classList.add('out');setTimeout(upd,260)}}
+  function overlay(html,cls){over.className='fslide on '+(cls||'');over.innerHTML='';over.append(html)}
+  function hideOverlay(){over.classList.remove('on')}
+  function show(i,dir){deckIdx=clamp(i,0,SL.length-1);const s=SL[deckIdx];counter.textContent=(deckIdx+1)+' / '+SL.length;num2.textContent=(deckIdx+1)+' / '+SL.length;
+    if(s.k==='title'){frame.style.setProperty('--acc','#1f1d1a');overlay(el('div',{class:'sl-title'},el('div',{class:'cv-topic'},'Fisiología gastrointestinal'),el('div',{class:'cv-title'},'Fisiología en modelos'),el('div',{class:'cv-q'},'Modelos interactivos del tubo digestivo'),
+      el('div',{class:'agenda'},...TOPICS.map((tp,k)=>el('div',{class:'ag'},el('i',{style:`background:${tp.hex}`}),el('b',{},(k+1)+'. '+tp.t),el('span',{},tp.ids.length+' modelos'))))),'title');return}
+    if(s.k==='topic'){const tp=s.tp;frame.style.setProperty('--acc',tp.hex);overlay(el('div',{class:'sl-topic'},el('div',{class:'cv-topic'},'Sección '+(TOPICS.indexOf(tp)+1)),el('div',{class:'cv-title'},tp.t),el('div',{class:'cv-q'},tp.sub),
+      el('ol',{class:'mlist'},...MODELS.filter(m=>tp.ids.includes(m.id)).map(m=>el('li',{},el('span',{class:'mono'},num(m)),' ',title(m))))),'topic');return}
+    if(s.k==='end'){frame.style.setProperty('--acc','#1f1d1a');overlay(el('div',{class:'sl-title'},el('div',{class:'cv-title'},'Gracias'),el('div',{class:'cv-q'},'Preguntas y discusión')),'title');return}
+    const m=s.m;const fresh=curM!==m;if(fresh)loadModel(m);
+    const steps=m.guide||[];const ns=steps.length;
+    [...parts.prog.children].forEach((e,k)=>{const pos=s.sc!=null&&s.sc>=0?s.sc:(s.cl!=null?ns+s.cl:-1);e.classList.toggle('done',k<pos);e.classList.toggle('on',k===pos)});
+    if(s.sc===-1){if(m.reset)ctx.set(m.reset);overlay(el('div',{class:'sl-model'},el('div',{class:'cv-topic'},topicOf(m).t+' · '+num(m)),el('div',{class:'cv-title'},title(m)),el('div',{class:'cv-q'},m.q),
+        el('ol',{class:'mlist steps'},...steps.map(g=>el('li',{},g.t)))),'model');caption('',m.q,m.desc,true);return}
+    hideOverlay();
+    if(s.sc!=null){const g=steps[s.sc];if(g.set)ctx.tween(g.set,fresh?10:1000);if(g.do)g.do(ctx,inst);caption('Paso '+(s.sc+1)+' de '+ns,g.t,g.d,fresh)}
+    else{const c=m.clinic[s.cl];if(c.set)ctx.tween(c.set,fresh?10:1000);if(c.do)c.do(ctx,inst);caption('Fisiopatología',c.t,c.d,fresh)}}
+  const next=()=>show(deckIdx+1,1),prev=()=>show(deckIdx-1,-1);
+  frame.addEventListener('click',e=>{if(e.target.closest('.fctrl'))return;const r=frame.getBoundingClientRect();if(e.clientX-r.left<r.width/4)prev();else next()});
+  // vista general
+  function buildOv(){ov.innerHTML='';const box=el('div',{class:'dov-in'},el('div',{class:'dov-h'},el('b',{},'Diapositivas'),el('button',{class:'rtog',onclick:()=>toggleOv(false)},'Cerrar')));
+    const cols=el('div',{class:'dov-cols'});let col=null;
+    SL.forEach((s,i)=>{if(s.k==='title'||s.k==='end'){const a=el('button',{class:'dov-it big'+(i===deckIdx?' on':'')},(i+1)+' · '+(s.k==='title'?'Portada':'Cierre'));a.onclick=()=>{toggleOv(false);show(i)};(col||cols).append(a);return}
+      if(s.k==='topic'){col=el('div',{class:'dov-col',style:`--acc:${s.tp.hex}`});cols.append(col);const a=el('button',{class:'dov-it topic'+(i===deckIdx?' on':'')},s.tp.t);a.onclick=()=>{toggleOv(false);show(i)};col.append(a);return}
+      const lbl=s.sc===-1?num(s.m)+' · '+title(s.m):(s.sc!=null?'   '+(s.sc+1)+'. '+s.m.guide[s.sc].t:'   ⚕ '+s.m.clinic[s.cl].t);
+      const a=el('button',{class:'dov-it'+(s.sc===-1?' mod':' sub')+(s.cl!=null?' cl':'')+(i===deckIdx?' on':'')},lbl);a.onclick=()=>{toggleOv(false);show(i)};col.append(a)});
+    box.append(cols);ov.append(box)}
+  function toggleOv(v){const on=v==null?!ov.classList.contains('on'):v;if(on)buildOv();ov.classList.toggle('on',on)}
+  function apply(){view.classList.toggle('noui',!REC.ui);frame.classList.toggle('noro',!REC.ro);placeCtl();setTimeout(fit,30);
+    requestAnimationFrame(()=>{const aw=area.clientWidth-(REC.ui?32:0),ah=area.clientHeight-(REC.ui?32:0);const s=Math.min(aw/F.w,ah/F.h);frame.style.transform=`scale(${s})`;scaler.style.width=F.w*s+'px';scaler.style.height=F.h*s+'px'})}
+  const onR=()=>apply();window.addEventListener('resize',onR);document.addEventListener('fullscreenchange',onR);
+  cleanup.push(()=>{window.removeEventListener('resize',onR);document.removeEventListener('fullscreenchange',onR)});
+  let ct;const mv=()=>{frame.classList.remove('nocur');clearTimeout(ct);ct=setTimeout(()=>frame.classList.add('nocur'),2500)};view.addEventListener('mousemove',mv);mv();cleanup.push(()=>clearTimeout(ct));
+  keyHandler=e=>{const t=e.target.tagName;if(t==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+    if(k==='k'||k==='K'){REC.inctl=!REC.inctl;saveRec();apply();return}
+    if(ov.classList.contains('on')&&k==='Escape'){toggleOv(false);return}
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='ArrowDown'){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev()}
+    else if(k==='Home'){show(0)}else if(k==='End'){show(SL.length-1)}
+    else if(k==='g'||k==='G'){toggleOv()}else if(k==='h'||k==='H'){REC.ui=!REC.ui;saveRec();apply()}else if(k==='c'||k==='C'){REC.dock=!REC.dock;saveRec();apply()}
+    else if(k==='f'||k==='F'){fsBtn.click()}else if(k==='Escape'&&!document.fullscreenElement){location.hash=curM?curM.id:''}};
+  document.addEventListener('keydown',keyHandler);
+  apply();show(deckIdx);frame.classList.add('enter');
+}
+function openDrawer(){document.body.classList.add('drawer')}
+function closeDrawer(){document.body.classList.remove('drawer')}
+function route(){const h=location.hash.replace('#','');if(h==='presentacion'){renderDeck();return}if(h.startsWith('rec-')){const m=MODELS.find(x=>x.id===h.slice(4));if(m){const at=recScene;recScene=null;renderRecord(m,at);return}}
+  const m=MODELS.find(x=>x.id===h);if(m)renderModel(m);else renderHome()}
+function boot(){
+  sortModels();
+  document.getElementById('menu').onclick=()=>document.body.classList.contains('drawer')?closeDrawer():openDrawer();
+  document.getElementById('scrim').onclick=closeDrawer;
+  document.getElementById('toc').addEventListener('click',e=>{if(e.target.closest('a'))closeDrawer()});
+  window.addEventListener('hashchange',route);route();
+}
+
+/* ===================== CAPÍTULO 63 ===================== */
+
+/* ---------- 1. Ondas lentas y espigas ---------- */
+model({id:'ondas-lentas',cap:63,min:5,
+  q:'¿Por qué el intestino se contrae a un ritmo fijo?',
+  desc:'Ondas lentas, potenciales en espiga y el umbral de −40 mV: qué decide si el músculo liso gastrointestinal se contrae y con cuánta fuerza.',
+  thumb(s){let d='M10,95';for(let x=10;x<=290;x+=2){const ph=((x-10)/70)%1;const w=ph<.15?ph/.15:ph<.55?1-.15*(ph-.15)/.4:ph<.75?.85*(1-(ph-.55)/.2):0;d+=`L${x},${95-w*45}`}S('path',{d,fill:'none',stroke:C.ink,'stroke-width':2.5},s);S('line',{x1:10,x2:290,y1:62,y2:62,stroke:C.red,'stroke-dasharray':'5 4'},s);[0,1,2,3].forEach(k=>{[0,5,10].forEach(o=>S('line',{x1:30+k*70+o,x2:30+k*70+o,y1:52,y2:24,stroke:C.red,'stroke-width':2},s))})},
+  reset:{seg:'duo',amp:10,dist:0,ach:0,na:0},
+  notes:['Potencial de reposo medio −56 mV; ondas lentas de 5–15 mV; umbral de espiga −40 mV; 1–10 espigas/s.',
+    'Desplazamientos del reposo (mV) = +7 × distensión + 9 × ACh − 12 × noradrenalina. Son pesos elegidos para que el modelo se comporte de forma cualitativamente correcta, no valores medidos.',
+    'Frecuencia de espigas = 1 + 1,5 × (mV por encima de −40), con tope de 10/s. La tensión sigue a la frecuencia de espigas con una constante de tiempo de 1,2 s (entrada de Ca²⁺).',
+    'Tiempo simulado al doble de la velocidad real.'],
+  guide:[
+    {t:'Las ondas lentas solas no contraen',d:'En ayuno, el potencial oscila sin cruzar −40 mV. Las ondas lentas solo dejan entrar Na⁺, no Ca²⁺, así que la tensión casi no cambia. Las genera la red de células intersticiales de Cajal, que hace de marcapasos.',set:{seg:'duo',amp:10,dist:0,ach:0,na:0}},
+    {t:'Cruzar el umbral dispara espigas',d:'La distensión despolariza la membrana. Ahora el pico de cada onda lenta pasa de −40 mV y aparecen espigas: potenciales de acción por canales de Ca²⁺–Na⁺, lentos y largos. El Ca²⁺ que entra activa la calmodulina y el músculo se contrae.',set:{dist:70,ach:0,na:0}},
+    {t:'Más arriba del umbral, más fuerza',d:'Con acetilcolina parasimpática además de distensión, el pico sube más. Hay más espigas por onda y la contracción es más fuerte. La onda lenta fija cuándo hay contracción; las espigas, cuánta fuerza.',set:{dist:80,ach:60,na:0}},
+    {t:'Cada región tiene su ritmo',d:'Cambia a cuerpo gástrico (3/min) o íleon terminal (8–9/min). El duodeno llega a 12/min. La frecuencia de las ondas lentas es el techo de la frecuencia de contracción en cada tramo.',set:{seg:'est'}},
+    {t:'El simpático hiperpolariza',d:'La noradrenalina vuelve más negativo el reposo. Aunque haya distensión, los picos ya no alcanzan −40 mV y la actividad motora se apaga.',set:{seg:'duo',dist:70,ach:30,na:80}},
+    {t:'Despolarización total: contracción tónica',d:'Si el reposo mismo llega al umbral, las espigas son continuas y la contracción ya no sigue el ritmo eléctrico básico: se sostiene. Esto ocurre en esfínteres o con estímulo intenso.',set:{dist:100,ach:100,na:0}}],
+  init(ctx){
+    ctx.section('Región del tubo');
+    ctx.seg({key:'seg',options:[['est','Cuerpo gástrico'],['duo','Duodeno'],['ile','Íleon terminal']],val:'duo'});
+    ctx.section('Moduladores del potencial de reposo');
+    ctx.slider({key:'dist',label:'Distensión de la pared',min:0,max:100,val:0,unit:'%'});
+    ctx.slider({key:'ach',label:'Acetilcolina (parasimpático)',min:0,max:100,val:0,unit:'%'});
+    ctx.slider({key:'na',label:'Noradrenalina (simpático)',min:0,max:100,val:0,unit:'%'});
+    ctx.slider({key:'amp',label:'Amplitud de la onda lenta',min:5,max:15,val:10,unit:'mV'});
+    ctx.section('Lectura');
+    ctx.readouts([['rate','Ritmo eléctrico básico','ondas/min'],['base','Potencial de reposo','mV'],['peak','Pico de la onda lenta','mV'],['spk','Espigas en la última onda',''],['force','Tensión actual','%'],['mode','Patrón','',true]]);
+    const st=ctx.state,svg=ctx.svg,WIN=40;
+    const P1=Plot(svg,{x:70,y:34,w:700,h:200,xmin:0,xmax:WIN,ymin:-75,ymax:-10,yticks:[-70,-60,-50,-40,-30,-20].map(v=>[v,String(v)]),ylab:'Potencial de membrana (mV)',title:'– – umbral de espiga −40 mV'});
+    P1.hline(-40,{color:C.red,dash:'6 4',w:1.4});
+    const baseLn=P1.hline(-56,{color:C.blue,dash:'2 4'});
+    const baseLbl=T(P1.layer,6,0,'Reposo',{size:10,fill:C.blue});
+    const spikeP=S('path',{fill:'none',stroke:C.red,'stroke-width':1.3},P1.layer);
+    const vm=P1.line(null,{color:C.ink,w:1.8});
+    const P2=Plot(svg,{x:70,y:290,w:700,h:105,xmin:0,xmax:WIN,ymin:0,ymax:110,yticks:[[0,'0'],[50,'50'],[100,'100']],ylab:'Tensión del músculo (%)',xticks:[0,10,20,30,40].map(v=>[v,v===WIN?'ahora':`−${WIN-v} s`])});
+    const area=S('path',{fill:C.teal,opacity:.18},P2.layer);const ten=P2.line(null,{color:C.teal,w:2.2});
+    // banda muscular
+    T(svg,70,446,'Células musculares lisas\n(capa circular)',{size:11,fill:C.muted});
+    const cells=[];for(let i=0;i<11;i++){const cx=262+i*48;cells.push({cx,e:S('ellipse',{cx,cy:452,rx:22,ry:7,fill:C.muscle,stroke:C.edge,'stroke-width':1},svg),n:S('ellipse',{cx,cy:452,rx:4,ry:2.4,fill:'#c2607a',opacity:.7},svg)})}
+    const ca=S('g',{},svg);
+    const buf=[];let t=0,ph=0,acc=0,T_=0,cnt=0,lastSpk=0;
+    const per={est:20,duo:5,ile:60/8.5};
+    function shape(p){if(p<.15)return .5-.5*Math.cos(Math.PI*p/.15);if(p<.55)return 1-.15*(p-.15)/.4;if(p<.75)return .85*(.5+.5*Math.cos(Math.PI*(p-.55)/.2));return 0}
+    const base=()=>-56+0.07*st.dist+0.09*st.ach-0.12*st.na;
+    function step(h){const P=per[st.seg];ph+=h/P;if(ph>=1){ph-=1;lastSpk=cnt;cnt=0}
+      const w=shape(ph),b=base(),v=b+st.amp*w;let r=v>-40?Math.min(10,1+1.5*(v+40)):0;let s=0;acc+=r*h;if(acc>=1){acc-=1;s=1;cnt++}if(r===0)acc=0;
+      const target=Math.min(100,r*10)+(st.seg==='est'?12*w:0);T_+=(target-T_)*h/1.2;t+=h;buf.push([t,v,s,T_]);while(buf.length&&buf[0][0]<t-WIN)buf.shift()}
+    function draw(){const t0=t-WIN;vm.set(buf.map(q=>[q[0]-t0,q[1]]));let d='';buf.forEach(q=>{if(q[2]){const x=P1.sx(q[0]-t0);d+=`M${x.toFixed(1)},${P1.sy(q[1]).toFixed(1)}V${P1.sy(Math.min(-12,q[1]+24)).toFixed(1)}`}});spikeP.setAttribute('d',d);
+      const pts=buf.map(q=>[q[0]-t0,q[3]]);ten.set(pts);area.setAttribute('d',pts.length?'M'+P2.sx(pts[0][0])+','+P2.sy(0)+'L'+pts.map(q=>P2.sx(q[0]).toFixed(1)+','+P2.sy(q[1]).toFixed(1)).join('L')+'L'+P2.sx(pts[pts.length-1][0])+','+P2.sy(0)+'Z':'');
+      const b=base();baseLn.set(b);setA(baseLbl,{y:P1.sy(b)+12});
+      const k=T_/100;cells.forEach(c=>{setA(c.e,{rx:22-9*k,ry:7+5*k,fill:k>.05?'#ef8f9b':C.muscle})});
+      while(ca.firstChild)ca.removeChild(ca.firstChild);const n=Math.round(k*3);if(n)cells.forEach((c,i)=>{for(let j=0;j<n;j++)S('circle',{cx:c.cx-8+j*8,cy:452+((i+j)%2?3:-3),r:1.8,fill:'#fff'},ca)});
+      T(ca,770,478,k>.05?'contracción: Ca²⁺ intracelular ↑':'relajadas',{size:10,fill:C.muted,anchor:'end'})}
+    function update(){const b=base(),pk=b+st.amp;ctx.ro('rate',60/per[st.seg],1);ctx.ro('base',b,1);ctx.ro('peak',pk,1);
+      ctx.ro('mode',b>=-40?'Contracción tónica (espigas continuas)':pk>-40?'Contracciones rítmicas':'Solo ondas lentas',0,b>=-40)}
+    ctx.onChange(update);
+    for(let i=0;i<600;i++)step(0.02);
+    return {update,frame(dt){let a=dt*2;while(a>0){const h=Math.min(.02,a);step(h);a-=h}draw();ctx.ro('spk',lastSpk);ctx.ro('force',T_,0)}};
+  }});
+
+/* ---------- 2. Peristaltismo y ley del intestino ---------- */
+model({id:'peristaltismo',cap:63,min:5,
+  q:'¿Por qué el contenido avanza siempre hacia el ano?',
+  desc:'La distensión dispara un anillo de contracción por detrás del bolo y una relajación receptiva por delante. Es la ley del intestino, y depende del plexo mientérico.',
+  thumb(s){let top='M10,70',bot='M10,70';const r=x=>18+22*Math.exp(-(((x-170)/28)**2))-12*Math.exp(-(((x-115)/14)**2))+6*Math.exp(-(((x-230)/30)**2));let d1='',d2='';for(let x=10;x<=290;x+=4){d1+=(x===10?'M':'L')+x+','+(70-r(x));d2+=(x===10?'M':'L')+x+','+(70+r(x))}S('path',{d:d1,fill:'none',stroke:'#e8909b','stroke-width':6},s);S('path',{d:d2,fill:'none',stroke:'#e8909b','stroke-width':6},s);S('ellipse',{cx:170,cy:70,rx:26,ry:34,fill:'#a16207',opacity:.8},s);S('path',{d:'M250,70h30m-8,-6l8,6l-8,6',stroke:C.ink,'stroke-width':2.5,fill:'none'},s)},
+  reset:{size:60,plexo:true,atr:0,reg:'prox',hirsch:false},
+  notes:['Velocidad de la onda: 2 cm/s en el intestino proximal y 0,5 cm/s en el distal; cada onda avanza 5–10 cm según la distensión y luego se extingue.',
+    'El anillo de contracción aparece 2–3 cm por detrás del punto distendido.',
+    'Sin plexo mientérico, el peristaltismo queda débil (8 % de la fuerza). La atropina reduce el impulso colinérgico de forma proporcional (hasta 90 %).',
+    'La dilatación proximal de la enfermedad de Hirschsprung crece con el tiempo de estancamiento; su magnitud es ilustrativa.'],
+  guide:[
+    {t:'La distensión es el estímulo',d:'El bolo estira la pared. Los receptores de estiramiento activan el sistema nervioso entérico, y 2–3 cm por detrás del bolo se forma un anillo de contracción del músculo circular.',set:{size:60,plexo:true,atr:0,reg:'prox',hirsch:false}},
+    {t:'Contracción atrás, relajación adelante',d:'Las neuronas excitadoras ascendentes (ACh, sustancia P) contraen detrás del bolo. Las inhibidoras descendentes (VIP, óxido nítrico) relajan varios centímetros por delante. Esta relajación receptiva hace que la onda avance hacia el ano y se apague en sentido oral. Es la ley del intestino.',set:{size:80}},
+    {t:'Proximal rápido, distal lento',d:'Las ondas viajan a 0,5–2 cm/s: más rápido en el intestino proximal que en el distal. Por eso el quimo se reparte por la mucosa sin atravesar el intestino de golpe.',set:{reg:'dist'}},
+    {t:'Sin plexo mientérico no hay ley del intestino',d:'Apaga el plexo. Desaparecen la relajación receptiva y el anillo coordinado, y el peristaltismo queda débil o nulo. Pasa lo mismo cuando falta el plexo de nacimiento.',set:{reg:'prox',plexo:false}},
+    {t:'La atropina también lo frena',d:'Bloquear las terminaciones colinérgicas del plexo reduce mucho el peristaltismo o lo detiene, aunque el plexo esté intacto.',set:{plexo:true,atr:85}}],
+  clinic:[{t:'Enfermedad de Hirschsprung (megacolon)',d:'Un segmento distal sin células ganglionares no puede propagar ondas ni relajarse. El contenido se detiene ahí y el intestino proximal se dilata.',set:{plexo:true,atr:0,hirsch:true,reg:'prox',size:70}}],
+  init(ctx){
+    ctx.section('Contenido');
+    ctx.slider({key:'size',label:'Tamaño del bolo (distensión)',min:10,max:100,val:60,unit:'%'});
+    ctx.seg({key:'reg',label:'Región',options:[['prox','Intestino proximal'],['dist','Intestino distal']],val:'prox'});
+    ctx.section('Sistema nervioso entérico');
+    ctx.toggle({key:'plexo',label:'Plexo mientérico funcional',val:true});
+    ctx.slider({key:'atr',label:'Atropina (bloqueo colinérgico)',min:0,max:100,val:0,unit:'%'});
+    ctx.toggle({key:'hirsch',label:'Segmento aganglionar distal',val:false});
+    ctx.section('Lectura');
+    ctx.readouts([['v','Velocidad de la onda','cm/s'],['reach','Recorrido por onda','cm'],['rr','Relajación receptiva',''],['pos','Avance total','cm'],['state','Estado','',true]]);
+    const st=ctx.state,svg=ctx.svg;const X0=40,X1=760,CY=165,R0=26,PX=18;const XA=540;
+    T(svg,X0,40,'← boca',{size:12,fill:C.muted});T(svg,X1,40,'ano →',{size:12,fill:C.muted,anchor:'end'});
+    const agz=S('rect',{x:XA,y:70,width:X1-XA,height:190,fill:'#fee2e2',opacity:0},svg);const agl=T(svg,XA+8,84,'Segmento sin células ganglionares',{size:11,fill:C.red,opacity:0});
+    const wallT=S('path',{fill:C.muscle,stroke:C.edge,'stroke-width':1},svg),wallB=S('path',{fill:C.muscle,stroke:C.edge,'stroke-width':1},svg),lum=S('path',{fill:C.lumen},svg);
+    const bol=S('ellipse',{fill:C.brown,opacity:.85},svg);
+    const neur=S('g',{},svg);
+    const lblRing=S('g',{},svg),lblRel=S('g',{},svg);
+    // escala
+    S('line',{x1:X0,x2:X0+5*PX,y1:262,y2:262,stroke:C.ink,'stroke-width':2},svg);T(svg,X0,277,'5 cm',{size:10,fill:C.muted});
+    // leyenda
+    S('circle',{cx:300,cy:271,r:5,fill:C.green},svg);T(svg,310,275,'Neurona excitadora (ACh, sustancia P)',{size:10.5,fill:C.muted});
+    S('circle',{cx:530,cy:271,r:5,fill:C.blue},svg);T(svg,540,275,'Neurona inhibidora (VIP, NO)',{size:10.5,fill:C.muted});
+    const P=Plot(svg,{x:70,y:320,w:700,h:120,xmin:0,xmax:60,ymin:0,ymax:40,yticks:[[0,'0'],[20,'20'],[40,'40 cm']],ylab:'Posición del bolo a lo largo del tubo',xticks:[[0,'−60 s'],[30,'−30 s'],[60,'ahora']]});
+    const pl=P.line(null,{color:C.brown,w:2.2});
+    let xb=X0+90,wave={on:true,trav:0,int:0},pause=0,dil=0,total=0,tt=0;const hist=[];
+    const g=(x,s)=>Math.exp(-(x*x)/(2*s*s));
+    function params(){const drive=st.plexo?(1-0.9*st.atr/100):0.08;const vcm=(st.reg==='prox'?2:0.5)*drive;const reach=5+5*st.size/100;return{drive,vcm,reach}}
+    function rr(x){const size=st.size/100;const {drive}=params();let r=R0+12*size*g(x-xb,22);
+      const ring=xb-48;r-=0.75*R0*drive*wave.int*g(x-ring,13);
+      if(st.plexo&&wave.int>0)r+=7*wave.int*g(x-(xb+70),38);
+      if(st.hirsch){if(x>XA)r-=6;else r+=dil*g(Math.max(0,XA-90-x),0.0001+160)*(x<XA?1:0)}
+      return Math.max(4,r)}
+    function draw(){let top='',bot='',it='',ib='';const xs=[];for(let x=X0;x<=X1;x+=4)xs.push(x);
+      const rs=xs.map(rr);
+      top='M'+xs.map((x,i)=>`${x},${CY-rs[i]-10}`).join('L')+'L'+xs.slice().reverse().map((x,i)=>`${x},${CY-rs[rs.length-1-i]}`).join('L')+'Z';
+      bot='M'+xs.map((x,i)=>`${x},${CY+rs[i]+10}`).join('L')+'L'+xs.slice().reverse().map((x,i)=>`${x},${CY+rs[rs.length-1-i]}`).join('L')+'Z';
+      const l='M'+xs.map((x,i)=>`${x},${CY-rs[i]}`).join('L')+'L'+xs.slice().reverse().map((x,i)=>`${x},${CY+rs[rs.length-1-i]}`).join('L')+'Z';
+      wallT.setAttribute('d',top);wallB.setAttribute('d',bot);lum.setAttribute('d',l);
+      const size=st.size/100;setA(bol,{cx:xb,cy:CY,rx:16+10*size,ry:Math.max(6,rr(xb)-4)});
+      while(neur.firstChild)neur.removeChild(neur.firstChild);
+      if(st.plexo){for(let x=X0+10;x<X1;x+=26){let col='#cbd5e1';if(wave.int>0.05){if(x>xb-75&&x<xb-5)col=C.green;else if(x>xb+15&&x<xb+130)col=C.blue}if(st.hirsch&&x>XA)col='#fecaca';S('circle',{cx:x,cy:CY-rr(x)-5,r:3.6,fill:col,stroke:'#fff','stroke-width':1},neur)}}
+      while(lblRing.firstChild)lblRing.removeChild(lblRing.firstChild);while(lblRel.firstChild)lblRel.removeChild(lblRel.firstChild);
+      if(wave.int>0.2&&params().drive>0.2){const x=xb-48;arrow(lblRing,x,CY+R0+44,x,CY+rr(x)+14,{w:1.5,color:C.green});T(lblRing,x,CY+R0+58,'Anillo de contracción',{size:11,anchor:'middle',fill:C.green,weight:600})}
+      if(wave.int>0.2&&st.plexo){const x=xb+70;T(lblRel,x,CY-R0-34,'Relajación receptiva',{size:11,anchor:'middle',fill:C.blue,weight:600})}
+      setA(agz,{opacity:st.hirsch?.6:0});setA(agl,{opacity:st.hirsch?1:0});
+      const t0=tt-60;pl.set(hist.map(q=>[q[0]-t0,q[1]]))}
+    function frame(dt){tt+=dt;const {drive,vcm,reach}=params();
+      if(wave.on){wave.int=Math.min(1,wave.int+dt*3);let v=vcm*PX;if(st.hirsch&&xb+20>XA-4){v=0;dil=Math.min(22,dil+dt*2)}
+        xb+=v*dt;wave.trav+=v/PX*dt;total+=v/PX*dt;if(wave.trav>=reach||(v===0&&wave.int>=1&&(pause+=dt)>2.2)){wave.on=false;pause=1.2}}
+      else{wave.int=Math.max(0,wave.int-dt*2.5);pause-=dt;if(pause<=0){wave={on:true,trav:0,int:wave.int};pause=0}}
+      if(xb>X1-30){xb=X0+90;}
+      hist.push([tt,(xb-X0)/PX]);while(hist.length&&hist[0][0]<tt-60)hist.shift();
+      draw();ctx.ro('pos',total,1)}
+    function update(){const {drive,vcm,reach}=params();ctx.ro('v',vcm,2);ctx.ro('reach',reach,1);ctx.ro('rr',st.plexo?'Sí':'No');
+      let s='Peristaltismo eficaz';let al=false;if(!st.plexo){s='Peristaltismo débil o nulo (sin plexo)';al=true}else if(st.atr>50){s='Peristaltismo deprimido por atropina';al=true}if(st.hirsch){s='Contenido detenido en el segmento aganglionar';al=true}ctx.ro('state',s,0,al);if(!st.hirsch)dil=0}
+    ctx.onChange(update);
+    return {update,frame};
+  }});
+
+/* ---------- 3. Hormonas gastrointestinales ---------- */
+model({id:'hormonas',cap:63,min:6,vb:[800,470],
+  q:'¿Qué hormona libera cada componente de la comida?',
+  desc:'Gastrina, CCK, secretina, GIP y motilina: activa qué hay en la luz y observa qué células responden, por dónde viajan sus hormonas y qué efecto neto tienen en cada órgano.',
+  thumb(s){const cols=[C.amber,C.violet,C.blue,C.teal,C.pink];cols.forEach((c,i)=>{S('circle',{cx:40,cy:20+i*25,r:9,fill:c},s);for(let k=0;k<5;k++)S('circle',{cx:70+k*30+i*6,cy:20+i*25,r:3.5,fill:c,opacity:1-k*.15},s)});S('rect',{x:225,y:10,width:14,height:120,rx:7,fill:'#fecaca'},s)},
+  reset:{protA:false,distG:false,vago:false,acidA:false,acidD:false,fatD:false,protD:false,glcD:false,ayuno:false},
+  notes:['Los niveles hormonales son índices 0–1 que combinan los estímulos de la tabla de hormonas gastrointestinales del texto. Los pesos son didácticos.',
+    'El efecto neto en cada blanco es la suma ponderada de las hormonas que actúan sobre él, más el efecto vagal directo sobre el ácido y las enzimas.',
+    'La motilina se libera en ayuno de forma cíclica, cada ~90 min; aquí el ciclo dura 15 s. Cualquier nutriente la suprime.'],
+  guide:[
+    {t:'Proteína en el antro → gastrina',d:'Los productos de la carne y la distensión estimulan a las células G del antro. La gastrina llega a la sangre y estimula la secreción ácida y el crecimiento de la mucosa gástrica.',set:{protA:true,distG:true,vago:false,acidA:false,acidD:false,fatD:false,protD:false,glcD:false,ayuno:false}},
+    {t:'El ácido apaga su propia señal',d:'Cuando el antro se acidifica, se inhibe la liberación de gastrina. Es una retroalimentación negativa que limita la secreción ácida.',set:{acidA:true}},
+    {t:'Ácido en el duodeno → secretina',d:'Las células S responden al quimo ácido. La secretina estimula el bicarbonato pancreático y el biliar, e inhibe la secreción ácida gástrica.',set:{protA:false,distG:false,acidA:false,acidD:true}},
+    {t:'Grasa y peptonas → CCK',d:'Las células I liberan CCK. La CCK contrae la vesícula, estimula las enzimas pancreáticas y frena el vaciamiento gástrico. Así el quimo graso llega más despacio y se digiere mejor.',set:{acidD:false,fatD:true,protD:true}},
+    {t:'Glucosa → GIP → insulina',d:'Las células K responden a grasa, proteína y glucosa. En concentraciones fisiológicas su efecto principal es estimular la insulina, por delante de la inhibición gástrica.',set:{fatD:false,protD:false,glcD:true}},
+    {t:'Ayuno → motilina',d:'Sin comida en la luz, la motilina se libera en pulsos y dispara los complejos mioeléctricos interdigestivos, que barren estómago e intestino cada ~90 min.',set:{glcD:false,ayuno:true}}],
+  init(ctx){
+    ctx.section('Estómago');
+    ctx.toggle({key:'protA',label:'Proteína en el antro'});ctx.toggle({key:'distG',label:'Distensión gástrica'});ctx.toggle({key:'vago',label:'Estímulo vagal (fase cefálica)'});ctx.toggle({key:'acidA',label:'Antro muy ácido'});
+    ctx.section('Duodeno y yeyuno');
+    ctx.toggle({key:'acidD',label:'Ácido (pH < 4,5)'});ctx.toggle({key:'fatD',label:'Grasa (ácidos grasos)'});ctx.toggle({key:'protD',label:'Peptonas y proteosas'});ctx.toggle({key:'glcD',label:'Glucosa'});
+    ctx.toggle({key:'ayuno',label:'Ayuno prolongado'});
+    const st=ctx.state,svg=ctx.svg;
+    const H=[['g','Gastrina','G',C.amber,95],['cck','CCK','I',C.violet,235],['s','Secretina','S',C.blue,290],['gip','GIP','K',C.teal,345],['mot','Motilina','M',C.pink,400]];
+    const VX=300;
+    S('rect',{x:20,y:30,width:250,height:130,rx:16,fill:'#fff7ed',stroke:'#fed7aa'},svg);T(svg,34,52,'Antro gástrico',{size:12,weight:600});
+    S('rect',{x:20,y:185,width:250,height:265,rx:16,fill:'#fff7ed',stroke:'#fed7aa'},svg);T(svg,34,207,'Duodeno y yeyuno',{size:12,weight:600});
+    S('rect',{x:VX-11,y:22,width:22,height:436,rx:11,fill:'#fee2e2'},svg);
+    const vt=T(svg,0,0,'Sangre portal → circulación',{size:11,fill:C.red,anchor:'middle'});vt.setAttribute('transform',`translate(${VX+4},240) rotate(-90)`);
+    const cells={},bars={},lumTxt={};
+    H.forEach(([k,n,l,col,y])=>{cells[k]=S('circle',{cx:150,cy:y,r:15,fill:col,opacity:.25},svg);T(svg,150,y+4,l,{size:12,weight:700,anchor:'middle',fill:'#fff'});
+      T(svg,175,y-6,n,{size:11,weight:600});S('rect',{x:175,y:y+1,width:90,height:7,rx:3.5,fill:C.faint},svg);bars[k]=S('rect',{x:175,y:y+1,width:0,height:7,rx:3.5,fill:col},svg)});
+    const lum1=S('g',{},svg),lum2=S('g',{},svg);
+    const targets=[['Secreción ácida gástrica',{g:1,s:-.6,gip:-.35},'acid'],['Crecimiento de mucosa gástrica',{g:.7}],['Vaciamiento gástrico',{cck:-.8,s:-.25,gip:-.25,g:.3}],['Enzimas pancreáticas',{cck:1},'enz'],['HCO₃⁻ pancreático',{s:1,cck:.3}],['HCO₃⁻ biliar (conductos)',{s:.8}],['Contracción de la vesícula',{cck:1}],['Liberación de insulina',{gip:.9}],['Complejo motor interdigestivo',{mot:1}]];
+    const TX=350,BX=665,BW=105;T(svg,TX,46,'Efecto neto en el blanco',{size:12,weight:600});T(svg,BX-BW,46,'inhibe',{size:10,fill:C.muted});T(svg,BX+BW,46,'estimula',{size:10,fill:C.muted,anchor:'end'});
+    S('line',{x1:BX,x2:BX,y1:54,y2:450,stroke:C.line},svg);
+    const tb=targets.map(([n,w,x],i)=>{const y=78+i*44;T(svg,TX,y+4,n,{size:12});S('rect',{x:BX-BW,y:y-5,width:BW*2,height:10,rx:5,fill:C.bg},svg);const r=S('rect',{x:BX,y:y-5,width:0,height:10,rx:5,fill:C.ink},svg);return {y,w,r,x}});
+    const parts=S('g',{},svg);let P=[];const lev={g:0,cck:0,s:0,gip:0,mot:0};let tt=0;
+    const cl=v=>clamp(v,0,1);
+    function targetLevels(){const any=st.protA||st.distG||st.acidD||st.fatD||st.protD||st.glcD;
+      let s=cl(.85*st.acidD+.3*st.fatD);
+      let g=cl(.55*st.protA+.35*st.distG+.35*st.vago)*(st.acidA?.25:1)*(1-.4*s);
+      const cck=cl(.6*st.fatD+.55*st.protD+.2*st.acidD), gip=cl(.5*st.fatD+.4*st.protD+.45*st.glcD);
+      const ph=(tt%15)/15;const mot=(st.ayuno&&!any)?(ph<.25?Math.sin(Math.PI*ph/.25):0.05):0;
+      return {g,cck,s,gip,mot}}
+    function frame(dt){tt+=dt;const tl=targetLevels();for(const k in lev)lev[k]+=(tl[k]-lev[k])*Math.min(1,dt/.5);
+      H.forEach(([k,,,col,y])=>{setA(cells[k],{opacity:.25+.75*lev[k]});setA(bars[k],{width:90*lev[k]});
+        tb.forEach(t=>{const w=t.w[k];if(!w)return;const rate=lev[k]*Math.abs(w)*5;if(Math.random()<rate*dt&&P.length<260)P.push({x:166,y,ty:t.y,col,ph:0,c:S('circle',{r:3.6,fill:col},parts)})})});
+      P=P.filter(p=>{p.ph+=dt*1.4;let x,y;const a=p.ph;if(a<.25){x=lerp(166,VX,a/.25);y=p.y}else if(a<.7){x=VX;y=lerp(p.y,p.ty,(a-.25)/.45)}else if(a<1){x=lerp(VX,BX-BW-6,(a-.7)/.3);y=p.ty}else{p.c.remove();return false}p.c.setAttribute('cx',x);p.c.setAttribute('cy',y);return true});
+      tb.forEach(t=>{let v=0;for(const k in t.w)v+=t.w[k]*lev[k];if(t.x==='acid')v+=.3*st.vago;if(t.x==='enz')v+=.25*st.vago;v=clamp(v,-1,1);const w=Math.abs(v)*BW;setA(t.r,{x:v<0?BX-w:BX,width:w,fill:v<0?C.red:C.green})});
+      if(Math.floor(tt*10)%5===0)drawLumen()}
+    function chip(g,x,y,txt,on){if(!on)return y;S('rect',{x,y:y-12,width:txt.length*6.2+14,height:18,rx:9,fill:'#fff',stroke:'#fdba74'},g);T(g,x+7,y+1,txt,{size:10.5,fill:'#9a3412'});return y+22}
+    function drawLumen(){while(lum1.firstChild)lum1.removeChild(lum1.firstChild);while(lum2.firstChild)lum2.removeChild(lum2.firstChild);
+      let y=78;y=chip(lum1,30,y,'proteína',st.protA);y=chip(lum1,30,y,'distensión',st.distG);y=chip(lum1,30,y,'vago',st.vago);y=chip(lum1,30,y,'ácido',st.acidA);
+      y=232;y=chip(lum2,30,y,'ácido',st.acidD);y=chip(lum2,30,y,'grasa',st.fatD);y=chip(lum2,30,y,'peptonas',st.protD);y=chip(lum2,30,y,'glucosa',st.glcD);y=chip(lum2,30,y,'ayuno',st.ayuno)}
+    ctx.onChange(drawLumen);drawLumen();
+    return {frame,update:drawLumen};
+  }});
+
+/* ---------- 4. Flujo esplácnico y vellosidad ---------- */
+model({id:'flujo-esplacnico',cap:63,min:5,vb:[800,480],
+  q:'¿Por qué la punta de la vellosidad es la primera en morir en el choque?',
+  desc:'Hiperemia posprandial, intercambio a contracorriente de oxígeno, vasoconstricción simpática y escape autorregulador en la circulación esplácnica.',
+  thumb(s){S('path',{d:'M110,135 C110,40 120,15 150,15 C180,15 190,40 190,135',fill:'#fde4e6',stroke:'#e8909b','stroke-width':3},s);S('line',{x1:150,y1:135,x2:150,y2:28,stroke:C.blood,'stroke-width':4},s);S('line',{x1:128,y1:30,x2:128,y2:135,stroke:C.vein,'stroke-width':4},s);S('line',{x1:172,y1:30,x2:172,y2:135,stroke:C.vein,'stroke-width':4},s);for(let y=50;y<125;y+=20){S('path',{d:`M148,${y}H132`,stroke:C.red,'stroke-width':2},s);S('path',{d:`M152,${y}H168`,stroke:C.red,'stroke-width':2},s)}S('circle',{cx:150,cy:24,r:11,fill:C.amber,opacity:.8},s)},
+  reset:{act:0,symp:0,perf:100},
+  notes:['Flujo vellositario = perfusión × (1 + 7 × actividad) × (1 − 0,85 × simpático × factor de escape). Con actividad máxima el flujo llega a ×8, como en la absorción activa.',
+    'Fracción de O₂ en cortocircuito = 1 − 0,2 × √flujo, entre 0,5 y 0,97. Con flujo basal da 0,8, el "hasta 80 %" descrito clásicamente. A menor flujo, la sangre tarda más y el cortocircuito crece.',
+    'Escape autorregulador: si la presión de perfusión es adecuada, el efecto simpático cae a ~20 % en unos minutos. En hipoperfusión casi no hay escape.',
+    'Tiempo simulado: 1 s real = 20 s.'],
+  guide:[
+    {t:'Ayuno: la punta apenas alcanza',d:'Las arteriolas suben por el centro de la vellosidad y las vénulas bajan a su lado. Buena parte del O₂ difunde directo de la arteriola a la vénula sin llegar a la punta: hasta 80 %. En reposo el resto alcanza.',set:{act:0,symp:0,perf:100}},
+    {t:'Después de comer: hiperemia',d:'Durante la absorción el flujo de las vellosidades sube hasta ocho veces. Lo explican la CCK, el VIP, la gastrina, la secretina, las cininas de las glándulas y la adenosina liberada por la baja de O₂. Se normaliza en 2–4 h.',set:{act:100,symp:0,perf:100}},
+    {t:'Simpático: vasoconstricción y escape',d:'Una descarga simpática contrae las arteriolas y el flujo cae. Mira la gráfica: en pocos minutos los vasodilatadores metabólicos locales vencen la constricción y el flujo casi se normaliza.',set:{act:0,symp:90,perf:100}},
+    {t:'Choque: no hay escape',d:'Con baja presión de perfusión y simpático máximo, el flujo cae mucho y el cortocircuito a contracorriente roba casi todo el O₂. La punta queda isquémica y puede necrosarse.',set:{act:0,symp:100,perf:35}},
+    {t:'Autotransfusión desde las venas',d:'El simpático también contrae las grandes venas mesentéricas, que devuelven 200–400 ml de sangre a la circulación general en el choque hemorrágico.',set:{symp:100,perf:35}}],
+  clinic:[{t:'Choque circulatorio y atrofia vellositaria',d:'Con hipoperfusión sostenida, la punta de la vellosidad se necrosa y se desprende. Esto reduce la superficie de absorción.',set:{act:20,symp:100,perf:30}}],
+  init(ctx){
+    ctx.slider({key:'act',label:'Actividad digestiva (absorción)',min:0,max:100,val:0,unit:'%'});
+    ctx.slider({key:'symp',label:'Estimulación simpática',min:0,max:100,val:0,unit:'%'});
+    ctx.slider({key:'perf',label:'Presión de perfusión',min:20,max:100,val:100,unit:'% normal'});
+    ctx.section('Lectura');
+    ctx.readouts([['flow','Flujo vellositario','× basal'],['shunt','O₂ en cortocircuito','%'],['tip','O₂ en la punta / demanda','%'],['blood','Sangre movilizada','ml'],['state','Punta de la vellosidad','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    const vx=180,vt=70,vb=440,vw=72;
+    T(svg,30,30,'Vellosidad intestinal (corte longitudinal)',{size:12,weight:600});
+    const vD=`M${vx-vw},${vb} C${vx-vw},${vt+40} ${vx-vw+10},${vt} ${vx},${vt} C${vx+vw-10},${vt} ${vx+vw},${vt+40} ${vx+vw},${vb}`;
+    const vcp=S('clipPath',{id:'vcp'},svg);S('path',{d:vD+'Z'},vcp);
+    S('path',{d:vD,fill:C.tissue,stroke:'none'},svg);
+    const tipG=S('linearGradient',{id:'tipg',x1:0,y1:0,x2:0,y2:1},svg);const st1=S('stop',{offset:'0','stop-color':C.green,'stop-opacity':.55},tipG);S('stop',{offset:'1','stop-color':C.green,'stop-opacity':0},tipG);
+    const tipC=S('rect',{x:vx-vw,y:vt,width:2*vw,height:110,fill:'url(#tipg)','clip-path':'url(#vcp)'},svg);
+    S('path',{d:vD,fill:'none',stroke:C.edge,'stroke-width':2.5},svg);
+    S('path',{d:`M${vx},${vb} V${vt+30} M${vx},${vt+30} C${vx-10},${vt+14} ${vx-38},${vt+20} ${vx-38},${vt+44} M${vx},${vt+30} C${vx+10},${vt+14} ${vx+38},${vt+20} ${vx+38},${vt+44}`,fill:'none',stroke:C.blood,'stroke-width':5,'stroke-linecap':'round'},svg);
+    S('path',{d:`M${vx-38},${vt+44} V${vb} M${vx+38},${vt+44} V${vb}`,fill:'none',stroke:C.vein,'stroke-width':5},svg);
+    S('line',{x1:vx+14,y1:vt+70,x2:vx+14,y2:vb,stroke:C.lymph,'stroke-width':3,'stroke-dasharray':'4 4'},svg);
+    arrow(svg,vx,vb+28,vx,vb+4,{w:2,color:C.blood});arrow(svg,vx-38,vb+4,vx-38,vb+28,{w:2,color:C.vein});arrow(svg,vx+38,vb+4,vx+38,vb+28,{w:2,color:C.vein});
+    T(svg,vx,vb+38,'arteriola',{size:10,anchor:'middle',fill:C.blood});T(svg,vx-62,vb+38,'vénula',{size:10,anchor:'middle',fill:C.vein});T(svg,vx+62,vb+38,'vénula',{size:10,anchor:'middle',fill:C.vein});
+    T(svg,vx+18,vb-6,'quilífero',{size:9.5,fill:'#a16207'});
+    const sh=S('g',{},svg);const tipLbl=T(svg,vx,vt-10,'',{size:11,anchor:'middle',weight:600});
+    T(svg,14,236,'O₂ que pasa\nde arteriola\na vénula',{size:9.5,fill:C.red});
+    const P=Plot(svg,{x:400,y:50,w:370,h:200,xmin:0,xmax:30,ymin:0,ymax:9,yticks:[[0,'0'],[1,'1'],[4,'4'],[8,'8×']],ylab:'Flujo vellositario (× basal)',xticks:[[0,'−30 min'],[15,'−15'],[30,'ahora']]});
+    P.hline(1,{color:C.muted,label:'basal'});const fl=P.line(null,{color:C.blood,w:2.4});
+    T(svg,400,300,'Volumen esplácnico movilizado hacia la circulación general',{size:11,fill:C.muted});
+    S('rect',{x:400,y:310,width:370,height:16,rx:8,fill:C.bg},svg);const vb2=S('rect',{x:400,y:310,width:0,height:16,rx:8,fill:C.vein},svg);T(svg,770,344,'400 ml',{size:10,anchor:'end',fill:C.muted,cls:'mono'});
+    T(svg,400,390,'Vasodilatadores en juego',{size:11,fill:C.muted});const vd=T(svg,400,410,'',{size:12});
+    let esc=1,tt=0,F=1,tipIdx=1.3,isch=0;const hist=[];
+    function compute(){const perf=st.perf/100,act=st.act/100,sy=st.symp/100;const escT=perf>.7?.2:.85;
+      let f=perf*(1+7*act)*(1-.85*sy*esc);if(tipIdx<1&&perf>.7)f*=1+.5*(1-tipIdx);
+      const s=clamp(1-.2*Math.sqrt(f),.5,.97);const D=.15*(1+1.5*act);const ti=f*(1-s)/D;return{f,s,ti,escT}}
+    function frame(dt){const h=dt*20;tt+=h/60;const c=compute();esc+=((st.symp>0?c.escT:1)-esc)*Math.min(1,h/(st.symp>0?90:30));F=c.f;tipIdx=c.ti;
+      if(tipIdx<.3)isch+=h;else isch=Math.max(0,isch-h*2);
+      hist.push([tt,F]);while(hist.length&&hist[0][0]<tt-30)hist.shift();fl.set(hist.map(q=>[q[0]-tt+30,q[1]]));
+      while(sh.firstChild)sh.removeChild(sh.firstChild);
+      for(let y=vb-30;y>vt+60;y-=42){const w=1+5*c.s*Math.min(1,F);arrow(sh,vx-4,y,vx-34,y,{w:w*.6,color:C.red,opacity:.35+.6*c.s});arrow(sh,vx+4,y,vx+34,y,{w:w*.6,color:C.red,opacity:.35+.6*c.s})}
+      const ti=clamp(tipIdx,0,1.5);let col=ti>1?C.green:ti>.6?C.amber:ti>.3?C.red:'#3f1d1d';setA(st1,{'stop-color':col,'stop-opacity':ti>1?.45:.8});
+      tipLbl.textContent=isch>600?'Necrosis de la punta':ti>1?'Punta bien oxigenada':ti>.6?'Punta en el límite':'Punta isquémica';
+      ctx.ro('flow',F,1);ctx.ro('shunt',c.s*100,0);ctx.ro('tip',Math.min(999,tipIdx*100),0,tipIdx<.6);const bl=st.symp>0?200+200*st.symp/100:0;ctx.ro('blood',bl,0);setA(vb2,{width:370*bl/400});
+      ctx.ro('state',isch>600?'Necrosis (isquemia sostenida)':tipIdx<.6?'Hipoxia':'Viable',0,tipIdx<.6);
+      const L=[];if(st.act>0)L.push('CCK, VIP, gastrina, secretina, cininas');if(tipIdx<1&&st.perf>70)L.push('adenosina por hipoxia');vd.textContent=L.length?L.join(' · '):'— (ayuno)'}
+    ctx.onChange(()=>{if(st.symp===0)isch=0});
+    return {frame};
+  }});
+
+/* ===================== CAPÍTULO 64 ===================== */
+
+/* ---------- 5. Deglución y manometría esofágica ---------- */
+model({id:'deglucion',cap:64,min:6,vb:[800,480],
+  q:'¿Qué pasa en los 10 segundos que dura una deglución?',
+  desc:'Fases oral, faríngea y esofágica, vistas a la vez en un esquema sagital y en una manometría: esfínteres, peristaltismo primario y secundario, apnea y relajación receptiva.',
+  thumb(s){const rows=[[30,60,1],[50,80,2],[70,90,3.4],[90,100,5],[110,30,-1]];rows.forEach(([y,a,tp])=>{let d=`M20,${y}`;for(let x=20;x<=280;x+=4){const t=(x-20)/260*12;let v=tp<0?(t>1&&t<8?-.6:0)+(Math.exp(-(((t-9)/0.5)**2)))*.6:Math.exp(-(((t-tp)/0.6)**2));d+=`L${x},${y-v*16}`}S('path',{d,fill:'none',stroke:tp<0?C.teal:C.ink,'stroke-width':2},s)})},
+  reset:{acal:false,par:false,weak:false,slow:false},
+  notes:['Fase faríngea < 2 s con apnea refleja; onda primaria faringe → estómago en 8–10 s; EEI con tono de reposo ~30 mmHg.',
+    'Las amplitudes y la forma de las ondas son ilustrativas; los tiempos siguen el texto.',
+    'Acalasia: el EEI no se relaja y el peristaltismo de los dos tercios inferiores (músculo liso) se pierde por daño del plexo mientérico.',
+    'Las presiones están en mmHg y cada canal tiene su propia línea base.'],
+  guide:[
+    {t:'Fase voluntaria',d:'La lengua empuja el bolo hacia arriba y atrás contra el paladar. Después todo es automático y ya no se puede detener.',set:{acal:false,par:false,weak:false,slow:true},do:(c,i)=>i.play(0)},
+    {t:'Fase faríngea: proteger la vía aérea',d:'Al tocar los pilares amigdalinos, el centro de la deglución del tronco encefálico ordena una secuencia: el paladar blando cierra la nasofaringe, la laringe sube, la epiglotis la cubre, el esfínter esofágico superior se relaja y una onda rápida empuja el bolo. Dura menos de 2 s, con apnea.',do:(c,i)=>i.play(0.4)},
+    {t:'Peristaltismo primario',d:'La onda faríngea continúa por el esófago y llega al estómago en 8–10 s. El tercio superior es músculo estriado (glosofaríngeo y vago) y los dos tercios inferiores son músculo liso (vago y plexo mientérico).',do:(c,i)=>i.play(1.5)},
+    {t:'Relajación receptiva',d:'Por delante de la onda, las neuronas mientéricas inhibidoras relajan el EEI (~30 mmHg en reposo) y también el fondo gástrico, que se prepara para recibir.',do:(c,i)=>i.play(4)},
+    {t:'Peristaltismo secundario',d:'Si la onda primaria no vacía el esófago, el bolo retenido distiende la pared y dispara ondas secundarias, por circuitos mientéricos y reflejos vagales, hasta vaciarlo.',set:{weak:true},do:(c,i)=>i.play(0)}],
+  clinic:[
+    {t:'Acalasia y megaesófago',d:'El EEI no se relaja y el cuerpo esofágico distal pierde el peristaltismo. El alimento se retiene y el esófago se dilata.',set:{acal:true,par:false,weak:false},do:(c,i)=>i.play(0)},
+    {t:'Parálisis de la deglución (V, IX, X)',d:'Sin la secuencia faríngea, la vía aérea no se cierra y el esfínter superior no se abre: el bolo puede aspirarse.',set:{par:true,acal:false,weak:false},do:(c,i)=>i.play(0)}],
+  init(ctx){
+    ctx.buttons([['Deglutir',()=>inst.play(0),true]]);
+    ctx.toggle({key:'slow',label:'Cámara lenta (×0,5)',val:false});
+    ctx.toggle({key:'weak',label:'Onda primaria débil (bolo grande)',val:false});
+    ctx.section('Fisiopatología');
+    ctx.toggle({key:'acal',label:'Acalasia'});ctx.toggle({key:'par',label:'Parálisis faríngea'});
+    ctx.section('Lectura');
+    ctx.readouts([['phase','Fase','',true],['les','Presión del EEI','mmHg'],['air','Vía aérea',''],['t','Tiempo','s']]);
+    const st=ctx.state,svg=ctx.svg;
+    // ---- esquema sagital (anterior a la derecha)
+    const EX=90,UES=205,LES=395;
+    T(svg,20,22,'Corte sagital · anterior a la derecha',{size:10.5,fill:C.muted});
+    S('path',{d:'M74,44 Q84,34 112,34 L228,38 Q240,51 228,64 L106,66',fill:'#f1f5f9',stroke:'#cbd5e1','stroke-width':1.5},svg);T(svg,170,55,'cavidad nasal',{size:9.5,fill:C.muted,anchor:'middle'});
+    const esoW=S('path',{fill:'#fff1f2',stroke:C.edge,'stroke-width':2},svg);
+    S('path',{d:`M${EX+14},82 L222,82 Q240,111 222,140 L${EX+14},140`,fill:'#fff1f2',stroke:C.edge,'stroke-width':2},svg);
+    S('line',{x1:118,y1:79,x2:226,y2:79,stroke:'#d97789','stroke-width':5,'stroke-linecap':'round'},svg);
+    T(svg,236,112,'boca',{size:9.5,fill:C.muted});
+    const tongue=S('path',{fill:'#fb7185',opacity:.55},svg);
+    const lar=S('g',{},svg);
+    S('path',{d:`M${EX+14},166 L152,166 L152,330 L128,330 L128,186 L${EX+14},186 Z`,fill:'#eff6ff',stroke:'#93c5fd','stroke-width':1.5},lar);
+    for(let y=200;y<326;y+=13)S('line',{x1:128,x2:152,y1:y,y2:y,stroke:'#bfdbfe','stroke-width':2},lar);
+    T(lar,158,250,'laringe y\ntráquea',{size:9.5,fill:'#3b82f6'});
+    const epi=S('line',{stroke:'#e11d48','stroke-width':4,'stroke-linecap':'round'},lar);
+    const palate=S('path',{fill:'none',stroke:'#e11d48','stroke-width':4,'stroke-linecap':'round'},svg);
+    S('path',{d:`M${EX-14},${LES+8} C${EX-26},${LES+48} 110,468 180,452 C222,440 216,${LES+6} 150,${LES} C130,${LES-2} ${EX+18},${LES} ${EX+14},${LES+8}`,fill:'#fff1f2',stroke:C.edge,'stroke-width':2},svg);T(svg,200,474,'estómago',{size:9.5,fill:C.muted,anchor:'middle'});
+    T(svg,EX-24,120,'faringe',{size:9.5,fill:C.muted,anchor:'end'});T(svg,EX-24,300,'esófago',{size:9.5,fill:C.muted,anchor:'end'});
+    const ues=S('rect',{x:EX-18,y:UES-6,width:36,height:12,rx:4,fill:C.violet},svg);T(svg,EX-24,UES+4,'EES',{size:10,anchor:'end',fill:C.violet,weight:600});
+    const les=S('rect',{x:EX-18,y:LES-6,width:36,height:12,rx:4,fill:C.teal},svg);T(svg,EX-24,LES+4,'EEI',{size:10,anchor:'end',fill:C.teal,weight:600});
+    const ring=S('g',{},svg);const bolus=S('circle',{r:10,fill:C.brown},svg);
+    // ---- manometría
+    const MX=330,MW=440,T1=14;const rows=[['Respiración',C.sky],['Faringe',C.ink],['EES',C.violet],['Esófago proximal',C.ink],['Esófago medio',C.ink],['Esófago distal',C.ink],['EEI',C.teal],['Fondo gástrico',C.amber]];
+    const RH=52,RY=40;T(svg,MX,24,'Manometría (mmHg)',{size:11,weight:600});
+    const sx=t=>MX+t/T1*MW;const traces=[],full=[];
+    const clipId='mclip';const cp=S('clipPath',{id:clipId},svg);const clipR=S('rect',{x:MX,y:0,width:0,height:480},cp);
+    rows.forEach(([n,col],i)=>{const y0=RY+i*RH+40;S('line',{x1:MX,x2:MX+MW,y1:y0,y2:y0,stroke:C.faint},svg);T(svg,MX-6,y0-14,n,{size:10,anchor:'end',fill:C.muted});
+      full.push(S('path',{fill:'none',stroke:C.faint,'stroke-width':1.5},svg));traces.push(S('path',{fill:'none',stroke:col,'stroke-width':2,'clip-path':`url(#${clipId})`},svg))});
+    for(let t=0;t<=T1;t+=2){S('line',{x1:sx(t),x2:sx(t),y1:RY,y2:RY+rows.length*RH+4,stroke:C.faint,'stroke-dasharray':'2 4'},svg);T(svg,sx(t),RY+rows.length*RH+16,t+' s',{size:9.5,anchor:'middle',fill:C.muted,cls:'mono'})}
+    const cursor=S('line',{y1:RY,y2:RY+rows.length*RH,stroke:C.red,'stroke-width':1.5},svg);
+    const apnea=S('rect',{y:RY+2,height:44,fill:C.sky,opacity:.12},svg);
+    const G=(t,c,w)=>Math.exp(-(((t-c)/w)**2));
+    const tf=y=>1.3+(y-UES)/(LES-UES)*7.5;
+    function P(i,t){const a=st.acal,p=st.par,wk=st.weak;
+      switch(i){
+        case 0:{const ap=t>0.4&&t<1.8;return ap?0:14*Math.sin(2*Math.PI*t/4)}
+        case 1:return p?8*G(t,.9,.3):100*G(t,.9,.15);
+        case 2:{if(p)return 60;let v=60;if(t>.55&&t<1.25)v=60*(1-Math.min(1,(t-.55)/.15,(1.25-t)/.15));return v+30*G(t,1.45,.18)}
+        case 3:return p?0:60*G(t,tf(230),.6);
+        case 4:return p?0:a?12*G(t,2.6,.5):wk?25*G(t,tf(300),.7):70*G(t,tf(300),.7);
+        case 5:return p?0:a?12*G(t,2.6,.5):wk?60*G(t,10.6,.7):80*G(t,tf(360),.8);
+        case 6:{if(a)return 40+4*G(t,2.6,.6);if(p)return 30;const end=wk?11.4:9;let v=30;if(t>1&&t<end)v=30-27*Math.min(1,(t-1)/.5,(end-t)/.5);return v+15*G(t,end+.6,.4)}
+        case 7:{if(p)return 8;const end=st.weak?12:10.5;return t>1.2&&t<end?3:8}
+      }}
+    function buildTraces(){rows.forEach((r,i)=>{const y0=RY+i*RH+40;let d='';for(let t=0;t<=T1;t+=0.04){const v=P(i,t);d+=(t===0?'M':'L')+sx(t).toFixed(1)+','+(y0-v*(i===0?1:.36)).toFixed(1)}full[i].setAttribute('d',d);traces[i].setAttribute('d',d)});setA(apnea,{x:sx(.4),width:sx(1.8)-sx(.4)})}
+    function bolusPos(t){const a=st.acal,p=st.par,wk=st.weak;
+      if(t<.5)return [lerp(200,EX+12,t/.5),116];
+      if(p){if(t<.9)return [lerp(EX+12,EX,(t-.5)/.4),lerp(116,160,(t-.5)/.4)];if(t<1.3)return [lerp(EX,140,(t-.9)/.4),lerp(160,176,(t-.9)/.4)];return [140,Math.min(300,176+(t-1.3)*40)]}
+      if(t<.8)return [lerp(EX+12,EX,(t-.5)/.3),lerp(116,150,(t-.5)/.3)];
+      if(t<1.3)return [EX,lerp(150,UES,(t-.8)/.5)];
+      let y=UES+(t-1.3)/7.5*(LES-UES);
+      if(a)y=Math.min(y,LES-30);if(wk){if(t<10)y=Math.min(y,300);else y=Math.min(LES+20,300+(t-10)/1.8*(LES-300))}
+      if(!a&&y>=LES-2){const tt=(t-(wk?11.6:9));return [lerp(EX,150,clamp(tt/.8,0,1)),lerp(LES,430,clamp(tt/.8,0,1))]}
+      return [EX,y]}
+    let t=0,playing=true;
+    function drawSchema(){const a=st.acal;const w=a?30:16;
+      esoW.setAttribute('d',`M${EX-18},40 Q${EX-18},34 ${EX-10},34 L${EX+16},34 L${EX+16},${UES} C${EX+w},${UES+60} ${EX+w},${LES-60} ${EX+14},${LES+8} L${EX-14},${LES+8} C${EX-w},${LES-60} ${EX-w},${UES+60} ${EX-16},${UES} Z`);
+      const pal=!st.par&&t>.45&&t<1.6;palate.setAttribute('d',pal?`M120,80 Q104,70 ${EX-12},54`:`M120,80 Q112,92 ${EX+16},104`);
+      const ep=!st.par&&t>.6&&t<1.6;setA(epi,{x1:152,y1:168,x2:ep?110:146,y2:ep?172:132});
+      setA(lar,{transform:!st.par&&t>.55&&t<1.6?'translate(0,-10)':''});
+      const k=t<.5?t/.5:t<.8?1-(t-.5)/.3:0;tongue.setAttribute('d',`M222,140 Q${180-30*k},${118-40*k} ${EX+16},${136-14*k} L${EX+16},140 Z`);
+      const uesOpen=P(2,t)<20,lesOpen=P(6,t)<12;setA(ues,{width:uesOpen?10:36,x:uesOpen?EX-5:EX-18,opacity:uesOpen?.4:1});setA(les,{width:lesOpen?10:36,x:lesOpen?EX-5:EX-18,opacity:lesOpen?.4:1});
+      const [bx,by]=bolusPos(t);setA(bolus,{cx:bx,cy:by,r:st.weak?13:10});
+      while(ring.firstChild)ring.removeChild(ring.firstChild);
+      if(!st.par&&t>1.3&&t<(st.weak?12.5:9.5)){let y=UES+(t-1.3)/7.5*(LES-UES)-18;if(st.acal&&y>UES+70)y=-1;if(st.weak&&t<10&&y>300)y=-1;if(st.weak&&t>=10)y=300+(t-10)/1.8*(LES-300)-18;if(y>0&&y<LES)S('rect',{x:EX-20,y:y-4,width:40,height:8,rx:4,fill:'#f43f5e',opacity:.8},ring)}
+      setA(cursor,{x1:sx(t),x2:sx(t)});setA(clipR,{width:sx(t)-MX});
+      let ph='Reposo';if(t<.5)ph='Oral (voluntaria)';else if(t<1.8)ph='Faríngea (involuntaria, apnea)';else if(t<(st.weak?12:10))ph=st.par?'Fallo faríngeo':'Esofágica';else ph='Fin de la deglución';
+      if(st.acal&&t>4)ph='Bolo retenido sobre el EEI';
+      ctx.ro('phase',ph);ctx.ro('les',P(6,t),0);ctx.ro('air',st.par&&t>.6?'Aspiración':(t>.6&&t<1.6?'Cerrada':'Abierta'),0,st.par&&t>.6);ctx.ro('t',t,1)}
+    const inst={play(t0){t=t0;playing=true},frame(dt){if(playing){t+=dt*(st.slow?.5:1);if(t>T1){t=T1;playing=false;setTimeout(()=>{if(!playing){t=0;playing=true}},1800)}}drawSchema()},update(){buildTraces()}};
+    ctx.onChange(()=>{buildTraces()});buildTraces();
+    return inst;
+  }});
+
+/* ---------- 6. Vaciamiento gástrico ---------- */
+model({id:'vaciamiento',cap:64,min:6,vb:[800,480],
+  q:'¿Quién decide cuánto quimo pasa al duodeno?',
+  desc:'La bomba pilórica empuja y el duodeno frena: reflejos enterogástricos y CCK, secretina y GIP ajustan el vaciamiento a lo que el intestino puede digerir.',
+  thumb(s){S('path',{d:'M60,30 C20,30 20,110 90,115 C150,120 190,100 215,80 L240,78',fill:'#fde4e6',stroke:'#e8909b','stroke-width':3},s);S('path',{d:'M240,78 C270,80 270,125 230,128',fill:'none',stroke:'#e8909b','stroke-width':6},s);S('path',{d:'M30,130 C80,130 120,60 280,50',fill:'none',stroke:C.ink,'stroke-width':2.5},s)},
+  reset:{fat:30,ph:3.5,osm:400,gas:60,sten:false},
+  notes:['Vaciamiento (ml/min) = 14 × √(V/600) × (0,8 + 0,4 × gastrina) × (1 − I) × apertura pilórica.',
+    'Inhibición duodenal I = 1 − (1 − 0,55·ácido)(1 − 0,5·osmolalidad)(1 − 0,75·grasa)(1 − 0,5·distensión). Ácido = 0 a pH ≥ 5 y 1 a pH ≤ 3; la osmolalidad cuenta su desviación de 290 mOsm/l.',
+    'La distensión duodenal sale del volumen de quimo que entra al duodeno y se elimina con τ = 4 min.',
+    'Los coeficientes están elegidos para reproducir el orden líquido isotónico > comida mixta > comida grasa; no son ajustes a datos reales.',
+    'Tiempo simulado: 1 s real = 2 min.'],
+  guide:[
+    {t:'Líquido isotónico',d:'El agua sale casi libremente aunque el píloro tenga tono, y el duodeno apenas frena. El vaciamiento es rápido y depende sobre todo del volumen gástrico.',set:{fat:0,ph:6.5,osm:290,gas:20,sten:false},do:(c,i)=>i.eat()},
+    {t:'Comida mixta',d:'La distensión y la gastrina activan la bomba pilórica. El quimo ácido e hiperosmolar que llega al duodeno dispara reflejos enterogástricos por vía mientérica, simpática y vagal, que frenan la bomba y aumentan el tono pilórico.',set:{fat:30,ph:3.5,osm:400,gas:60},do:(c,i)=>i.eat()},
+    {t:'Comida grasa: la CCK',d:'La grasa en el duodeno y el yeyuno libera CCK, la señal hormonal más potente. La CCK bloquea el efecto de la gastrina sobre la bomba. La grasa se digiere despacio y el estómago la retiene.',set:{fat:90,ph:4,osm:350,gas:50},do:(c,i)=>i.eat()},
+    {t:'Ácido: secretina y reflejo',d:'Con pH duodenal bajo actúan juntos el reflejo enterogástrico y la secretina, hasta que el bicarbonato pancreático neutraliza el ácido.',set:{fat:10,ph:2,osm:300,gas:60},do:(c,i)=>i.eat()},
+    {t:'El duodeno manda',d:'El volumen y la gastrina aceleran de forma modesta. El control dominante viene del duodeno, que nunca recibe más quimo del que puede procesar.'}],
+  clinic:[{t:'Obstrucción pilórica (cicatriz de úlcera)',d:'El quimo no sale. Hay vómitos persistentes de contenido gástrico, con pérdida de H⁺ y alcalosis metabólica.',set:{sten:true},do:(c,i)=>i.eat()}],
+  init(ctx){
+    ctx.buttons([['Comer (600 ml)',()=>inst.eat(),true]]);
+    ctx.section('Señales gástricas');
+    ctx.slider({key:'gas',label:'Gastrina',min:0,max:100,val:60,unit:'%'});
+    ctx.section('Quimo en el duodeno');
+    ctx.slider({key:'ph',label:'pH duodenal',min:1.5,max:7,step:.1,val:3.5,dec:1});
+    ctx.slider({key:'fat',label:'Grasa',min:0,max:100,val:30,unit:'%'});
+    ctx.slider({key:'osm',label:'Osmolalidad',min:100,max:700,step:10,val:400,unit:'mOsm/l'});
+    ctx.toggle({key:'sten',label:'Estenosis pilórica'});
+    ctx.section('Lectura');
+    ctx.readouts([['V','Volumen gástrico','ml'],['E','Vaciamiento','ml/min'],['I','Freno duodenal','%'],['half','Tiempo al 50 %','min'],['msg','Estado','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    const stomach='M150,40 C70,30 34,110 40,190 C46,280 140,338 236,330 C300,324 352,276 394,250 L394,226 C350,244 292,250 255,205 C222,165 236,70 196,46 C185,40 170,40 150,40 Z';
+    S('path',{d:'M182,8 L182,44',stroke:C.edge,'stroke-width':22,'stroke-linecap':'round'},svg);S('path',{d:'M182,8 L182,46',stroke:'#fff7ed','stroke-width':12},svg);
+    const cp=S('clipPath',{id:'stc'},svg);S('path',{d:stomach},cp);
+    S('path',{d:stomach,fill:'#fff1f2',stroke:C.edge,'stroke-width':10,'stroke-linejoin':'round'},svg);S('path',{d:stomach,fill:'#fff7ed'},svg);
+    const fill=S('rect',{x:0,width:420,fill:'#d6a64b',opacity:.55,'clip-path':'url(#stc)'},svg);
+    const wave=S('g',{'clip-path':'url(#stc)'},svg);
+    T(svg,60,30,'Estómago',{size:12,weight:600});T(svg,280,310,'antro',{size:10,fill:C.muted});
+    // píloro y duodeno
+    const pyl=S('g',{},svg);
+    S('path',{d:'M406,238 C470,238 500,270 500,330 C500,400 450,430 400,430',fill:'none',stroke:'#fbcfe8','stroke-width':34,'stroke-linecap':'round'},svg);
+    S('path',{d:'M406,238 C470,238 500,270 500,330 C500,400 450,430 400,430',fill:'none',stroke:'#fff7ed','stroke-width':22,'stroke-linecap':'round'},svg);
+    T(svg,530,300,'Duodeno',{size:12,weight:600});T(svg,530,316,'sensores',{size:10,fill:C.muted});
+    const sens=[['ph','ácido',330],['osm','osmolalidad',352],['fat','grasa',374],['dist','distensión',396]];const badges={};
+    sens.forEach(([k,n,y])=>{const g=S('g',{},svg);badges[k]={c:S('circle',{cx:538,cy:y+18,r:6,fill:C.faint},g),t:T(g,550,y+22,n,{size:11,fill:C.muted})}});
+    const fb=S('path',{d:'M528,335 C560,200 470,90 300,96',fill:'none',stroke:C.red,'stroke-width':2,'stroke-dasharray':'6 5'},svg);
+    const fbT=T(svg,318,150,'reflejo enterogástrico\nCCK · secretina · GIP',{size:10.5,fill:C.red});
+    const P=Plot(svg,{x:630,y:60,w:150,h:170,xmin:0,xmax:240,ymin:0,ymax:700,yticks:[[0,'0'],[300,'300'],[600,'600']],ylab:'Volumen gástrico (ml)',xticks:[[0,'0'],[120,'2 h'],[240,'4 h']]});
+    const vl=P.line(null,{color:C.brown,w:2.4});const ghost=[];const gl=P.line(null,{color:C.muted,w:1.2,dash:'3 3'});
+    T(svg,630,280,'Freno duodenal por señal',{size:11,fill:C.muted});
+    const cb=[['Ácido',C.red],['Osmolalidad',C.violet],['Grasa (CCK)',C.amber],['Distensión',C.teal]].map(([n,col],i)=>{const y=300+i*34;T(svg,630,y,n,{size:10.5});S('rect',{x:630,y:y+5,width:150,height:9,rx:4.5,fill:C.bg},svg);return S('rect',{x:630,y:y+5,width:0,height:9,rx:4.5,fill:col},svg)});
+    let V=600,Dv=0,tmin=0,hist=[],half=null,ang=0,last=null;
+    function calc(){const a=clamp((5-st.ph)/2,0,1),o=clamp(Math.abs(st.osm-290)/350,0,1),f=st.fat/100,d=clamp(Dv/120,0,1);
+      const I=1-(1-.55*a)*(1-.5*o)*(1-.75*f)*(1-.5*d);const pump=Math.sqrt(Math.max(V,0)/600)*(.8+.4*st.gas/100)*(1-I);const E=14*pump*(st.sten?.04:1);return{a,o,f,d,I,E,pump}}
+    const inst={eat(){if(hist.length>2)last=hist.slice();V=600;Dv=0;tmin=0;hist=[];half=null},
+      frame(dt){const h=dt*2;const c=calc();V=Math.max(0,V-c.E*h);Dv+=(c.E-Dv/4)*h;tmin+=h;if(tmin<=240)hist.push([tmin,V]);if(half==null&&V<=300)half=tmin;
+        vl.set(hist);gl.set(last||[]);
+        const top=340-(V/700)*310;setA(fill,{y:top,height:400});
+        ang+=dt*(.6+c.pump*2);while(wave.firstChild)wave.removeChild(wave.firstChild);
+        const ph=(ang%1);const ax=lerp(215,375,ph),ay=lerp(318,246,ph);const hw=lerp(46,14,ph);const nx=.41,ny=.91;const dep=clamp(.15+.85*c.pump*(st.sten?.4:1),0,1);S('line',{x1:ax-nx*90,y1:ay-ny*90,x2:ax+nx*90,y2:ay+ny*90,stroke:'#d9707f','stroke-width':10+8*dep,opacity:.2+.55*dep},wave);
+        while(pyl.firstChild)pyl.removeChild(pyl.firstChild);const open=st.sten?1:clamp(2+10*(1-c.I)*(c.E>0.1?1:0),1,12);S('rect',{x:392,y:226,width:14,height:30,rx:3,fill:C.edge},pyl);S('rect',{x:392,y:241-open/2,width:14,height:open,fill:'#fff7ed'},pyl);T(pyl,399,220,'píloro',{size:10,anchor:'middle',fill:C.muted});
+        [['ph',c.a],['osm',c.o],['fat',c.f],['dist',c.d]].forEach(([k,v])=>setA(badges[k].c,{fill:v>.15?C.red:C.faint,r:5+4*v}));
+        [c.a*.55,c.o*.5,c.f*.75,c.d*.5].forEach((v,i)=>setA(cb[i],{width:150*v}));setA(fb,{'stroke-width':1+5*c.I,opacity:.3+.7*c.I});
+        ctx.ro('V',V);ctx.ro('E',c.E,1);ctx.ro('I',c.I*100);ctx.ro('half',half==null?'—':half,0);
+        let msg=V<20?'Estómago vacío':c.I>.6?'Freno duodenal dominante':'Vaciamiento activo';if(st.sten)msg=V>300?'Retención: vómitos → pérdida de H⁺ → alcalosis metabólica':'Retención gástrica';ctx.ro('msg',msg,0,st.sten)}};
+    return inst;
+  }});
+
+/* ---------- 7. Defecación ---------- */
+model({id:'defecacion',cap:64,min:5,vb:[800,480],
+  q:'¿Cómo se coordinan el reflejo de defecación y la voluntad?',
+  desc:'Movimientos en masa, distensión rectal, reflejo intrínseco amplificado por el parasimpático sacro y un esfínter externo bajo control voluntario.',
+  thumb(s){S('path',{d:'M200,10 V70 C200,95 170,100 160,115 L160,135',fill:'none',stroke:'#e8909b','stroke-width':16,'stroke-linecap':'round'},s);S('rect',{x:146,y:118,width:28,height:8,fill:C.teal},s);S('rect',{x:140,y:128,width:40,height:8,fill:C.violet},s);S('line',{x1:60,y1:10,x2:60,y2:110,stroke:C.ink,'stroke-width':6,'stroke-linecap':'round'},s);S('path',{d:'M60,100 C100,100 120,90 150,95',fill:'none',stroke:C.green,'stroke-width':2.5},s)},
+  reset:{mode:'hold',sci:false,hir:false},
+  notes:['Presión rectal = 0,12 × volumen / (1 + acomodación); la acomodación crece mientras las heces se retienen.',
+    'Reflejo intrínseco (mientérico) débil × amplificación parasimpática sacra (nervios pélvicos) potente; el reflejo se agota en ~20 s si no hay evacuación.',
+    'El umbral de urgencia y las magnitudes son ilustrativos; no se usan cifras de presión de referencia para este reflejo.'],
+  guide:[
+    {t:'Movimiento en masa',d:'Unas pocas veces al día, a menudo después de comer por los reflejos gastrocólico y duodenocólico, un segmento del colon se contrae en bloque y empuja las heces al recto, que suele estar vacío.',set:{mode:'hold',sci:false,hir:false},do:(c,i)=>i.mass()},
+    {t:'Reflejo intrínseco: débil',d:'La distensión rectal activa el plexo mientérico: ondas peristálticas en colon descendente, sigma y recto, y relajación del esfínter anal interno, que es músculo liso. Solo, este reflejo casi nunca basta.'},
+    {t:'Refuerzo parasimpático sacro',d:'Las aferentes llegan a S2–S4 y vuelven por los nervios pélvicos. El peristaltismo se intensifica mucho y el esfínter interno se relaja por completo.'},
+    {t:'La voluntad decide en el esfínter externo',d:'El esfínter externo es estriado, lo inerva el pudendo y está bajo control cortical. Si se contrae, el reflejo se agota en minutos y el recto se acomoda. La urgencia vuelve con el siguiente movimiento en masa.',set:{mode:'hold'}},
+    {t:'Defecación',d:'Al permitirla, el esfínter externo se relaja y la persona hace Valsalva (inspiración, cierre glótico, contracción abdominal), que empuja el contenido.',set:{mode:'go'},do:(c,i)=>i.mass()}],
+  clinic:[
+    {t:'Lesión medular por encima del cono',d:'El reflejo medular sacro persiste, pero se pierden el control voluntario del esfínter externo y la prensa abdominal. La evacuación es refleja e incompleta.',set:{sci:true,hir:false},do:(c,i)=>i.mass()},
+    {t:'Megacolon (Hirschsprung)',d:'Sin células ganglionares en un segmento del sigma, las heces no progresan hacia el recto. No hay reflejo de defecación y el colon proximal se dilata.',set:{hir:true,sci:false},do:(c,i)=>i.mass()}],
+  init(ctx){
+    ctx.buttons([['Movimiento en masa',()=>inst.mass(),true],['Comer (reflejo gastrocólico)',()=>{setTimeout(()=>inst.mass(),1500)}]]);
+    ctx.seg({key:'mode',label:'Decisión cortical',options:[['hold','Contener'],['go','Permitir']],val:'hold'});
+    ctx.section('Fisiopatología');
+    ctx.toggle({key:'sci',label:'Lesión medular alta'});ctx.toggle({key:'hir',label:'Segmento aganglionar del sigma'});
+    ctx.section('Lectura');
+    ctx.readouts([['P','Presión rectal','mmHg'],['V','Volumen rectal','ml'],['ias','Esfínter interno','% tono'],['eas','Esfínter externo','% tono'],['st','Estado','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    // médula y encéfalo
+    S('rect',{x:24,y:20,width:120,height:44,rx:10,fill:'#eef2ff',stroke:'#c7d2fe'},svg);T(svg,84,38,'Corteza',{size:11,anchor:'middle',weight:600});T(svg,84,54,'control voluntario',{size:10,anchor:'middle',fill:C.muted});
+    const cord=S('rect',{x:76,y:64,width:16,height:320,rx:8,fill:'#e5e7eb',stroke:'#9ca3af','stroke-width':1.5},svg);{const lt=T(svg,0,0,'médula espinal',{size:10,fill:C.muted,anchor:'middle'});lt.setAttribute('transform','translate(68,200) rotate(-90)')}const lesion=S('g',{},svg);
+    S('rect',{x:64,y:330,width:40,height:46,rx:8,fill:'#ecfccb',stroke:'#a3e635'},svg);T(svg,84,358,'S2–S4',{size:10,anchor:'middle',weight:600});
+    // colon y recto
+    const colon='M330,30 L330,200 C330,250 270,250 270,290 L270,400';
+    S('path',{d:colon,fill:'none',stroke:C.edge,'stroke-width':52,'stroke-linecap':'round'},svg);S('path',{d:colon,fill:'none',stroke:'#fff7ed','stroke-width':36,'stroke-linecap':'round'},svg);
+    T(svg,370,80,'colon descendente',{size:10,fill:C.muted});T(svg,352,262,'sigma',{size:10,fill:C.muted});T(svg,300,350,'recto',{size:10,fill:C.muted});
+    const agz=S('rect',{x:280,y:215,width:70,height:50,rx:8,fill:C.red,opacity:0},svg);
+    const megab=S('path',{d:'M330,40 L330,190',stroke:C.edge,'stroke-width':52,fill:'none',opacity:0,'stroke-linecap':'round'},svg);
+    const feces=S('g',{},svg);
+    const ias=S('rect',{x:252,y:404,width:36,height:12,rx:3,fill:C.teal},svg);const eas=S('rect',{x:240,y:420,width:60,height:14,rx:3,fill:C.violet},svg);
+    T(svg,306,414,'esfínter interno (liso)',{size:10,fill:C.teal});T(svg,306,432,'esfínter externo (estriado)',{size:10,fill:C.violet});
+    // nervios
+    const pelv=S('path',{d:'M104,350 C180,350 220,330 252,330',fill:'none',stroke:C.green,'stroke-width':2.5},svg);T(svg,150,340,'nervios pélvicos',{size:9.5,fill:C.green});
+    const pud=S('path',{d:'M104,368 C170,420 200,428 240,427',fill:'none',stroke:C.violet,'stroke-width':2.5},svg);T(svg,112,440,'nervio pudendo',{size:9.5,fill:C.violet});
+    const aff=S('path',{d:'M262,360 C200,380 140,380 104,372',fill:'none',stroke:C.red,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+    const desc=S('line',{x1:84,y1:64,x2:84,y2:330,stroke:C.violet,'stroke-width':2,'stroke-dasharray':'2 4'},svg);
+    const Pp=Plot(svg,{x:520,y:50,w:250,h:150,xmin:0,xmax:60,ymin:0,ymax:60,yticks:[[0,'0'],[30,'30'],[60,'60']],ylab:'Presión rectal (mmHg)',xticks:[[0,'−60 s'],[60,'ahora']]});
+    const pl=Pp.line(null,{color:C.brown,w:2.2});Pp.hline(15,{color:C.red,label:'urgencia'});
+    const Pt=Plot(svg,{x:520,y:260,w:250,h:150,xmin:0,xmax:60,ymin:0,ymax:100,yticks:[[0,'0'],[50,'50'],[100,'100 %']],ylab:'Tono de los esfínteres',xticks:[[0,'−60 s'],[60,'ahora']]});
+    const li=Pt.line(null,{color:C.teal,w:2}),le=Pt.line(null,{color:C.violet,w:2});
+    T(svg,520,440,'— interno   — externo',{size:10,fill:C.muted});
+    let Vr=0,acc=0,R=0,fat=0,pend=0,tt=0,mega=0,hist=[],blocked=false;
+    const inst={mass(){pend+=150},frame(dt){tt+=dt;
+        if(pend>0){const d=Math.min(pend,60*dt);pend-=d;if(st.hir){mega=Math.min(1,mega+d/400);blocked=true}else Vr+=d}
+        const P=.12*Vr/(1+acc);const Ri=clamp((P-12)/12,0,1)*(1-fat);const Rt=st.hir?0:clamp(Ri*(.35+.65),0,1);R+=(Rt-R)*Math.min(1,dt*2);
+        if(R>.3&&!(st.mode==='go'&&!st.sci))fat=Math.min(1,fat+dt/20);if(P<5)fat=Math.max(0,fat-dt/30);
+        if(Vr>0)acc+=dt*.02*(st.mode==='hold'||st.sci?1:0);if(Vr<5)acc=Math.max(0,acc-dt*.05);
+        const iasT=100*(1-R);let easT;if(st.sci)easT=35*(1-.6*R);else easT=st.mode==='hold'?(R>.1?90:40):5;
+        let out=0;if(R>.25&&easT<40){out=Vr*(st.sci?.08:(st.mode==='go'?.35:.1))*R*dt*3}Vr=Math.max(0,Vr-out);
+        hist.push([tt,P,iasT,easT]);while(hist.length&&hist[0][0]<tt-60)hist.shift();const t0=tt-60;
+        pl.set(hist.map(q=>[q[0]-t0,q[1]]));li.set(hist.map(q=>[q[0]-t0,q[2]]));le.set(hist.map(q=>[q[0]-t0,q[3]]));
+        while(feces.firstChild)feces.removeChild(feces.firstChild);const h=Math.min(100,Vr/2.2);if(h>1)S('rect',{x:256,y:400-h,width:28,height:h,rx:12,fill:C.brown,opacity:.8},feces);
+        if(pend>0&&!st.hir)S('ellipse',{cx:300,cy:260,rx:14,ry:22,fill:C.brown,opacity:.7},feces);if(st.hir&&pend>0)S('ellipse',{cx:330,cy:180,rx:16,ry:26,fill:C.brown,opacity:.7},feces);
+        setA(ias,{width:8+28*iasT/100,x:270-(4+14*iasT/100)});setA(eas,{width:12+48*easT/100,x:270-(6+24*easT/100)});
+        setA(pelv,{'stroke-width':1+5*R,opacity:st.hir?.3:1});setA(pud,{'stroke-width':1+4*easT/100});setA(aff,{opacity:P>8?1:.3});
+        setA(desc,{opacity:st.sci?0:1});while(lesion.firstChild)lesion.removeChild(lesion.firstChild);if(st.sci){S('rect',{x:70,y:180,width:28,height:12,fill:C.red},lesion);T(lesion,104,190,'lesión',{size:10,fill:C.red})}
+        setA(agz,{opacity:st.hir?.25:0});setA(megab,{opacity:mega*.9,'stroke-width':52+40*mega});
+        ctx.ro('P',P,0);ctx.ro('V',Vr,0);ctx.ro('ias',iasT,0);ctx.ro('eas',easT,0);
+        let s='Continencia';if(st.hir&&blocked)s='Heces detenidas en el sigma: megacolon';else if(out>0.05)s=st.sci?'Evacuación refleja incompleta':'Defecación';else if(R>.3)s='Urgencia: reflejo activo';else if(Vr>40&&fat>.3)s='Reflejo agotado; el recto se acomoda';ctx.ro('st',s,0,st.hir&&blocked)}};
+    ctx.onChange(k=>{if(k==='hir'&&!st.hir){mega=0;blocked=false}if(k==='*'){Vr=0;R=0;fat=0;acc=0;pend=0;if(!st.hir){mega=0;blocked=false}}});
+    return inst;
+  }});
+
+/* ===================== CAPÍTULO 65 ===================== */
+
+/* ---------- 8. Saliva: composición según el flujo ---------- */
+model({id:'saliva',cap:65,min:4,vb:[800,470],
+  q:'¿Por qué la saliva cambia de composición al aumentar el flujo?',
+  desc:'El ácino produce una secreción primaria parecida al líquido extracelular, y el conducto la modifica. Cuanto más rápido fluye, menos tiempo tiene el conducto para cambiarla.',
+  thumb(s){const f=x=>1/(1+Math.pow(x/3.47,1.68));[[C.amber,x=>145-135*f(x)],[C.violet,x=>4+27*f(x)]].forEach(([c,F])=>{let d='';for(let x=.05;x<=5;x+=.1)d+=(d?'L':'M')+(20+x/5*260)+','+(130-F(x)/150*110);S('path',{d,fill:'none',stroke:c,'stroke-width':3},s)})},
+  reset:{flow:.5},
+  notes:['Eficiencia ductal e = 1 / (1 + (flujo/3,47)^1,68), ajustada para reproducir los valores de referencia: Na⁺ y Cl⁻ ~15 mEq/l en reposo (0,5 ml/min) y ~½–⅔ del plasma con flujo copioso; K⁺ ~30 mEq/l en reposo y ~4× el plasma con flujo alto.',
+    'Na⁺ = 145 − 135·e; Cl⁻ = 105 − 92·e; K⁺ = 4 + 26·e.',
+    'HCO₃⁻: el texto da 50–70 mEq/l en reposo, pero no da un valor con flujo máximo. Se supone un ascenso leve dentro de ese intervalo.',
+    'Flujo máximo representado: 5 ml/min, unas 10 veces el basal (se describen 8–20 veces con estímulos gustativos ácidos).'],
+  guide:[
+    {t:'Dos etapas',d:'Los ácinos secretan ptialina, mucina o ambas en una solución de composición parecida al líquido extracelular. Después, el conducto reabsorbe Na⁺ (y con él Cl⁻) y secreta K⁺ y HCO₃⁻.',set:{flow:.5}},
+    {t:'Reposo: saliva hipotónica',d:'Con flujo basal de vigilia (~0,5 ml/min), Na⁺ y Cl⁻ quedan cerca de 15 mEq/l, de 1/7 a 1/10 del plasma. K⁺ queda cerca de 30 mEq/l (7×) y HCO₃⁻ en 50–70 mEq/l. El conducto es poco permeable al agua: reabsorbe más Na⁺ del que secreta K⁺ y la saliva sale hipotónica.',set:{flow:.5}},
+    {t:'Sueño',d:'Durante el sueño la secreción es mínima. La saliva pasa todavía más tiempo en el conducto y se modifica casi por completo.',set:{flow:.08}},
+    {t:'Estímulo gustativo ácido',d:'El flujo primario puede multiplicarse hasta 20 veces. El conducto ya no alcanza a modificarla: el NaCl sube a ½–⅔ del plasma y el K⁺ baja a ~4× el plasma.',set:{flow:4.5}},
+    {t:'Control parasimpático',d:'Los núcleos salivales superior e inferior, en la unión bulbopontina, responden al gusto, al tacto y a señales del hipotálamo y la amígdala. El simpático aumenta la secreción de forma moderada y produce una saliva más densa.'}],
+  init(ctx){
+    ctx.slider({key:'flow',label:'Flujo salival',min:.05,max:5,step:.05,val:.5,dec:2,unit:'ml/min'});
+    ctx.buttons([['Sueño',()=>ctx.set({flow:.08})],['Vigilia',()=>ctx.set({flow:.5})],['Limón',()=>ctx.set({flow:4.5})]]);
+    ctx.section('Composición final');
+    ctx.readouts([['na','Na⁺','mEq/l'],['cl','Cl⁻','mEq/l'],['k','K⁺','mEq/l'],['hc','HCO₃⁻','mEq/l'],['eff','Modificación ductal','%'],['ton','Tonicidad','']]);
+    const st=ctx.state,svg=ctx.svg;
+    const e=f=>1/(1+Math.pow(f/3.47,1.68));
+    const comp=f=>{const k=e(f);return{na:145-135*k,cl:105-92*k,k:4+26*k,hc:50+20*Math.pow(clamp(f/5,0,1),.7)}};
+    const ION=[['na','Na⁺',C.amber,145],['cl','Cl⁻',C.green,105],['k','K⁺',C.violet,4],['hc','HCO₃⁻',C.blue,24]];
+    // ácino + conducto
+    [[70,95],[95,72],[95,118],[120,95],[60,125],[60,65]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:22,fill:'#ede9fe',stroke:'#c4b5fd','stroke-width':2},svg));
+    T(svg,90,165,'ácino',{size:11,anchor:'middle',weight:600});T(svg,90,180,'secreción primaria ≈ LEC',{size:9.5,anchor:'middle',fill:C.muted});
+    S('rect',{x:140,y:72,width:470,height:16,fill:'#fde4e6'},svg);S('rect',{x:140,y:120,width:470,height:16,fill:'#fde4e6'},svg);
+    S('rect',{x:140,y:88,width:470,height:32,fill:'#fff'},svg);
+    for(let x=140;x<610;x+=22){S('line',{x1:x,x2:x,y1:72,y2:88,stroke:'#f9c9ce'},svg);S('line',{x1:x,x2:x,y1:120,y2:136,stroke:'#f9c9ce'},svg)}
+    T(svg,375,58,'conducto salival (poco permeable al agua)',{size:11,anchor:'middle',fill:C.muted});
+    S('path',{d:'M610,80 Q650,104 610,128',fill:'none',stroke:C.edge,'stroke-width':2},svg);T(svg,660,108,'boca',{size:11,weight:600});
+    const arr=S('g',{},svg);const parts=S('g',{},svg);let P=[];
+    // gráfica conc vs flujo
+    const Pl=Plot(svg,{x:70,y:240,w:400,h:190,xmin:0,xmax:5,ymin:0,ymax:150,yticks:[0,50,100,150].map(v=>[v,String(v)]),xticks:[0,1,2,3,4,5].map(v=>[v,String(v)]),ylab:'Concentración en saliva (mEq/l)',xlab:'Flujo (ml/min)'});
+    ION.forEach(([k,n,col])=>{const pts=[];for(let f=.05;f<=5;f+=.05)pts.push([f,comp(f)[k]]);Pl.line(pts,{color:col,w:2.2});const last=pts[pts.length-1];T(Pl.layer,Pl.sx(last[0])-4,Pl.sy(last[1])+(k==='cl'?14:-6),n,{size:10.5,fill:col,anchor:'end',weight:600})});
+    const mk=S('line',{y1:240,y2:430,stroke:C.ink,'stroke-dasharray':'3 3'},svg);
+    // barras vs plasma
+    T(svg,530,232,'Saliva frente a plasma',{size:11,weight:600});
+    const bars=ION.map(([k,n,col,pl],i)=>{const x=540+i*60;S('line',{x1:x-6,x2:x+38,y1:430,y2:430,stroke:C.line},svg);T(svg,x+16,448,n,{size:11,anchor:'middle',fill:col,weight:600});
+      const r=S('rect',{x,width:32,fill:col,opacity:.8},svg);const py=430-pl/150*180;S('line',{x1:x-4,x2:x+36,y1:py,y2:py,stroke:C.ink,'stroke-width':2,'stroke-dasharray':'3 2'},svg);const vt=T(svg,x+16,0,'',{size:10,anchor:'middle',cls:'mono'});return{r,vt,k}});
+    T(svg,780,466,'– – plasma',{size:9.5,fill:C.muted,anchor:'end'});
+    let tt=0;
+    function update(){const f=st.flow,c=comp(f),k=e(f);ctx.ro('na',c.na);ctx.ro('cl',c.cl);ctx.ro('k',c.k);ctx.ro('hc',c.hc);ctx.ro('eff',k*100);
+      const osm=c.na+c.cl+c.k+c.hc;ctx.ro('ton',osm<250?'Hipotónica':'Casi isotónica');
+      setA(mk,{x1:70+Pl.sx(f),x2:70+Pl.sx(f)});bars.forEach(b=>{const v=c[b.k];const h=v/150*180;setA(b.r,{y:430-h,height:h});setA(b.vt,{x:+b.r.getAttribute('x')+16,y:424-h,text:fmt(v)})});
+      while(arr.firstChild)arr.removeChild(arr.firstChild);
+      const w=1+5*k;[[200,'Na⁺',C.amber,1],[300,'Cl⁻',C.green,1],[400,'K⁺',C.violet,-1],[500,'HCO₃⁻',C.blue,-1]].forEach(([x,n,col,dir])=>{const ww=dir<0?w*.55:w;if(dir>0)arrow(arr,x,104,x,178,{w:ww,color:col});else arrow(arr,x,180,x,108,{w:ww,color:col});T(arr,x+10,172,n,{size:11,fill:col,weight:600})});
+      T(arr,375,200,dirText(k),{size:10,anchor:'middle',fill:C.muted})}
+    const dirText=k=>`↓ reabsorción hacia el intersticio · ↑ secreción hacia la luz · tiempo de contacto ${k>.8?'largo':k>.5?'intermedio':'corto'}`;
+    ctx.onChange(update);
+    return {update,frame(dt){tt+=dt;const f=st.flow;if(Math.random()<dt*(4+f*10)&&P.length<60)P.push({x:140,y:92+Math.random()*24,c:S('circle',{r:2.6,fill:C.amber},parts)});
+      const k=e(f);P=P.filter(p=>{p.x+=dt*(30+f*80);const frac=(p.x-140)/470;p.c.setAttribute('opacity',1-.9*k*frac);setA(p.c,{cx:p.x,cy:p.y});if(p.x>612){p.c.remove();return false}return true})}};
+  }});
+
+/* ---------- 9. Célula parietal y secreción ácida ---------- */
+model({id:'acido-gastrico',cap:65,min:6,vb:[800,480],
+  q:'¿Cómo deciden la gastrina, la histamina y la acetilcolina cuánto ácido sale?',
+  desc:'La célula parietal y sus socios: célula G, célula ECL y vago. Incluye la potenciación entre estímulos, el efecto de los bloqueadores y la barrera mucosa.',
+  thumb(s){S('rect',{x:90,y:30,width:130,height:90,rx:24,fill:'#ede9fe',stroke:'#c4b5fd','stroke-width':3},s);S('path',{d:'M155,30 V70 M155,55 L130,80 M155,60 L180,85',stroke:C.red,'stroke-width':4,fill:'none'},s);for(let i=0;i<4;i++)S('circle',{cx:140+i*10,cy:48+i*8,r:4,fill:C.red},s);S('circle',{cx:50,cy:100,r:16,fill:'#fef3c7',stroke:C.amber,'stroke-width':2},s);S('circle',{cx:255,cy:100,r:16,fill:'#dcfce7',stroke:C.green,'stroke-width':2},s)},
+  reset:{vago:20,prot:0,food:false,atr:false,h2:false,ppi:false,barrier:false},
+  notes:['Liberación de gastrina = 0,25·vago + 0,85·proteína, reducida al 30 % si el pH antral es < 3 sin alimento amortiguador. Liberación de histamina = 0,1 + 0,7·gastrina + 0,3·vago.',
+    'Impulso parietal = 0,9·H + 0,35·ACh + 0,1·G + 1,4·H·ACh. El término cruzado H·ACh representa la potenciación: sin histamina, la ACh y la gastrina pierden casi toda su eficacia.',
+    'Ácido (mEq/h) = 0,5 + 30·x^1,5/(x^1,5 + 1); IBP × 0,1; anti-H₂ deja el 8 % del efecto de la histamina; atropina, el 10 % del de la ACh.',
+    'pH luminal estimado a partir de una secreción de HCl de 160 mmol/l, diluida y amortiguada; es una aproximación didáctica.'],
+  guide:[
+    {t:'La célula parietal y su bomba',d:'Dentro de la célula, el H₂O se disocia. La H⁺/K⁺-ATPasa saca H⁺ al canalículo a cambio de K⁺, y el Cl⁻ sale por canales. El OH⁻ se une a CO₂ (anhidrasa carbónica) y el HCO₃⁻ pasa a la sangre a cambio de Cl⁻: la marea alcalina. El jugo llega a ~160 mmol/l de HCl, pH 0,8.',set:{vago:20,prot:0,food:false,atr:false,h2:false,ppi:false,barrier:false}},
+    {t:'Fase cefálica (~30 %)',d:'Ver, oler o pensar en comida activa los núcleos dorsales del vago. La ACh estimula directamente a las células parietales, pépticas y mucosas, y además a las células ECL y G.',set:{vago:85,prot:0,food:false}},
+    {t:'Fase gástrica (~60 %)',d:'La proteína en el antro estimula a las células G. La gastrina llega a las células ECL, que liberan histamina junto a las parietales. La secreción ácida es proporcional a la histamina liberada.',set:{vago:60,prot:85,food:true}},
+    {t:'La histamina es la clave',d:'Activa el anti-H₂. Aunque sigan la gastrina y la ACh, la secreción se desploma. Los estímulos se potencian entre sí: sin histamina, los demás rinden poco.',set:{h2:true}},
+    {t:'Inhibidor de la bomba',d:'El IBP bloquea la H⁺/K⁺-ATPasa, la vía final común. La secreción cae sea cual sea el estímulo.',set:{h2:false,ppi:true}},
+    {t:'El ácido frena su propia señal',d:'Sin alimento que amortigüe, el pH antral cae por debajo de 3 y se inhibe la liberación de gastrina.',set:{ppi:false,vago:40,prot:60,food:false}},
+    {t:'Fase intestinal (~10 %)',d:'Una pequeña cantidad de gastrina duodenal aporta algo de secreción. Pero el quimo intestinal también la inhibe: reflejo enterogástrico, secretina, GIP, VIP y somatostatina.',set:{vago:20,prot:20,food:true}}],
+  clinic:[
+    {t:'Úlcera péptica: desequilibrio ácido/barrera',d:'El ácido y la pepsina superan a la barrera mucosa (moco alcalino y uniones estrechas). El ácido acetilsalicílico, el alcohol y H. pylori dañan la barrera; el tabaco aumenta la estimulación secretora.',set:{vago:70,prot:70,food:false,barrier:true,h2:false,ppi:false}},
+    {t:'Gastritis atrófica',d:'Sin células parietales no hay ácido ni factor intrínseco: aclorhidria y anemia perniciosa. En el modelo equivale a no responder a ningún estímulo.',set:{ppi:true,vago:60,prot:60}}],
+  init(ctx){
+    ctx.section('Estímulos');
+    ctx.slider({key:'vago',label:'Vago (acetilcolina)',min:0,max:100,val:20,unit:'%'});
+    ctx.slider({key:'prot',label:'Proteína en el antro',min:0,max:100,val:0,unit:'%'});
+    ctx.toggle({key:'food',label:'Alimento amortiguador en la luz'});
+    ctx.section('Fármacos y barrera');
+    ctx.toggle({key:'atr',label:'Atropina (antimuscarínico)'});ctx.toggle({key:'h2',label:'Antagonista H₂'});ctx.toggle({key:'ppi',label:'Inhibidor de la bomba de protones'});ctx.toggle({key:'barrier',label:'Barrera mucosa dañada'});
+    ctx.section('Lectura');
+    ctx.readouts([['acid','Secreción ácida','mEq/h'],['ph','pH luminal',''],['g','Gastrina','%'],['h','Histamina','%'],['alk','Marea alcalina','mEq/h'],['risk','Riesgo de lesión','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    // luz gástrica y moco
+    S('rect',{x:240,y:14,width:340,height:56,rx:10,fill:'#fef2f2'},svg);T(svg,252,32,'Luz gástrica',{size:11,weight:600});
+    const phT=T(svg,568,50,'',{size:22,anchor:'end',weight:700,cls:'mono'});
+    const mucus=S('rect',{x:240,y:70,width:340,height:12,fill:'#bae6fd'},svg);const mucT=T(svg,252,80,'moco + HCO₃⁻',{size:9,fill:'#0369a1'});
+    // célula parietal
+    S('rect',{x:270,y:110,width:290,height:240,rx:36,fill:'#ede9fe',stroke:'#a78bfa','stroke-width':2.5},svg);T(svg,415,338,'célula parietal',{size:12,anchor:'middle',weight:600});
+    const can='M415,82 V170 M415,150 C390,170 360,180 340,210 M415,160 C440,180 470,190 490,220 M415,170 V230';
+    S('path',{d:can,fill:'none',stroke:'#fecaca','stroke-width':16,'stroke-linecap':'round'},svg);S('path',{d:can,fill:'none',stroke:C.red,'stroke-width':2,'stroke-linecap':'round',opacity:.5},svg);
+    T(svg,428,120,'canalículo',{size:9.5,fill:C.red});
+    const pumps=S('g',{},svg);
+    T(svg,300,268,'H₂O → H⁺ + OH⁻\nOH⁻ + CO₂ → HCO₃⁻',{size:10,fill:C.muted});
+    const ppiX=S('g',{},svg);
+    // receptores basolaterales
+    const rec=[['M3',300,350,C.green],['H₂',380,350,C.pink],['CCK₂',460,350,C.amber]];rec.forEach(([n,x,y,c])=>{S('rect',{x:x-14,y:y-8,width:28,height:14,rx:4,fill:c},svg);T(svg,x,y+3,n,{size:9,anchor:'middle',fill:'#fff',weight:700})});
+    const blockAtr=S('g',{},svg),blockH2=S('g',{},svg);
+    const ex=S('g',{},svg);
+    // sangre
+    S('rect',{x:20,y:440,width:760,height:30,rx:10,fill:'#fee2e2'},svg);T(svg,30,460,'sangre',{size:11,fill:C.red});
+    const alkA=S('g',{},svg);
+    // ECL, G, vago
+    S('rect',{x:60,y:200,width:120,height:60,rx:16,fill:'#fce7f3',stroke:C.pink,'stroke-width':2},svg);T(svg,120,225,'célula ECL',{size:11,anchor:'middle',weight:600});T(svg,120,242,'histamina',{size:10,anchor:'middle',fill:C.pink});
+    S('rect',{x:60,y:360,width:120,height:56,rx:16,fill:'#fef3c7',stroke:C.amber,'stroke-width':2},svg);T(svg,120,383,'célula G (antro)',{size:11,anchor:'middle',weight:600});T(svg,120,400,'gastrina',{size:10,anchor:'middle',fill:C.amber});
+    const dcell=S('g',{},svg);
+    S('path',{d:'M20,110 C80,110 100,140 120,195 M100,130 C200,140 250,250 300,342 M60,118 C40,250 60,330 90,358',fill:'none',stroke:C.green,'stroke-width':2},svg);T(svg,22,102,'vago (ACh, GRP)',{size:10,fill:C.green,weight:600});
+    const parts=S('g',{},svg);let P=[];
+    // panel derecho: ácido y fases
+    T(svg,610,130,'Secreción ácida',{size:11,fill:C.muted});S('rect',{x:610,y:140,width:160,height:16,rx:8,fill:C.bg},svg);const ab=S('rect',{x:610,y:140,width:0,height:16,rx:8,fill:C.red},svg);T(svg,770,172,'30 mEq/h',{size:9.5,anchor:'end',fill:C.muted,cls:'mono'});
+    T(svg,610,210,'Retrodifusión de H⁺',{size:11,fill:C.muted});S('rect',{x:610,y:220,width:160,height:16,rx:8,fill:C.bg},svg);const bb=S('rect',{x:610,y:220,width:0,height:16,rx:8,fill:'#7f1d1d'},svg);
+    T(svg,610,290,'Aporte de cada fase a una comida',{size:11,fill:C.muted});
+    [['cefálica',30,C.green],['gástrica',60,C.amber],['intestinal',10,C.sky]].reduce((x,[n,p,c])=>{const w=160*p/100;S('rect',{x,y:300,width:w,height:18,fill:c,opacity:.8},svg);T(svg,x+w/2,334,n,{size:9.5,anchor:'middle',fill:C.muted});T(svg,x+w/2,313,p+'%',{size:9.5,anchor:'middle',fill:'#fff',weight:700});return x+w},610);
+    let lev={acid:2,g:0,h:0,A:0},ph=1.5;
+    function compute(){let pH=ph,G=0,H=0,acid=0,A=0;for(let i=0;i<5;i++){const v=st.vago/100,pr=st.prot/100;A=v*(st.atr?.1:1);G=clamp(.25*v+.85*pr,0,1)*(!st.food&&pH<3?.3:1);H=.1+.7*G+.3*v*(st.atr?.1:1);const He=H*(st.h2?.08:1);
+        const x=.9*He+.35*A+.1*G+1.4*He*A;acid=(0.5+30*Math.pow(x,1.5)/(Math.pow(x,1.5)+1))*(st.ppi?.1:1);
+        const hc=160*acid/(acid+4+(st.food?300:0));pH=clamp(-Math.log10(hc/1000),.8,7)}return{G,H,acid,A,pH}}
+    function update(){const c=compute();ph=c.pH;lev=c;ctx.ro('acid',c.acid,1);ctx.ro('ph',c.pH,1);ctx.ro('g',c.G*100);ctx.ro('h',c.H*100);ctx.ro('alk',c.acid,1);
+      const back=st.barrier?c.acid*.5:c.acid*.02;const risk=st.barrier?(c.acid>8?'Alto: el ácido retrodifunde':'Moderado'):(c.acid>20&&!st.food?'Bajo-moderado':'Bajo');ctx.ro('risk',risk,0,st.barrier&&c.acid>8);
+      phT.textContent='pH '+fmt(c.pH,1);setA(ab,{width:160*clamp(c.acid/30,0,1)});setA(bb,{width:160*clamp(back/15,0,1)});setA(mucus,{opacity:st.barrier?.2:1});mucT.textContent=st.barrier?'barrera dañada':'moco + HCO₃⁻';
+      while(pumps.firstChild)pumps.removeChild(pumps.firstChild);const n=Math.round(2+14*clamp(c.acid/28,0,1));const pts=[[415,100],[415,120],[415,140],[405,165],[385,178],[365,192],[350,205],[425,172],[445,184],[465,196],[480,210],[415,185],[415,200],[415,215],[395,170],[435,176]];
+      pts.slice(0,n).forEach(([x,y])=>S('circle',{cx:x+9,cy:y,r:4.5,fill:st.ppi?'#94a3b8':C.red,stroke:'#fff','stroke-width':1},pumps));
+      T(pumps,520,150,'H⁺/K⁺-ATPasa',{size:10,fill:st.ppi?C.muted:C.red,weight:600});
+      while(ppiX.firstChild)ppiX.removeChild(ppiX.firstChild);if(st.ppi)T(ppiX,520,165,'bloqueada (IBP)',{size:10,fill:C.muted});
+      while(blockAtr.firstChild)blockAtr.removeChild(blockAtr.firstChild);if(st.atr)T(blockAtr,300,376,'✕',{size:16,anchor:'middle',fill:C.ink,weight:700});
+      while(blockH2.firstChild)blockH2.removeChild(blockH2.firstChild);if(st.h2)T(blockH2,380,376,'✕',{size:16,anchor:'middle',fill:C.ink,weight:700});
+      while(ex.firstChild)ex.removeChild(ex.firstChild);S('rect',{x:520,y:300,width:30,height:14,rx:4,fill:C.blue},ex);T(ex,535,311,'Cl/HCO₃',{size:7.5,anchor:'middle',fill:'#fff'});
+      while(alkA.firstChild)alkA.removeChild(alkA.firstChild);arrow(alkA,535,316,535,438,{w:1+4*clamp(c.acid/28,0,1),color:C.blue});T(alkA,545,420,'HCO₃⁻ → marea alcalina',{size:10,fill:C.blue});
+      while(dcell.firstChild)dcell.removeChild(dcell.firstChild);if(!st.food&&c.pH<3&&st.prot>0){S('rect',{x:186,y:372,width:40,height:30,rx:8,fill:'#e2e8f0'},dcell);T(dcell,206,391,'D',{size:11,anchor:'middle',weight:700});T(dcell,186,420,'pH antral < 3 → frena gastrina',{size:9.5,fill:C.muted})}}
+    ctx.onChange(update);
+    return {update,frame(dt){
+      if(Math.random()<dt*lev.G*14)P.push({p:[[180,388],[230,445],[100,445],[100,262]],k:0,c:S('circle',{r:3,fill:C.amber},parts)});
+      if(Math.random()<dt*lev.G*6)P.push({p:[[180,388],[230,445],[460,445],[460,360]],k:0,c:S('circle',{r:3,fill:C.amber},parts)});
+      if(Math.random()<dt*lev.H*16)P.push({p:[[180,240],[260,300],[380,345]],k:0,c:S('circle',{r:3,fill:C.pink},parts)});
+      if(Math.random()<dt*lev.acid*.9&&!st.ppi)P.push({p:[[415,220],[415,90],[420+Math.random()*120-60,40]],k:0,c:S('circle',{r:2.8,fill:C.red},parts)});
+      if(st.barrier&&Math.random()<dt*lev.acid*.5)P.push({p:[[300+Math.random()*240,40],[300+Math.random()*240,105]],k:0,c:S('circle',{r:2.8,fill:'#7f1d1d'},parts)});
+      P=P.filter(q=>{q.k+=dt*.8;const n=q.p.length-1;const s=q.k*n;const i=Math.floor(s);if(i>=n){q.c.remove();return false}const f=s-i;setA(q.c,{cx:lerp(q.p[i][0],q.p[i+1][0],f),cy:lerp(q.p[i][1],q.p[i+1][1],f)});return true})}};
+  }});
+
+/* ---------- 10. Páncreas: secretina, CCK y neutralización ---------- */
+model({id:'pancreas',cap:65,min:5,vb:[800,480],
+  q:'¿Cómo neutraliza el páncreas el ácido que llega al duodeno?',
+  desc:'Asa de retroalimentación: el ácido libera secretina, la secretina saca bicarbonato y el bicarbonato sube el pH hasta apagar la señal. La CCK, mientras tanto, regula las enzimas.',
+  thumb(s){let d1='',d2='';for(let x=0;x<=5;x+=.1){const F=x;const h=25+120*F*F/(F*F+1.2);d1+=(d1?'L':'M')+(20+x/5*260)+','+(130-h/160*120);d2+=(d2?'L':'M')+(20+x/5*260)+','+(130-(155-h)/160*120)}S('path',{d:d1,fill:'none',stroke:C.blue,'stroke-width':3},s);S('path',{d:d2,fill:'none',stroke:C.green,'stroke-width':3},s)},
+  reset:{acid:50,pep:30,fat:30,vago:30,insuf:false},
+  notes:['Duodeno: dH/dt = entrada de ácido − (flujo × HCO₃⁻) − H/τ (τ = 3 min de propulsión). pH = 7 − 4,5·H/(H + 0,4).',
+    'Secretina = 0 a pH ≥ 5 y máxima a pH ≤ 3 (inicia en 4,5–5 y aumenta mucho hacia 3). CCK = 0,65·peptonas + 0,65·grasa.',
+    'Flujo (ml/min) = 0,2 + 4·secretina·(1 + 0,6·CCK + 0,4·vago): potenciación multiplicativa. HCO₃⁻ = 25 + 120·F²/(F² + 1,2), hasta ~145 mEq/l; Cl⁻ = 155 − HCO₃⁻.',
+    'Valores absolutos de flujo y carga ácida ilustrativos. Tiempo: 1 s real = 1 min.'],
+  guide:[
+    {t:'El ácido libera secretina',d:'Cuando el quimo baja el pH duodenal de 4,5–5, las células S activan la prosecretina y liberan secretina. La liberación aumenta mucho al acercarse a pH 3.',set:{acid:60,pep:0,fat:0,vago:0,insuf:false}},
+    {t:'La secretina saca bicarbonato',d:'El epitelio de los conductillos secreta una solución acuosa con HCO₃⁻ de hasta 145 mEq/l, unas cinco veces el plasma. A mayor flujo, más HCO₃⁻ y menos Cl⁻. Mira el punto sobre la curva.'},
+    {t:'Neutralización y apagado',d:'HCl + NaHCO₃ → NaCl + H₂CO₃ → CO₂ + H₂O. El CO₂ se elimina por los pulmones. Al subir el pH se apaga la secretina: es retroalimentación negativa que protege al duodeno de la pepsina y del ácido.'},
+    {t:'La CCK manda en las enzimas',d:'Las peptonas, las proteosas y los ácidos grasos de cadena larga liberan CCK desde las células I. La CCK estimula a las células acinares y aporta 70–80 % de las enzimas tras una comida.',set:{acid:20,pep:80,fat:70,vago:20}},
+    {t:'Los estímulos se multiplican',d:'Con ACh, CCK y secretina juntas, la secreción supera la suma de cada una por separado. Por eso la respuesta normal es combinada.',set:{acid:60,pep:70,fat:60,vago:70}},
+    {t:'Fases',d:'Fase cefálica (vago): ~20 % de las enzimas, con poco líquido que las arrastre. Fase gástrica: 5–10 % adicional. Fase intestinal, con secretina y CCK: la secreción copiosa.',set:{acid:5,pep:0,fat:0,vago:90}}],
+  clinic:[{t:'Insuficiencia pancreática',d:'En la pancreatitis crónica, la obstrucción ductal o tras resección faltan enzimas y bicarbonato. Las grasas y las proteínas no se digieren (esteatorrea) y el duodeno queda ácido.',set:{insuf:true,acid:60,pep:70,fat:70,vago:30}}],
+  init(ctx){
+    ctx.section('Quimo que llega del estómago');
+    ctx.slider({key:'acid',label:'Carga ácida',min:0,max:100,val:50,unit:'%'});
+    ctx.slider({key:'pep',label:'Peptonas y proteosas',min:0,max:100,val:30,unit:'%'});
+    ctx.slider({key:'fat',label:'Ácidos grasos de cadena larga',min:0,max:100,val:30,unit:'%'});
+    ctx.slider({key:'vago',label:'Vago (ACh)',min:0,max:100,val:30,unit:'%'});
+    ctx.toggle({key:'insuf',label:'Insuficiencia pancreática'});
+    ctx.section('Lectura');
+    ctx.readouts([['ph','pH duodenal',''],['sec','Secretina','%'],['cck','CCK','%'],['F','Flujo pancreático','ml/min'],['hc','HCO₃⁻ del jugo','mEq/l'],['enz','Enzimas','%'],['st','Duodeno','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    // páncreas
+    S('path',{d:'M58,118 C88,58 300,56 372,96 C402,114 386,160 342,168 C262,182 120,188 74,166 C50,154 48,136 58,118 Z',fill:'#fef9c3',stroke:'#eab308','stroke-width':2},svg);
+    T(svg,62,56,'páncreas',{size:12,weight:600});
+    [[108,112],[150,100],[195,108],[240,96],[286,106],[332,118]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:15,fill:'#fde68a',stroke:'#eab308'},svg));
+    T(svg,215,142,'ácinos → enzimas',{size:10,anchor:'middle',fill:'#a16207'});T(svg,215,157,'conductillos → HCO₃⁻ + H₂O',{size:10,anchor:'middle',fill:C.blue});
+    const duct=S('path',{d:'M232,168 C232,230 232,300 232,354',fill:'none',stroke:C.blue,'stroke-width':4,'stroke-linecap':'round'},svg);
+    T(svg,242,262,'conducto\npancreático',{size:9.5,fill:C.blue});
+    // duodeno
+    S('rect',{x:30,y:354,width:360,height:58,rx:29,fill:'#fff7ed',stroke:C.edge,'stroke-width':3},svg);
+    const lum=S('rect',{x:42,y:366,width:336,height:34,rx:17,fill:C.red,opacity:.3},svg);
+    T(svg,30,342,'duodeno',{size:12,weight:600});
+    const phT=T(svg,390,342,'',{size:16,weight:700,cls:'mono',anchor:'end'});
+    S('circle',{cx:90,cy:412,r:11,fill:C.blue},svg);T(svg,90,416,'S',{size:10.5,anchor:'middle',fill:'#fff',weight:700});
+    S('circle',{cx:140,cy:412,r:11,fill:C.violet},svg);T(svg,140,416,'I',{size:10.5,anchor:'middle',fill:'#fff',weight:700});
+    T(svg,90,442,'células S',{size:9.5,anchor:'middle',fill:C.blue});T(svg,145,442,'células I',{size:9.5,anchor:'middle',fill:C.violet});
+    const hormP=S('path',{d:'M79,414 C20,420 18,300 30,220 C38,170 46,150 58,140',fill:'none',stroke:C.blue,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+    const hormC=S('path',{d:'M151,414 C200,430 150,320 140,260 C134,220 130,200 130,184',fill:'none',stroke:C.violet,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+    T(svg,40,262,'secretina',{size:10,fill:C.blue});T(svg,152,300,'CCK',{size:10,fill:C.violet});
+    const parts=S('g',{},svg);let P=[];
+    // gráfica
+    const Pl=Plot(svg,{x:430,y:50,w:340,h:200,xmin:0,xmax:5,ymin:0,ymax:160,yticks:[0,50,100,145].map(v=>[v,String(v)]),xticks:[0,1,2,3,4,5].map(v=>[v,String(v)]),ylab:'Concentración en el jugo (mEq/l)',xlab:'Flujo (ml/min)'});
+    const hc=F=>25+120*F*F/(F*F+1.2);const p1=[],p2=[];for(let F=0;F<=5;F+=.05){p1.push([F,hc(F)]);p2.push([F,155-hc(F)])}
+    Pl.line(p1,{color:C.blue,w:2.2});Pl.line(p2,{color:C.green,w:2.2});T(Pl.layer,Pl.sx(4.8),Pl.sy(hc(4.8))-8,'HCO₃⁻',{size:11,fill:C.blue,anchor:'end',weight:600});T(Pl.layer,Pl.sx(4.8),Pl.sy(155-hc(4.8))-8,'Cl⁻',{size:11,fill:C.green,anchor:'end',weight:600});
+    const d1=Pl.dot({color:C.blue}),d2=Pl.dot({color:C.green});
+    const Ph=Plot(svg,{x:430,y:310,w:340,h:120,xmin:0,xmax:30,ymin:1,ymax:8,yticks:[[2,'2'],[4,'4'],[6,'6'],[8,'8']],ylab:'pH duodenal',xticks:[[0,'−30 min'],[30,'ahora']]});
+    Ph.hline(4.5,{color:C.blue,label:'umbral de secretina'});const phl=Ph.line(null,{color:C.red,w:2.2});
+    T(svg,430,466,'Enzimas',{size:10.5,fill:C.muted});S('rect',{x:490,y:456,width:280,height:12,rx:6,fill:C.bg},svg);const eb=S('rect',{x:490,y:456,width:0,height:12,rx:6,fill:'#eab308'},svg);
+    let H=0,tt=0,hist=[],cur={};
+    function rates(){const pH=7-4.5*H/(H+.4);const sec=clamp((5-pH)/2,0,1);const cck=clamp(.65*st.pep/100+.65*st.fat/100,0,1);const v=st.vago/100;
+      let F=(0.2+4*sec*(1+.6*cck+.4*v))*(st.insuf?.2:1);const HC=hc(F);let E=clamp(.08+.75*cck*(1+.3*v)+.2*v+.05*sec,0,1)*(st.insuf?.1:1);return{pH,sec,cck,F,HC,E}}
+    return {frame(dt){const h=dt;const r=rates();const Ja=.6*st.acid/100,Jb=r.F*r.HC/1000;H=Math.max(0,H+(Ja-Jb-H/3)*h);tt+=h;cur=r;
+      hist.push([tt,r.pH]);while(hist.length&&hist[0][0]<tt-30)hist.shift();phl.set(hist.map(q=>[q[0]-tt+30,q[1]]));
+      d1.set(r.F,r.HC);d2.set(r.F,155-r.HC);setA(eb,{width:280*r.E});
+      phT.textContent='pH '+fmt(r.pH,1);setA(lum,{fill:r.pH<4.5?C.red:r.pH<6?C.amber:C.green});setA(duct,{'stroke-width':1+r.F*2});setA(hormP,{opacity:.2+.8*r.sec,'stroke-width':1+3*r.sec});setA(hormC,{opacity:.2+.8*r.cck,'stroke-width':1+3*r.cck});
+      ctx.ro('ph',r.pH,1);ctx.ro('sec',r.sec*100);ctx.ro('cck',r.cck*100);ctx.ro('F',r.F,2);ctx.ro('hc',r.HC);ctx.ro('enz',r.E*100);
+      ctx.ro('st',r.pH<4?(st.insuf?'Ácido y sin enzimas: maldigestión':'Ácido: riesgo para la mucosa'):(st.insuf?'Maldigestión (esteatorrea)':'Neutralizado'),0,r.pH<4||st.insuf);
+      if(Math.random()<dt*r.F*5&&P.length<80)P.push({k:0,c:S('circle',{r:3,fill:C.blue},parts),p:[[232,170],[232,262],[232,360],[232+(Math.random()*120-60),383]]});
+      if(Math.random()<dt*r.E*6&&P.length<80)P.push({k:0,c:S('rect',{width:5,height:5,fill:'#eab308'},parts),p:[[240,110],[232,170],[232,262],[232,360],[232+(Math.random()*120-60),383]],sq:1});
+      P=P.filter(q=>{q.k+=dt*.6;const n=q.p.length-1;const s=q.k*n;const i=Math.floor(s);if(i>=n){q.c.remove();return false}const f=s-i;const x=lerp(q.p[i][0],q.p[i+1][0],f),y=lerp(q.p[i][1],q.p[i+1][1],f);if(q.sq)setA(q.c,{x:x-2.5,y:y-2.5});else setA(q.c,{cx:x,cy:y});return true})}};
+  }});
+
+/* ---------- 11. Bilis y circulación enterohepática ---------- */
+model({id:'bilis',cap:65,min:6,vb:[800,480],
+  q:'¿Cómo reutiliza el cuerpo las mismas sales biliares 17 veces?',
+  desc:'Secreción hepática continua, almacenamiento y concentración en la vesícula, vaciamiento por CCK y recirculación enterohepática: 94 % de las sales biliares regresa al hígado.',
+  thumb(s){S('path',{d:'M40,50 C40,20 140,15 170,40 C150,70 80,80 40,50 Z',fill:'#a16207',opacity:.7},s);S('ellipse',{cx:70,cy:100,rx:20,ry:13,fill:'#65a30d'},s);S('path',{d:'M150,60 V120 H260 V30 H170',fill:'none',stroke:C.ink,'stroke-width':3,'stroke-dasharray':'6 5'},s);for(let i=0;i<8;i++)S('circle',{cx:160+i*13,cy:120,r:4,fill:'#65a30d'},s)},
+  reset:{ileum:true,fist:false,cf:5,inflam:false,secr:false,fat:60},
+  notes:['Reabsorción: ~47 % por difusión pasiva en el intestino proximal y ~47 % por transporte activo en el íleon distal. Total 94 %.',
+    'Ciclos promedio antes de perderse = 1/(1 − fracción reabsorbida) ≈ 17, coherente con el texto.',
+    'Síntesis hepática: aumenta para reponer pérdidas hasta un máximo de 6× (se describen 6–10× en la fístula biliar). Si la pérdida supera ese máximo, cae la secreción de sales biliares.',
+    'Absorción de grasa = 45 % + 52 % × disponibilidad de micelas (97 % con micelas abundantes; 40–50 % sin ellas).',
+    'Vesícula: 30–60 ml de capacidad; concentra ~5× (hasta 20×). Tiempo: 1 s real = 15 min.'],
+  guide:[
+    {t:'El hígado secreta sin parar',d:'Los hepatocitos producen bilis de forma continua, 600–1.000 ml/día. Las sales biliares, derivadas del colesterol y conjugadas con glicina o taurina, son la mitad de sus solutos.',set:{ileum:true,fist:false,cf:5,inflam:false,secr:false}},
+    {t:'La vesícula almacena y concentra',d:'Entre comidas el esfínter de Oddi está cerrado y la bilis se desvía a la vesícula. Su mucosa absorbe Na⁺ de forma activa, y con él Cl⁻ y agua. Las sales biliares se concentran ~5× (1,1 → ~6 g/dl).'},
+    {t:'La CCK vacía la vesícula',d:'La grasa en el duodeno libera CCK. La vesícula se contrae, el esfínter de Oddi se relaja y la bilis concentrada emulsiona la grasa y forma micelas. Sin grasa en la comida, la vesícula apenas se vacía.',do:(c,i)=>i.meal()},
+    {t:'Recirculación enterohepática',d:'Cerca del 94 % se reabsorbe: la mitad por difusión en el intestino proximal y el resto por transporte activo en el íleon distal. Vuelve por la vena porta y el hepatocito la capta casi toda en el primer paso.'},
+    {t:'La secretina añade agua y HCO₃⁻',d:'La secretina estimula a las células de los conductillos y conductos biliares. Puede duplicar el volumen de bilis con una solución rica en bicarbonato, sin aumentar las sales biliares.',set:{secr:true}}],
+  clinic:[
+    {t:'Resección o enfermedad del íleon',d:'Se pierde la mitad activa de la reabsorción. El hígado aumenta la síntesis, pero no lo suficiente: faltan micelas y aparece esteatorrea.',set:{ileum:false,fist:false,inflam:false,secr:false}},
+    {t:'Fístula biliar externa',d:'Las sales biliares salen al exterior. La síntesis se multiplica 6–10×, pero no llega bilis al intestino y la absorción de grasa cae a 40–50 %.',set:{fist:true,ileum:true}},
+    {t:'Litiasis de colesterol',d:'Con la vesícula inflamada se absorben agua y sales biliares en exceso. El colesterol queda sin suficiente sal biliar y lecitina que lo mantengan en micelas, y precipita en cristales.',set:{inflam:true,fist:false,ileum:true,cf:10}}],
+  init(ctx){
+    ctx.buttons([['Comida grasa',()=>inst.meal(),true]]);
+    ctx.slider({key:'fat',label:'Grasa en la comida',min:0,max:100,val:60,unit:'%'});
+    ctx.slider({key:'cf',label:'Concentración vesicular',min:1,max:20,val:5,unit:'×'});
+    ctx.toggle({key:'secr',label:'Secretina (posprandial)'});
+    ctx.section('Fisiopatología');
+    ctx.toggle({key:'ileum',label:'Íleon distal funcional',val:true});ctx.toggle({key:'fist',label:'Fístula biliar externa'});ctx.toggle({key:'inflam',label:'Inflamación vesicular'});
+    ctx.section('Lectura');
+    ctx.readouts([['r','Sales biliares reabsorbidas','%'],['cyc','Ciclos antes de perderse',''],['syn','Síntesis hepática','× basal'],['fatabs','Absorción de grasa','%'],['gb','Vesícula','ml'],['bs','Sales biliares vesiculares','g/dl'],['chol','Colesterol','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    S('path',{d:'M28,70 C30,34 120,22 250,30 C318,34 340,52 330,80 C318,114 268,134 214,142 C150,150 74,146 44,124 C30,112 26,92 28,70 Z',fill:'#9a3412',opacity:.8},svg);
+    S('path',{d:'M172,32 C182,70 198,110 212,140',fill:'none',stroke:'#7c2d12','stroke-width':2,opacity:.5},svg);
+    T(svg,100,82,'hígado',{size:14,anchor:'middle',fill:'#fff',weight:600});T(svg,100,100,'secreción continua',{size:9.5,anchor:'middle',fill:'#fff',opacity:.85});
+    S('path',{d:'M200,140 V222',fill:'none',stroke:'#65a30d','stroke-width':5,'stroke-linecap':'round'},svg);T(svg,208,186,'hepático común',{size:9.5,fill:'#4d7c0f'});
+    S('path',{d:'M200,222 C186,226 170,232 150,240',fill:'none',stroke:'#65a30d','stroke-width':4,'stroke-linecap':'round'},svg);T(svg,150,226,'cístico',{size:9.5,fill:'#4d7c0f',anchor:'end'});
+    S('path',{d:'M200,222 C206,270 220,310 230,348',fill:'none',stroke:'#65a30d','stroke-width':5,'stroke-linecap':'round'},svg);T(svg,224,282,'colédoco',{size:9.5,fill:'#4d7c0f'});
+    const gbG=S('g',{transform:'rotate(-28 104 268)'},svg);
+    const gb=S('ellipse',{cx:104,cy:268,rx:40,ry:24,fill:'#65a30d',stroke:'#3f6212','stroke-width':2},gbG);
+    T(svg,96,320,'vesícula biliar',{size:10.5,anchor:'middle',weight:600});const gbT=T(svg,96,335,'',{size:9.5,anchor:'middle',fill:C.muted});
+    S('rect',{x:200,y:352,width:560,height:40,rx:20,fill:'#fff7ed',stroke:C.edge,'stroke-width':2},svg);
+    const ilZ=S('rect',{x:560,y:354,width:198,height:36,rx:18,fill:C.green,opacity:.15},svg);
+    const oddi=S('rect',{x:219,y:344,width:22,height:10,rx:3,fill:C.violet},svg);T(svg,246,340,'esfínter de Oddi',{size:9.5,fill:C.violet});
+    [['duodeno',265],['yeyuno',450],['íleon distal',660]].forEach(([n,x])=>T(svg,x,412,n,{size:10.5,anchor:'middle',weight:600}));
+    T(svg,380,428,'difusión pasiva ~47 %',{size:9.5,anchor:'middle',fill:C.muted});T(svg,660,428,'transporte activo ~47 %',{size:9.5,anchor:'middle',fill:C.muted});
+    S('path',{d:'M660,352 V100 H326 M380,352 V100',fill:'none',stroke:C.vein,'stroke-width':6,opacity:.4,'stroke-linejoin':'round'},svg);T(svg,520,90,'vena porta → hígado',{size:10.5,fill:C.vein,anchor:'middle'});
+    T(svg,770,455,'heces',{size:10.5,anchor:'end',fill:C.brown});
+    // destino por paso
+    T(svg,398,150,'Destino de las sales biliares',{size:11,weight:600});T(svg,398,164,'en cada paso por el intestino',{size:9.5,fill:C.muted});
+    const segs=[['pasiva',C.blue],['activa (íleon)',C.green],['perdida',C.brown]].map(([n,col])=>({r:S('rect',{y:174,height:20,fill:col,opacity:.75},svg),t:T(svg,0,210,'',{size:9,fill:col,anchor:'middle'})}));
+    const cycT=T(svg,398,246,'',{size:20,weight:600,cls:'mono'});T(svg,398,262,'ciclos antes de perderse',{size:9.5,fill:C.muted});
+    const synT=T(svg,530,246,'',{size:20,weight:600,cls:'mono'});T(svg,530,262,'síntesis hepática',{size:9.5,fill:C.muted});
+    const fist=S('g',{},svg);
+    const parts=S('g',{},svg);let P=[];
+    let V=30,M=150,eject=0,tt=0,ejecting=0;
+    function ss(){const r=st.fist?0:.47+(st.ileum?.47:0);const loss=1-r;const need=loss/.06;const syn=Math.min(6,need);const S_=st.fist?0:Math.min(1,syn*.06/Math.max(loss,1e-6));return{r,cyc:loss>0?1/loss:Infinity,syn,S:S_}}
+    const inst={meal(){ejecting=20*clamp(st.fat/100,.05,1)+2;eject=clamp(st.fat/100,.05,1)},
+      frame(dt){const h=dt*15;tt+=dt;const s=ss();
+        const q=0.5*(st.secr?2:1);const inflow=st.fist?0:q*h;
+        const open=ejecting>0;if(open){ejecting-=h;const out=Math.min(V,V*eject*h/10);V-=out;M-=Math.min(M,M*eject*h/10)}
+        else{M+=inflow*(st.secr?.5:1);const cap=50;const cfe=st.cf*(st.inflam?1.4:1);V=Math.min(cap,M/cfe);if(M>cap*cfe)M=cap*cfe}
+        const cfn=clamp((st.cf-1)/19,0,1);const gc=`rgb(${Math.round(190-150*cfn)},${Math.round(242-160*cfn)},${Math.round(100-70*cfn)})`;setA(gb,{rx:18+V*.5,ry:11+V*.26,fill:gc});gbT.textContent=fmt(V,0)+' ml · ×'+fmt(st.cf*(st.inflam?1.4:1),0)+(open?' · contrayéndose':'');setA(oddi,{width:open?8:22,x:open?226:219});
+        {const pas=st.fist?0:.47,act=st.fist?0:(st.ileum?.47:0),lost=1-pas-act;let x=398;[[pas,'pasiva'],[act,'íleon'],[lost,st.fist?'al exterior':'perdida']].forEach(([f,n],i)=>{const w=244*f;setA(segs[i].r,{x,width:Math.max(0,w)});setA(segs[i].t,{x:x+w/2,text:f>.03?n+' '+fmt(f*100,0)+' %':''});x+=w});
+        cycT.textContent=isFinite(s.cyc)?'≈ '+fmt(s.cyc,0):'—';synT.textContent='× '+fmt(st.fist?6:s.syn,1)}
+        const bsConc=1.1*(st.cf*(st.inflam?1.4:1))*(st.inflam?.7:1);const chol=.1*st.cf*(st.inflam?1.4:1);const lith=chol/Math.max(bsConc,.1);
+        ctx.ro('r',s.r*100);ctx.ro('cyc',isFinite(s.cyc)?fmt(s.cyc,0):'∞');ctx.ro('syn',st.fist?6:s.syn,1);
+        const fa=45+52*(st.fist?0:s.S);ctx.ro('fatabs',fa,0,fa<80);ctx.ro('gb',V,0);ctx.ro('bs',bsConc,1);
+        ctx.ro('chol',st.inflam||lith>.14?'Riesgo de precipitación':'En micelas (soluble)',0,st.inflam||lith>.14);
+        setA(ilZ,{opacity:st.ileum?.15:0});
+        while(fist.firstChild)fist.removeChild(fist.firstChild);if(st.fist){arrow(fist,200,200,300,200,{w:3,color:'#65a30d'});T(fist,306,204,'al exterior',{size:10,fill:'#65a30d'})}
+        if(Math.random()<dt*4&&P.length<120)P.push({s:0,ph:0,c:S('circle',{r:3.2,fill:'#65a30d'},parts),fate:Math.random()});
+        P=P.filter(p=>{p.ph+=dt*.5;let x,y,a=p.ph;
+          if(st.fist){if(a<.3){x=200;y=lerp(140,200,a/.3)}else if(a<.7){x=lerp(200,300,(a-.3)/.4);y=200}else{p.c.remove();return false}}
+          else if(a<.25){x=200;y=lerp(140,230,a/.25)}else if(a<.4){x=lerp(200,230,(a-.25)/.15);y=lerp(230,360,(a-.25)/.15)}
+          else{const pass=p.fate<.47?'up':(p.fate<.47+(st.ileum?.47:0)?'il':'out');const xa=pass==='up'?380:pass==='il'?660:770;const b=(a-.4)/.6;const xx=lerp(230,780,b);
+            if(xx<xa){x=xx;y=360}else{if(pass==='out'){x=xx;y=360+(xx-770)*3;if(xx>790){p.c.remove();return false}}else{const k=(xx-xa)/100;if(k<1){x=xa;y=lerp(360,100,k)}else{x=lerp(xa,300,Math.min(1,(k-1)));y=100;if(k>2){p.c.remove();return false}}}}}
+          setA(p.c,{cx:x,cy:y});return true})}};
+    return inst;
+  }});
+
+/* ===================== CAPÍTULO 66 ===================== */
+
+/* ---------- 12. Sodio, glucosa, agua y cólera ---------- */
+model({id:'absorcion-sodio',cap:66,min:6,vb:[800,480],
+  q:'¿Por qué el suero oral funciona incluso en el cólera?',
+  desc:'La Na⁺/K⁺-ATPasa basolateral mantiene bajo el Na⁺ intracelular. Esa diferencia mueve el cotransporte Na⁺–glucosa (SGLT1), y el Cl⁻ y el agua siguen al Na⁺. La toxina colérica activa la secreción en las criptas, pero no toca al SGLT1.',
+  thumb(s){S('rect',{x:90,y:25,width:130,height:95,rx:14,fill:'#fff7ed',stroke:C.amber,'stroke-width':3},s);S('circle',{cx:90,cy:55,r:10,fill:C.amber},s);S('circle',{cx:220,cy:72,r:12,fill:C.violet},s);[[40,50],[55,80],[30,100]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:5,fill:C.amber},s));[[45,30],[60,110]].forEach(([x,y])=>S('rect',{x,y,width:8,height:8,fill:C.green},s));S('path',{d:'M240,40 h40 m-10,-7 l10,7 l-10,7',stroke:C.blue,'stroke-width':3,fill:'none'},s)},
+  reset:{na:142,glc:50,pump:true,aldo:0,tox:0},
+  notes:['Na⁺ intracelular ~50 mEq/l con la bomba activa; sin bomba se equilibra cerca de 135.',
+    'Absorción en intestino delgado (L/día) = 7 × J, donde J = gradiente de Na⁺ × [0,65·(1 + 0,5·aldosterona) + 0,7·glucosa]. J = 1 en condiciones basales.',
+    'Balance diario: ~1,5 l ingeridos + ~7 l de secreciones; llegan ~1,5 l al colon y salen < 0,1 l en heces. El colon absorbe como máximo 5–8 l/día, según la aldosterona.',
+    'Toxina colérica: secreción de las criptas de hasta 10 l/día añadida al intestino delgado (el texto: pérdidas de 5–10 l/día).',
+    'El suero oral también repone volumen; el modelo muestra solo el mecanismo de absorción.'],
+  guide:[
+    {t:'La bomba basolateral hace todo posible',d:'La Na⁺/K⁺-ATPasa saca Na⁺ por las membranas basal y lateral, y el Na⁺ intracelular baja a ~50 mEq/l. En el quimo hay ~142 mEq/l, así que el Na⁺ entra a favor de su gradiente por el borde en cepillo.',set:{na:142,glc:50,pump:true,aldo:0,tox:0}},
+    {t:'La glucosa viaja con el Na⁺',d:'El SGLT1 usa ese gradiente para meter glucosa contra su propio gradiente: es transporte activo secundario. La glucosa sale por el GLUT2. Sin transporte de Na⁺ casi no se absorbe glucosa. La galactosa usa la misma vía; la fructosa no.',set:{glc:90}},
+    {t:'El Cl⁻ y el agua siguen',d:'La salida de Na⁺ deja la luz algo negativa y el Cl⁻ sigue por vía paracelular. El soluto acumulado en los espacios intercelulares arrastra agua por ósmosis: la absorción es isoosmótica.'},
+    {t:'Sin bomba no hay absorción',d:'Apaga la Na⁺/K⁺-ATPasa. El Na⁺ intracelular sube, el gradiente desaparece y con él la absorción de Na⁺, glucosa y agua.',set:{pump:false}},
+    {t:'La aldosterona conserva Na⁺ y agua',d:'Con deshidratación, la aldosterona aumenta en 1–3 h todos los mecanismos de absorción de Na⁺, sobre todo en el colon. Las pérdidas fecales de NaCl caen casi a cero.',set:{pump:true,aldo:100,glc:50}},
+    {t:'Cólera',d:'Una subunidad de la toxina sube el AMPc de las células de las criptas. Se abren muchos canales de Cl⁻, el Na⁺ y el agua lo siguen, y la secreción supera lo que el colon puede absorber.',set:{tox:100,aldo:50,glc:50}},
+    {t:'Suero oral: glucosa + Na⁺',d:'El SGLT1 sigue intacto en el cólera. Dar glucosa con Na⁺ recupera parte de la absorción de agua, aunque la toxina siga activa.',set:{tox:100,glc:100,aldo:60,na:142}}],
+  clinic:[{t:'Diarrea secretora por cólera',d:'Se pierden 5–10 l/día de agua y sales; muchos enfermos graves mueren en 1–5 días por la pérdida de líquido. El modelo muestra por qué rehidratar con glucosa y Na⁺ es eficaz.',set:{tox:100,aldo:50,glc:20}}],
+  init(ctx){
+    ctx.section('Luz intestinal');
+    ctx.slider({key:'na',label:'Na⁺ luminal',min:20,max:150,val:142,unit:'mEq/l'});
+    ctx.slider({key:'glc',label:'Glucosa luminal',min:0,max:100,val:50,unit:'%'});
+    ctx.section('Epitelio');
+    ctx.toggle({key:'pump',label:'Na⁺/K⁺-ATPasa activa',val:true});
+    ctx.slider({key:'aldo',label:'Aldosterona',min:0,max:100,val:0,unit:'%'});
+    ctx.slider({key:'tox',label:'Toxina colérica',min:0,max:100,val:0,unit:'%'});
+    ctx.section('Balance diario');
+    ctx.readouts([['nai','Na⁺ intracelular','mEq/l'],['si','Absorbe el delgado','l/día'],['col','Llega al colon','l/día'],['cab','Absorbe el colon','l/día'],['fec','Heces (agua)','l/día',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    T(svg,30,26,'Luz',{size:12,weight:600});T(svg,460,26,'Intersticio / sangre',{size:12,weight:600});
+    S('rect',{x:160,y:40,width:250,height:220,rx:18,fill:'#fff7ed',stroke:C.amber,'stroke-width':2},svg);T(svg,285,250,'enterocito',{size:11,anchor:'middle',fill:'#92400e'});
+    for(let y=48;y<255;y+=9)S('line',{x1:152,x2:160,y1:y,y2:y,stroke:C.amber,'stroke-width':2},svg);
+    const naiT=T(svg,285,150,'',{size:14,anchor:'middle',weight:700,cls:'mono'});T(svg,285,168,'Na⁺ intracelular',{size:10,anchor:'middle',fill:C.muted});
+    const sg=S('rect',{x:148,y:84,width:24,height:34,rx:8,fill:C.amber},svg);T(svg,140,80,'SGLT1',{size:10,anchor:'end',fill:'#92400e',weight:600});
+    S('rect',{x:148,y:186,width:24,height:26,rx:8,fill:'#fb923c'},svg);T(svg,140,182,'NHE',{size:10,anchor:'end',fill:'#9a3412',weight:600});
+    const pump=S('circle',{cx:410,cy:100,r:18,fill:C.violet},svg);const pumpT=T(svg,410,104,'ATP',{size:9,anchor:'middle',fill:'#fff',weight:700});T(svg,432,82,'Na⁺/K⁺-ATPasa',{size:10,fill:C.violet,weight:600});
+    S('rect',{x:398,y:180,width:24,height:30,rx:8,fill:C.green},svg);T(svg,432,200,'GLUT2',{size:10,fill:C.green,weight:600});
+    S('rect',{x:160,y:262,width:250,height:18,fill:'#fde68a',opacity:.5},svg);T(svg,285,275,'unión estrecha / espacio paracelular',{size:9.5,anchor:'middle',fill:'#92400e'});
+    const para=S('g',{},svg);
+    // cripta
+    S('rect',{x:600,y:60,width:170,height:150,rx:18,fill:'#f1f5f9',stroke:'#94a3b8','stroke-width':2},svg);T(svg,685,52,'célula de la cripta',{size:11,anchor:'middle',weight:600});
+    const camp=T(svg,685,130,'AMPc',{size:13,anchor:'middle',weight:700,fill:C.muted});const cftr=S('rect',{x:588,y:150,width:24,height:30,rx:6,fill:'#94a3b8'},svg);T(svg,580,196,'canal de Cl⁻',{size:9.5,anchor:'end',fill:C.muted});
+    const tox=S('g',{},svg);
+    const parts=S('g',{},svg);let P=[];
+    // balance
+    T(svg,30,340,'Balance diario de agua en el tubo digestivo',{size:12,weight:600});
+    const flow=S('g',{},svg);
+    let tt=0,cur={};
+    function calc(){const nai=st.pump?50:135;const g=clamp((st.na-nai)/92,-.2,1.6);const J=Math.max(0,g*(.65*(1+.5*st.aldo/100)+.7*st.glc/100));
+      const sec=10*st.tox/100;const inflow=8.5+sec;const si=Math.min(inflow-.2,7*J);const col=inflow-si;const cap=(5+3*st.aldo/100)*(st.pump?1:.2);const cab=Math.max(0,Math.min(col-.1,cap));const fec=col-cab;return{nai,g,J,sec,inflow,si,col,cab,fec}}
+    function drawFlow(c){while(flow.firstChild)flow.removeChild(flow.firstChild);const y=362,H=90,k=H/20;const bx=[30,200,380,560,700];
+      const box=(x,w,h,col,lbl,val)=>{S('rect',{x,y:y+(H-h)/2,width:w,height:Math.max(2,h),rx:4,fill:col,opacity:.8},flow);T(flow,x+w/2,y+H+16,lbl,{size:10,anchor:'middle',fill:C.muted});T(flow,x+w/2,y+(H-h)/2-6,fmt(val,1)+' l',{size:11,anchor:'middle',weight:700,cls:'mono'})};
+      box(bx[0],110,c.inflow*k,C.sky,'ingesta + secreciones',c.inflow);box(bx[1],110,c.si*k,C.green,'absorbe el delgado',c.si);box(bx[2],110,c.col*k,C.sky,'llega al colon',c.col);box(bx[3],90,c.cab*k,C.green,'absorbe el colon',c.cab);box(bx[4],80,c.fec*k,c.fec>.5?C.red:C.brown,'heces',c.fec);
+      [[140,200],[310,380],[490,560],[650,700]].forEach(([a,b])=>arrow(flow,a+4,y+H/2,b-4,y+H/2,{w:1.5,color:C.muted}));
+      if(c.sec>0)T(flow,780,340,'incluye '+fmt(c.sec,1)+' l/día de secreción por toxina',{size:10,fill:C.red,anchor:'end'})}
+    function update(){const c=calc();cur=c;ctx.ro('nai',c.nai);ctx.ro('si',c.si,1);ctx.ro('col',c.col,1);ctx.ro('cab',c.cab,1);ctx.ro('fec',c.fec,2,c.fec>.5);naiT.textContent=c.nai+' mEq/l';
+      setA(pump,{fill:st.pump?C.violet:'#cbd5e1'});pumpT.textContent=st.pump?'ATP':'off';
+      setA(cftr,{fill:st.tox>0?C.red:'#94a3b8',height:30+20*st.tox/100});setA(camp,{fill:st.tox>0?C.red:C.muted,'font-size':13+8*st.tox/100});
+      while(tox.firstChild)tox.removeChild(tox.firstChild);if(st.tox>0){S('path',{d:'M700,72 l14,-8 l14,8 v12 l-14,8 l-14,-8 z',fill:'#7c3aed'},tox);T(tox,740,90,'toxina',{size:10,fill:'#7c3aed'});arrow(tox,600,165,500,165,{w:1+5*st.tox/100,color:C.red});T(tox,505,155,'Cl⁻, Na⁺, H₂O → luz',{size:10,fill:C.red})}
+      while(para.firstChild)para.removeChild(para.firstChild);const w=clamp(c.si/7,0,1.6);arrow(para,120,288,440,288,{w:1+4*w,color:C.blue,opacity:.8});T(para,130,308,'H₂O y Cl⁻ siguen al Na⁺ ('+fmt(c.si,1)+' l/día)',{size:10,fill:C.blue});
+      drawFlow(c)}
+    ctx.onChange(update);
+    return {update,frame(dt){tt+=dt;const c=cur;if(!c.g&&c.g!==0)return;
+      const rate=Math.max(0,c.J)*3;
+      if(Math.random()<dt*rate*Math.min(1,st.na/142)*2)P.push({p:[[40+Math.random()*80,60+Math.random()*60],[160,100],[300,100],[392,100],[480,100+Math.random()*40]],k:0,c:S('circle',{r:3.5,fill:C.amber},parts)});
+      if(Math.random()<dt*rate*st.glc/100*2)P.push({p:[[40+Math.random()*80,60+Math.random()*80],[160,104],[300,170],[410,195],[480,200+Math.random()*30]],k:0,sq:1,c:S('rect',{width:7,height:7,fill:C.green},parts)});
+      if(st.tox>0&&Math.random()<dt*st.tox/100*5)P.push({p:[[685,160],[600,165],[480,175],[100,180+Math.random()*40]],k:0,c:S('circle',{r:3,fill:C.red},parts)});
+      P=P.filter(q=>{q.k+=dt*.35;const n=q.p.length-1;const s=q.k*n;const i=Math.floor(s);if(i>=n){q.c.remove();return false}const f=s-i;const x=lerp(q.p[i][0],q.p[i+1][0],f),y=lerp(q.p[i][1],q.p[i+1][1],f);if(q.sq)setA(q.c,{x:x-3.5,y:y-3.5});else setA(q.c,{cx:x,cy:y});return true})}};
+  }});
+
+/* ---------- 13. Superficie de absorción ---------- */
+model({id:'superficie',cap:66,min:3,kind:'Modelo visual',vb:[800,440],
+  q:'¿Cómo cabe una cancha de tenis dentro del intestino delgado?',
+  desc:'Pliegues de Kerckring, vellosidades y microvellosidades multiplican la superficie de absorción. El esprúe la destruye por capas.',
+  thumb(s){let d='M10,110';for(let x=10;x<=290;x+=10)d+=`L${x},${x%20?110:40}`;S('path',{d,fill:'none',stroke:'#e8909b','stroke-width':6,'stroke-linejoin':'round'},s);for(let x=20;x<290;x+=20)for(let k=0;k<3;k++)S('line',{x1:x-4+k*4,x2:x-4+k*4,y1:40,y2:30,stroke:C.amber,'stroke-width':1.5},s)},
+  reset:{pl:true,vi:true,mv:true,atr:0},
+  notes:['Factores clásicos: pliegues ×3, vellosidades ×10, microvellosidades ≥×20. El producto da ×600. Suele citarse "casi 1.000 veces" y 250 m² o más.',
+    'Superficie base supuesta: 0,42 m², un cilindro de ~3 cm de diámetro y ~4,5 m de largo. Con ese supuesto, ×600 da ~250 m².',
+    'Esprúe: en las formas leves se destruyen solo las microvellosidades y la superficie cae a la mitad; en las graves se aplanan las vellosidades.',
+    'Cancha de tenis de dobles ≈ 261 m².'],
+  guide:[
+    {t:'Un tubo liso',d:'Sin estructuras especiales, el intestino delgado sería un cilindro con menos de medio metro cuadrado de mucosa.',set:{pl:false,vi:false,mv:false,atr:0}},
+    {t:'Pliegues de Kerckring (×3)',d:'Las válvulas conniventes son pliegues circulares de la mucosa, más desarrollados en el duodeno y el yeyuno, que se proyectan hasta 8 mm hacia la luz.',set:{pl:true}},
+    {t:'Vellosidades (×10)',d:'Millones de proyecciones de ~1 mm, tan juntas en el intestino proximal que se rozan. Cada una lleva su arteriola, sus vénulas y su quilífero central.',set:{vi:true}},
+    {t:'Microvellosidades (×20)',d:'Unas 1.000 por enterocito, de 1 µm de largo. Forman el borde en cepillo, donde están las disacaridasas y las peptidasas.',set:{mv:true}},
+    {t:'Esprúe: se pierde por capas',d:'En la enteropatía por gluten se destruyen primero las microvellosidades (la superficie cae a la mitad) y en los casos graves se aplanan las vellosidades.',set:{atr:60}}],
+  clinic:[{t:'Enfermedad celíaca grave',d:'Las vellosidades aplanadas reducen la superficie mucho más de la mitad. Malabsorción global, con predominio de las grasas en fases tempranas.',set:{pl:true,vi:true,mv:true,atr:100}}],
+  init(ctx){
+    ctx.toggle({key:'pl',label:'Pliegues de Kerckring',val:true});ctx.toggle({key:'vi',label:'Vellosidades',val:true});ctx.toggle({key:'mv',label:'Microvellosidades',val:true});
+    ctx.slider({key:'atr',label:'Daño por esprúe',min:0,max:100,val:0,unit:'%',hint:'0–50 %: pérdida de microvellosidades · 50–100 %: aplanamiento de vellosidades'});
+    ctx.section('Lectura');
+    ctx.readouts([['f','Multiplicación','×'],['a','Superficie','m²'],['t','Canchas de tenis',''],['abs','Capacidad de absorción','%']]);
+    const st=ctx.state,svg=ctx.svg;const panels=S('g',{},svg);
+    const bar=S('rect',{x:40,y:392,width:0,height:20,rx:10,fill:C.amber},svg);S('rect',{x:40,y:392,width:720,height:20,rx:10,fill:'none',stroke:C.line},svg);
+    const cx0=40+720*261/300;S('line',{x1:cx0,x2:cx0,y1:384,y2:420,stroke:C.green,'stroke-width':2,'stroke-dasharray':'4 3'},svg);T(svg,cx0,432,'cancha de tenis (dobles)',{size:10,fill:C.green,anchor:'middle'});
+    T(svg,40,380,'Superficie (escala lineal, 0–300 m²)',{size:10.5,fill:C.muted});
+    function factors(){const a=st.atr/100;const mvD=Math.min(1,a/.5),viD=Math.max(0,(a-.5)/.5);return{pl:st.pl?3:1,vi:st.vi?1+9*(1-viD):1,mv:st.mv?20*(1-.5*mvD)*(1-viD*.5):1}}
+    function draw(){while(panels.firstChild)panels.removeChild(panels.firstChild);const f=factors();
+      const P=[[30,'Cilindro',true,'×1'],[220,'Pliegues',st.pl,'×3'],[410,'Vellosidades',st.vi,'×'+fmt(f.vi,1)],[600,'Microvellosidades',st.mv,'×'+fmt(f.mv,0)]];
+      P.forEach(([x,n,on,lab],i)=>{const g=S('g',{opacity:on?1:.3},panels);S('rect',{x,y:30,width:170,height:300,rx:14,fill:'#fff',stroke:on?C.amber:C.line,'stroke-width':on?2:1},g);T(g,x+85,54,n,{size:12,anchor:'middle',weight:600});T(g,x+85,320,lab,{size:13,anchor:'middle',weight:700,cls:'mono',fill:on?'#b45309':C.muted});
+        if(i===0){S('rect',{x:x+30,y:130,width:110,height:70,rx:35,fill:C.tissue,stroke:C.edge,'stroke-width':2},g);S('ellipse',{cx:x+140,cy:165,rx:12,ry:35,fill:'#fff7ed',stroke:C.edge},g)}
+        if(i===1){let d=`M${x+15},230`;for(let k=0;k<6;k++){const xx=x+20+k*24;d+=`L${xx},230 C${xx},150 ${xx+14},150 ${xx+14},230`}d+=`L${x+155},230`;S('path',{d,fill:C.tissue,stroke:C.edge,'stroke-width':2},g);S('rect',{x:x+15,y:230,width:140,height:40,fill:C.muscle,opacity:.6},g)}
+        if(i===2){const flat=Math.max(0,(st.atr/100-.5)/.5);let d=`M${x+15},250`;for(let k=0;k<7;k++){const xx=x+20+k*20;const h=110*(1-flat)+6;d+=`L${xx},250 C${xx},${250-h} ${xx+14},${250-h} ${xx+14},250`}d+=`L${x+155},250`;S('path',{d,fill:C.tissue,stroke:C.edge,'stroke-width':2},g);if(flat>.5)T(g,x+85,150,'vellosidades aplanadas',{size:10,anchor:'middle',fill:C.red})}
+        if(i===3){S('rect',{x:x+30,y:150,width:110,height:110,rx:10,fill:'#fff7ed',stroke:C.amber,'stroke-width':2},g);const dmg=Math.min(1,st.atr/50);const n=Math.round(12*(1-.5*dmg));for(let k=0;k<n;k++){const xx=x+36+k*(100/Math.max(1,n-1));S('rect',{x:xx-3,y:150-50*(1-.6*dmg),width:6,height:50*(1-.6*dmg),rx:3,fill:C.amber},g)}T(g,x+85,215,'enterocito',{size:10,anchor:'middle',fill:'#92400e'})}
+        if(i<3)T(panels,x+182,180,'→',{size:18,fill:C.muted})})}
+    function update(){const f=factors();const m=f.pl*f.vi*f.mv;const A=.42*m;ctx.ro('f',m,0);ctx.ro('a',A,A<10?2:0);ctx.ro('t',A/261,2);ctx.ro('abs',m/600*100,0,m<300);
+      setA(bar,{width:720*clamp(A/300,0,1)});draw()}
+    ctx.onChange(update);
+    return {update};
+  }});
+
+/* ---------- 14. Digestión y absorción de grasas ---------- */
+model({id:'grasas',cap:66,min:5,vb:[800,480],
+  q:'¿Qué le pasa a una gota de grasa entre el duodeno y la linfa?',
+  desc:'Emulsión, lipasa pancreática, micelas que la transportan y resíntesis de triglicéridos en quilomicrones. Prueba qué falla sin bilis, sin lipasa o sin mucosa.',
+  thumb(s){S('circle',{cx:50,cy:70,r:32,fill:'#fde047',stroke:'#ca8a04','stroke-width':2},s);[[120,50],[135,85],[150,60]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:12,fill:'#fde047',stroke:'#ca8a04'},s));[[200,50],[215,75],[230,100],[205,105]].forEach(([x,y])=>{S('circle',{cx:x,cy:y,r:7,fill:'#fff',stroke:'#65a30d','stroke-width':3},s)});S('circle',{cx:270,cy:70,r:14,fill:'#facc15'},s)},
+  reset:{bile:100,lip:100,muc:0,chain:'long'},
+  notes:['Absorción = mucosa × (0,40 + 0,60 × eficacia de la lipasa) × (0,45 + 0,52 × sales biliares). Con todo normal ≈ 97 %. Sin micelas, 40–50 %. Sin lipasa, hasta 60 % sin absorber (insuficiencia pancreática).',
+    'Eficacia de la lipasa = 1 − e^(−5 × lipasa): la lipasa pancreática sobra (digiere todos los triglicéridos en ~1 min), así que hace falta perder mucha antes de notarlo.',
+    'Ácidos grasos de cadena corta y media: dependen menos de las micelas (0,8 + 0,17 × sales biliares) y pasan directo a la sangre portal.',
+    'Mucosa: el esprúe reduce la absorción en proporción a la superficie perdida (hasta la mitad en este modelo).'],
+  guide:[
+    {t:'Emulsión',d:'Los glóbulos grandes no los atacan bien las enzimas hidrosolubles. La agitación gástrica y duodenal, junto con las sales biliares y la lecitina, rompe la grasa en gotas pequeñas. La superficie total aumenta mucho.',set:{bile:100,lip:100,muc:0,chain:'long'}},
+    {t:'Lipasa pancreática',d:'Actúa en la superficie de cada gota y deja ácidos grasos libres y 2-monoglicéridos. La lipasa lingual digiere menos del 10 %; la intestinal casi no se necesita.'},
+    {t:'Micelas: el transbordador',d:'La hidrólisis es reversible y sus productos la frenan. Las sales biliares los retiran en micelas de 3–6 nm, solubles por su carga exterior, que los llevan a las microvellosidades. Ahí difunden a través de la membrana y la sal biliar vuelve a la luz.'},
+    {t:'Resíntesis y quilomicrones',d:'En el retículo endoplásmico liso del enterocito se rehacen los triglicéridos. Salen en quilomicrones por la base de la célula hacia el quilífero y el conducto torácico.'},
+    {t:'Cadena corta y media',d:'Como los de la mantequilla, son más hidrosolubles y no se reesterifican: pasan directamente a la sangre portal.',set:{chain:'short'}},
+    {t:'Sin bilis',d:'Sin micelas abundantes la absorción cae de ~97 % a 40–50 %, y casi no se absorbe colesterol.',set:{chain:'long',bile:0}}],
+  clinic:[
+    {t:'Insuficiencia pancreática',d:'Sin lipasa (pancreatitis, obstrucción de la ampolla, resección de la cabeza del páncreas), hasta 60 % de la grasa queda sin absorber: heces grasas y copiosas.',set:{bile:100,lip:0,muc:0,chain:'long'}},
+    {t:'Obstrucción biliar o pérdida ileal de sales',d:'No hay micelas: esteatorrea y mala absorción de colesterol y de vitaminas liposolubles.',set:{bile:5,lip:100,muc:0,chain:'long'}},
+    {t:'Esprúe',d:'La digestión es normal, pero falla la mucosa. En fases tempranas la grasa es lo que más se afecta, y aparece en heces como jabones.',set:{bile:100,lip:100,muc:100,chain:'long'}}],
+  init(ctx){
+    ctx.slider({key:'bile',label:'Sales biliares (micelas)',min:0,max:100,val:100,unit:'%'});
+    ctx.slider({key:'lip',label:'Lipasa pancreática',min:0,max:100,val:100,unit:'%'});
+    ctx.slider({key:'muc',label:'Daño mucoso (esprúe)',min:0,max:100,val:0,unit:'%'});
+    ctx.seg({key:'chain',label:'Ácidos grasos',options:[['long','Cadena larga'],['short','Cadena corta/media']],val:'long'});
+    ctx.section('Lectura');
+    ctx.readouts([['abs','Grasa absorbida','%'],['fec','Grasa en heces','%'],['dig','Digestión','%'],['route','Vía de salida',''],['st','Estado','',true]]);
+    const st=ctx.state,svg=ctx.svg;
+    S('rect',{x:20,y:30,width:760,height:200,rx:16,fill:'#fff7ed'},svg);T(svg,34,50,'Luz intestinal',{size:12,weight:600});
+    [['1 · Emulsión',110],['2 · Lipasa',300],['3 · Micelas',490],['4 · Borde en cepillo',680]].forEach(([n,x])=>T(svg,x,76,n,{size:11,anchor:'middle',fill:C.muted,weight:600}));
+    S('rect',{x:20,y:240,width:760,height:120,rx:10,fill:'#fff',stroke:C.amber,'stroke-width':2},svg);for(let x=24;x<780;x+=8)S('line',{x1:x,x2:x,y1:232,y2:240,stroke:C.amber,'stroke-width':1.5},svg);
+    T(svg,34,262,'Enterocito',{size:12,weight:600,fill:'#92400e'});S('rect',{x:380,y:270,width:180,height:60,rx:30,fill:'#fef3c7',stroke:'#f59e0b'},svg);T(svg,470,304,'REL: resíntesis de TG',{size:10.5,anchor:'middle',fill:'#92400e'});
+    S('rect',{x:20,y:380,width:370,height:50,rx:12,fill:'#fef9c3',stroke:C.lymph},svg);T(svg,34,410,'quilífero → linfa → conducto torácico',{size:11,fill:'#a16207'});
+    S('rect',{x:410,y:380,width:370,height:50,rx:12,fill:'#fee2e2',stroke:C.blood},svg);T(svg,424,410,'capilar → sangre portal',{size:11,fill:C.blood});
+    const L=S('g',{},svg);const parts=S('g',{},svg);let P=[];let cur={};
+    T(svg,20,460,'Absorbida',{size:10.5,fill:C.muted});S('rect',{x:90,y:450,width:690,height:14,rx:7,fill:'#fde68a'},svg);const ab=S('rect',{x:90,y:450,width:0,height:14,rx:7,fill:C.green},svg);T(svg,780,476,'resto: heces',{size:9.5,anchor:'end',fill:C.brown});
+    function calc(){const b=st.bile/100,l=st.lip/100,m=1-.5*st.muc/100;const Lf=1-Math.exp(-5*l);const dig=.4+.6*Lf;const mic=st.chain==='long'?(.45+.52*b):(.8+.17*b);const abs=m*dig*mic;return{b,l,m,Lf,dig,mic,abs}}
+    function update(){const c=calc();cur=c;ctx.ro('abs',c.abs*100,0,c.abs<.8);ctx.ro('fec',(1-c.abs)*100,0,c.abs<.8);ctx.ro('dig',c.dig*100);ctx.ro('route',st.chain==='long'?'Quilomicrones → linfa':'Directa → sangre portal');
+      let s='Absorción normal';if(c.abs<.8){s=c.Lf<.5?'Maldigestión: falta lipasa':c.b<.5?'Faltan micelas: esteatorrea':c.m<.8?'Malabsorción mucosa':'Absorción reducida'}ctx.ro('st',s,0,c.abs<.8);
+      setA(ab,{width:690*c.abs});
+      while(L.firstChild)L.removeChild(L.firstChild);
+      const nd=Math.round(1+8*(.3+.7*c.b));for(let i=0;i<nd;i++){const r=nd===1?34:Math.max(7,30/Math.sqrt(nd));S('circle',{cx:80+(i%3)*30,cy:118+Math.floor(i/3)*36,r,fill:'#fde047',stroke:'#ca8a04','stroke-width':1.5},L)}
+      for(let i=0;i<4;i++){const cx=270+(i%2)*60,cy=120+Math.floor(i/2)*58;S('circle',{cx,cy,r:16,fill:'#fde047',stroke:'#ca8a04','stroke-width':1.5},L);const nl=Math.round(8*c.l);for(let k=0;k<nl;k++){const a=k/nl*2*Math.PI;S('circle',{cx:cx+20*Math.cos(a),cy:cy+20*Math.sin(a),r:3,fill:C.violet},L)}}
+      T(L,300,215,'lipasa',{size:10,anchor:'middle',fill:C.violet});
+      const nm=Math.round(10*c.b);for(let i=0;i<nm;i++){const cx=444+(i%4)*32,cy=110+Math.floor(i/4)*36;S('circle',{cx,cy,r:9,fill:'#fff',stroke:'#65a30d','stroke-width':3},L);S('circle',{cx,cy,r:4,fill:'#fde047'},L)}
+      if(nm===0)T(L,490,110,'sin micelas',{size:11,anchor:'middle',fill:C.red});
+      for(let x=606;x<760;x+=10){const h=24+66*c.m;S('rect',{x,y:232-h,width:5,height:h,rx:2.5,fill:'#fcd34d',opacity:.8},L)}}
+    ctx.onChange(update);
+    return {update,frame(dt){const c=cur;if(c.abs==null)return;
+      if(Math.random()<dt*c.abs*6&&P.length<80){const lg=st.chain==='long';P.push({p:lg?[[490,140],[660,190],[470,300],[470,330],[330,405]]:[[490,140],[660,190],[600,300],[640,405]],k:0,c:S('circle',{r:lg?4:3,fill:'#eab308'},parts),big:lg})}
+      P=P.filter(q=>{q.k+=dt*.35;const n=q.p.length-1;const s=q.k*n;const i=Math.floor(s);if(i>=n){q.c.remove();return false}const f=s-i;setA(q.c,{cx:lerp(q.p[i][0],q.p[i+1][0],f),cy:lerp(q.p[i][1],q.p[i+1][1],f),r:q.big&&i>=3?7:q.big?4:3});return true})}};
+  }});
+
+boot();
+</script></body></html>

@@ -156,8 +156,8 @@ export default function ResourceEditor({ open, onOpenChange, resource = null, on
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder={
                 formData.type === 'video' ? 'Ej: Clase magistral - Fisiología Respiratoria' :
-                formData.type === 'document' ? 'Ej: Resumen Guyton Capítulo 38 - Ventilación' :
-                'Ej: Enlace a casos clínicos interactivos'
+                  formData.type === 'document' ? 'Ej: Resumen Guyton Capítulo 38 - Ventilación' :
+                    'Ej: Enlace a casos clínicos interactivos'
               }
               required
             />
@@ -168,10 +168,10 @@ export default function ResourceEditor({ open, onOpenChange, resource = null, on
               <Label htmlFor="content" className="text-xs font-semibold text-slate-700">
                 {formData.type === 'video' ? 'Enlace del Video (YouTube, Vimeo, Google Drive o MP4)' :
                   formData.type === 'document' ? 'Enlace a PDF / Drive o Archivo' :
-                  formData.type === 'image' ? 'URL de la Imagen o Archivo' :
-                  formData.type === 'mermaid' ? 'Código Mermaid' :
-                  formData.type === 'html' ? 'Código HTML' :
-                  'URL o Enlace Web'}
+                    formData.type === 'image' ? 'URL de la Imagen o Archivo' :
+                      formData.type === 'mermaid' ? 'Código Mermaid' :
+                        formData.type === 'html' ? 'Código HTML' :
+                          'URL o Enlace Web'}
               </Label>
 
               {['document', 'image', 'video'].includes(formData.type) && (
@@ -182,8 +182,8 @@ export default function ResourceEditor({ open, onOpenChange, resource = null, on
                     className="hidden"
                     accept={
                       formData.type === 'document' ? '.pdf,.doc,.docx,.ppt,.pptx,.txt' :
-                      formData.type === 'image' ? 'image/*' :
-                      formData.type === 'video' ? 'video/mp4,video/webm' : undefined
+                        formData.type === 'image' ? 'image/*' :
+                          formData.type === 'video' ? 'video/mp4,video/webm' : undefined
                     }
                     onChange={handleFileChange}
                   />
@@ -231,8 +231,8 @@ export default function ResourceEditor({ open, onOpenChange, resource = null, on
                 }}
                 placeholder={
                   formData.type === 'video' ? 'https://www.youtube.com/watch?v=... o https://drive.google.com/file/d/...' :
-                  formData.type === 'document' ? 'https://drive.google.com/file/d/... o enlace a PDF' :
-                  'https://...'
+                    formData.type === 'document' ? 'https://drive.google.com/file/d/... o enlace a PDF' :
+                      'https://...'
                 }
                 required
               />

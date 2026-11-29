@@ -45,7 +45,21 @@ export const mockFolders = [
     { id: 'folder_fisiologia', name: 'Fisiología', order: 3, course_id: 'course_enarm2026', subject_id: 'subj_fisiologia', color: '#0ea5e9', description: 'Simulacros y cuestionarios de Fisiología Médica (Guyton)' }
 ];
 
-export const mockResources = [];
+export const mockResources = [
+    {
+        id: 'res_fisio_modelos_digestivo',
+        title: 'Fisiología en modelos · Tubo digestivo',
+        description: '14 modelos interactivos manipulables con controles y lecturas en tiempo real: ondas lentas, peristaltismo, hormonas, flujo esplácnico, deglución, vaciamiento gástrico, defecación, saliva, secreción ácida, páncreas, bilis, absorción de Na+/glucosa/agua, superficie de absorción y digestión de grasas. Incluye modo presentación (16:9) y casos clínicos interactivos.',
+        type: 'html',
+        content: '/simulaciones/fisiologia-tubo-digestivo.html',
+        url: '/simulaciones/fisiologia-tubo-digestivo.html',
+        course_id: 'course_enarm2026',
+        subject_id: 'subj_fisiologia',
+        folder_id: 'folder_fisiologia',
+        created_date: '2026-11-28T22:00:00.000Z',
+        is_hidden: false
+    }
+];
 
 export const mockQuizSettings = {
     time_limit: 30,
