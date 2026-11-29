@@ -64,6 +64,24 @@ export async function approveStudentAnswer(id, review) {
   return result.attempt;
 }
 
+export async function reassignQuizAttempt(id, student) {
+  if (!id || !student) throw new Error('Selecciona un estudiante válido.');
+  const data = {
+    learner_id: student.learner_id || null,
+    user_email: student.email || '',
+    username: student.username || student.full_name || 'Estudiante',
+    full_name: student.full_name || student.username || 'Estudiante'
+  };
+  const result = await requestJson('/api/attempts', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, data })
+  });
+  const items = getItems('QuizAttempt');
+  saveItems('QuizAttempt', [...items.filter(item => item.id !== id), result.attempt]);
+  return result.attempt;
+}
+
 const remoteWrites = new Map();
 const persistRemoteEntity = (entityName, item, operation = 'create') => {
   const key = `${entityName}:${item.id}`;

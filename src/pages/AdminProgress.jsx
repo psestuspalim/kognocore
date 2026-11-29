@@ -1,13 +1,14 @@
 import { correctAnswerText, answerOutcome } from '@/lib/answer-report';
 import { useState } from 'react';
-import { client, approveStudentAnswer } from '@/api/client';
+import { client, approveStudentAnswer, reassignQuizAttempt } from '@/api/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, TrendingUp, AlertCircle, Calendar, Trash2, Eye, ChevronDown, ChevronUp, FileDown, ArrowLeft, LayoutDashboard } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Search, TrendingUp, AlertCircle, Calendar, Trash2, Eye, ChevronDown, ChevronUp, FileDown, ArrowLeft, LayoutDashboard, ArrowRightLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -27,6 +28,8 @@ export default function AdminProgress() {
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [selectedAttempt, setSelectedAttempt] = useState(null);
   const [reviewQuizAttempt, setReviewQuizAttempt] = useState(null);
+  const [reassignTarget, setReassignTarget] = useState(null);
+  const [reassignStudentKey, setReassignStudentKey] = useState('');
   const [expandedAttempts, setExpandedAttempts] = useState({});
   const [showProgressModal, setShowProgressModal] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -61,6 +64,19 @@ export default function AdminProgress() {
       setSelectedAttempt(null);
     },
     onError: () => toast.error('Error al eliminar')
+  });
+
+  const reassignAttemptMutation = useMutation({
+    mutationFn: ({ id, student }) => reassignQuizAttempt(id, student),
+    onSuccess: (updated, { student }) => {
+      queryClient.setQueryData(['quiz-attempts'], (previous = []) => previous.map(item => item.id === updated.id ? updated : item));
+      queryClient.invalidateQueries({ queryKey: ['quiz-attempts'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-home-attempts'] });
+      toast.success(`Intento movido a ${student.full_name || student.username || student.email}`);
+      setReassignTarget(null);
+      setReassignStudentKey('');
+    },
+    onError: (error) => toast.error(error?.message || 'No se pudo reasignar el intento')
   });
 
   const { data: quizzes = [], isLoading: quizzesLoading, isError: quizzesError } = useQuery({
@@ -812,9 +828,23 @@ export default function AdminProgress() {
                                       size="sm"
                                       onClick={() => setSelectedAttempt({ attempt, quizTitle })}
                                       aria-label={`Ver intento de ${quizTitle}`}
+                                      title="Ver detalle del intento"
                                       className="h-8 w-8 p-0 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
                                     >
                                       <Eye className="w-4 h-4" />
+                                    </Button>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => {
+                                        setReassignTarget({ attempt, quizTitle, currentStudent: student });
+                                        setReassignStudentKey('');
+                                      }}
+                                      aria-label={`Reasignar intento de ${quizTitle} a otro estudiante`}
+                                      title="Reasignar a otro estudiante"
+                                      className="h-8 w-8 p-0 text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50"
+                                    >
+                                      <ArrowRightLeft className="w-4 h-4" />
                                     </Button>
                                     <Button
                                       variant="ghost"
@@ -963,6 +993,69 @@ export default function AdminProgress() {
             onApprove={(row, reason) => approveAnswerMutation.mutateAsync({ row, reason })}
           />
         )}
+
+        {/* Reassign attempt to another student */}
+        <Dialog open={Boolean(reassignTarget)} onOpenChange={(open) => { if (!open) { setReassignTarget(null); setReassignStudentKey(''); } }}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Reasignar intento</DialogTitle>
+              <DialogDescription>
+                Mueve este intento al estudiante correcto. Su calificación, respuestas y fecha original se conservan intactas.
+              </DialogDescription>
+            </DialogHeader>
+            {reassignTarget && (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+                  <p className="font-semibold text-slate-900">{reassignTarget.quizTitle}</p>
+                  <p className="mt-1 text-slate-600">
+                    Actual: <strong>{reassignTarget.currentStudent?.full_name || reassignTarget.currentStudent?.username || 'Estudiante'}</strong>
+                    {' · '}
+                    {reassignTarget.attempt.score}/{reassignTarget.attempt.total_questions}
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="reassign-student-select" className="block text-sm font-medium text-slate-700">
+                    Mover al estudiante
+                  </label>
+                  <select
+                    id="reassign-student-select"
+                    value={reassignStudentKey}
+                    onChange={(e) => setReassignStudentKey(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <option value="">Selecciona un estudiante…</option>
+                    {[...allStudents]
+                      .filter(s => (s.key || s.id) !== (reassignTarget.currentStudent?.key || reassignTarget.currentStudent?.id))
+                      .sort((a, b) => String(a.full_name || a.username || '').localeCompare(String(b.full_name || b.username || ''), 'es', { sensitivity: 'base' }))
+                      .map(s => {
+                        const key = s.key || s.id;
+                        const label = s.full_name && s.username && s.full_name !== s.username
+                          ? `${s.full_name} (${s.username})`
+                          : (s.full_name || s.username || s.email || 'Estudiante');
+                        return <option key={key} value={key}>{label}</option>;
+                      })}
+                  </select>
+                </div>
+              </div>
+            )}
+            <DialogFooter className="gap-2 sm:gap-0">
+              <Button variant="outline" onClick={() => { setReassignTarget(null); setReassignStudentKey(''); }}>
+                Cancelar
+              </Button>
+              <Button
+                disabled={!reassignStudentKey || reassignAttemptMutation.isPending}
+                onClick={() => {
+                  const target = allStudents.find(s => (s.key || s.id) === reassignStudentKey);
+                  if (target && reassignTarget?.attempt?.id) {
+                    reassignAttemptMutation.mutate({ id: reassignTarget.attempt.id, student: target });
+                  }
+                }}
+              >
+                {reassignAttemptMutation.isPending ? 'Moviendo…' : 'Mover intento'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
