@@ -1,4 +1,4 @@
-import { LayoutDashboard, BookOpen, Users, FileJson, FolderTree, Trash2, TrendingUp, UserPlus, Flag } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, FileJson, FolderTree, Trash2, TrendingUp, UserPlus, Flag, Activity } from 'lucide-react';
 
 export const adminNavigation = [
   {
@@ -20,6 +20,7 @@ export const adminNavigation = [
   {
     section: 'Seguimiento',
     items: [
+      { label: 'Actividad reciente (72 h)', icon: Activity, href: 'AdminRecentActivity' },
       { label: 'Progreso y respuestas', icon: TrendingUp, href: 'AdminProgress' },
       { label: 'Preguntas reportadas', icon: Flag, href: 'AdminQuestionReviews' },
       { label: 'Papelera', icon: Trash2, href: 'AdminTrash' },

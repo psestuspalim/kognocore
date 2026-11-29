@@ -58,6 +58,7 @@ const loaders = {
     AdminHome: () => import('./pages/AdminHome'),
     AdminJsonManager: () => import('./pages/AdminJsonManager'),
     AdminProgress: () => import('./pages/AdminProgress'),
+    AdminRecentActivity: () => import('./pages/AdminRecentActivity'),
     AdminStudentDetail: () => import('./pages/AdminStudentDetail'),
     AdminStudents: () => import('./pages/AdminStudents'),
     AdminTasks: () => import('./pages/AdminTasks'),

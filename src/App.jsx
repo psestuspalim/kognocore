@@ -26,6 +26,7 @@ const ADMIN_PAGES = new Set([
   'AdminHome',
   'AdminJsonManager',
   'AdminProgress',
+  'AdminRecentActivity',
   'AdminStudentDetail',
   'AdminStudents',
   'AdminTasks',

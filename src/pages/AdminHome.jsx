@@ -5,6 +5,7 @@ import { BookOpen, Users, FileJson, Wrench, FileDown, LayoutDashboard, Activity,
 import { client } from '@/api/client';
 import { useAuth } from '@/lib/AuthContext';
 import { buildStudentDirectory } from '@/lib/student-activity';
+import { buildRecentActivity } from '@/lib/recent-activity';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -36,11 +37,12 @@ export default function AdminHome() {
   const quizzes = quizzesQuery.data || [];
   const enrollments = enrollmentsQuery.data || [];
   const students = useMemo(() => buildStudentDirectory(usersQuery.data, enrollmentsQuery.data, attemptsQuery.data), [usersQuery.data, enrollmentsQuery.data, attemptsQuery.data]);
+  const subjectsQuery = useQuery({ queryKey: ['subjects'], queryFn: () => client.entities.Subject.list(), enabled });
+  const recent = useMemo(() => buildRecentActivity({ users: usersQuery.data || [], enrollments: enrollmentsQuery.data || [], attempts: attemptsQuery.data || [], quizzes: quizzesQuery.data || [], subjects: subjectsQuery.data || [] }), [usersQuery.data, enrollmentsQuery.data, attemptsQuery.data, quizzesQuery.data, subjectsQuery.data]);
   const activityLoading = usersQuery.isPending || attemptsQuery.isPending || enrollmentsQuery.isPending;
   const activityError = usersQuery.isError || attemptsQuery.isError || enrollmentsQuery.isError;
   const queries = [coursesQuery, quizzesQuery, usersQuery, attemptsQuery, enrollmentsQuery];
   const hasError = queries.some(query => query.isError);
-  const usedStudents = students.filter(student => student.hasUsed);
   const recentStudents = students.filter(student => student.isRecent);
   const unusedStudents = students.filter(student => !student.hasUsed);
   const pendingRequests = enrollments.filter(enrollment => enrollment.status === 'pending').length;
@@ -76,14 +78,20 @@ export default function AdminHome() {
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Card>
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
-            <CardTitle className="text-lg">Actividad más reciente</CardTitle>
-            <Button asChild variant="outline" size="sm"><Link to="/AdminStudents">Ver estudiantes</Link></Button>
+            <div>
+              <CardTitle className="text-lg">Actividad de las últimas 72 horas</CardTitle>
+              {!activityLoading && !activityError && <p className="mt-1 text-sm text-slate-600">{recent.totals.activeStudents} estudiantes · {recent.totals.attempts} intentos · promedio {recent.totals.average === null ? '—' : `${recent.totals.average}%`}</p>}
+            </div>
+            <Button asChild variant="outline" size="sm"><Link to="/AdminRecentActivity">Analizar actividad</Link></Button>
           </CardHeader>
           <CardContent>
-            {activityLoading ? <p role="status" className="py-6 text-sm text-slate-500">Cargando actividad…</p> : activityError ? <p className="py-6 text-sm text-slate-600">No se pudo completar el resumen de actividad.</p> : usedStudents.length === 0 ? <p className="py-6 text-sm text-slate-600">Todavía no hay accesos ni intentos registrados.</p> : <ul className="divide-y divide-slate-100">
-              {usedStudents.slice(0, 6).map(student => <li key={student.key || student.learner_id || student.email || student.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                <div className="min-w-0"><p className="break-words font-semibold text-slate-900">{student.full_name || student.username || student.email || 'Estudiante'}</p><p className="text-sm text-slate-600">{student.activityLabel}</p></div>
-                {student.lastActivity > 0 ? <time dateTime={new Date(student.lastActivity).toISOString()} className="text-sm text-slate-600">{new Date(student.lastActivity).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time> : <span className="text-sm text-slate-500">Fecha no disponible</span>}
+            {activityLoading ? <p role="status" className="py-6 text-sm text-slate-500">Cargando actividad…</p> : activityError ? <p className="py-6 text-sm text-slate-600">No se pudo completar el resumen de actividad.</p> : recent.students.length === 0 ? <p className="py-6 text-sm text-slate-600">No hubo ingresos ni intentos en las últimas 72 horas.</p> : <ul className="divide-y divide-slate-100">
+              {recent.students.slice(0, 6).map(student => <li key={student.key} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="break-words font-semibold text-slate-900">{student.name}</p>
+                  <p className="text-sm text-slate-600">{student.attempts.length === 0 ? 'Ingresó sin abrir quizzes' : `${student.attempts.length} intento(s) · ${student.subjects.map(s => s.name).join(', ')}`}{student.average !== null && ` · promedio ${student.average}%`}</p>
+                </div>
+                <time dateTime={new Date(student.lastActivity).toISOString()} className="text-sm text-slate-600">{new Date(student.lastActivity).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time>
               </li>)}
             </ul>}
           </CardContent>
