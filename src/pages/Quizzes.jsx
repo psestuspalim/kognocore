@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/AuthContext';
 import LogoutButton from '@/components/auth/LogoutButton';
 import { getOrCreateStudentAlias, getOrCreateLearnerId } from '@/lib/learner-id';
-import { Plus, ArrowLeft, BookOpen, FolderPlus, Folder, Upload } from 'lucide-react';
+import { Plus, ArrowLeft, BookOpen, FolderPlus, Folder, Upload, Video } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { buildContainers } from '../components/utils/contentTree';
@@ -877,18 +877,20 @@ export default function QuizzesPage() {
 
   const currentLevelQuizzes = currentFolderId ? currentFolderQuizzes : subjectQuizzes;
 
-  const currentLevelResources = selectedSubject
-    ? resources.filter(r => sameId(r.subject_id, selectedSubject.id) && (isAdmin || !r.is_hidden))
-    : currentFolderId
-      ? resources.filter(r => sameId(r.folder_id, currentFolderId) && (isAdmin || !r.is_hidden))
-      : [];
-
   const currentFolder = currentFolderId ? folders.find(f => sameId(f.id, currentFolderId)) : null;
   const currentSubject = selectedSubject || (currentFolder?.subject_id ? subjects.find(s => sameId(s.id, currentFolder.subject_id)) : null);
   const currentCourse =
     selectedCourse ||
     (currentSubject?.course_id ? courses.find(c => sameId(c.id, currentSubject.course_id)) : null) ||
     (currentFolder?.course_id ? courses.find(c => sameId(c.id, currentFolder.course_id)) : null);
+
+  const currentLevelResources = selectedSubject
+    ? resources.filter(r => (sameId(r.subject_id, selectedSubject.id) || (r.folder_id && folders.some(f => sameId(f.id, r.folder_id) && sameId(f.subject_id, selectedSubject.id)))) && (isAdmin || !r.is_hidden))
+    : currentFolderId
+      ? resources.filter(r => (sameId(r.folder_id, currentFolderId) || (currentFolder?.subject_id && sameId(r.subject_id, currentFolder.subject_id))) && (isAdmin || !r.is_hidden))
+      : selectedCourse
+        ? resources.filter(r => sameId(r.course_id, selectedCourse.id) && !r.subject_id && !r.folder_id && (isAdmin || !r.is_hidden))
+        : [];
 
 
   const TopBar = () => (
@@ -2094,38 +2096,41 @@ export default function QuizzesPage() {
                     </div>
 
                     {/* Tabs for Quizzes/Resources - Folder Level */}
-                    <div className="flex flex-wrap gap-1 mb-6 bg-slate-100 rounded-lg p-1 w-fit max-w-full">
-                      <button
-                        className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${activeTab === 'quizzes' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
-                        onClick={() => setActiveTab('quizzes')}
-                      >
-                        Cuestionarios ({currentLevelQuizzes.length})
-                      </button>
-                      <button
-                        className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${activeTab === 'resources' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
-                        onClick={() => setActiveTab('resources')}
-                      >
-                        Recursos ({currentLevelResources.length})
-                      </button>
-                    </div>
+                    {currentFolderId && (
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div className="flex flex-wrap gap-1 bg-slate-100 rounded-lg p-1 w-fit max-w-full">
+                          <button
+                            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'quizzes' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
+                            onClick={() => setActiveTab('quizzes')}
+                          >
+                            Cuestionarios ({currentFolderQuizzes.length})
+                          </button>
+                          <button
+                            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'resources' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
+                            onClick={() => setActiveTab('resources')}
+                          >
+                            Recursos ({currentLevelResources.length})
+                          </button>
+                        </div>
 
-                    {/* Resources Grid - Folder Level */}
-                    {activeTab === 'resources' && (
-                      <div className="mb-5">
-                        {canEdit && (
-                          <div className="flex justify-end mb-4">
-                            <Button
-                              size="sm"
-                              onClick={() => {
-                                setEditingResource(null);
-                                setShowResourceEditor(true);
-                              }}
-                              className="bg-primary hover:bg-primary/90"
-                            >
-                              <Upload className="w-4 h-4 mr-2" /> Subir Recurso
-                            </Button>
-                          </div>
+                        {activeTab === 'resources' && canEdit && (
+                          <Button
+                            size="sm"
+                            onClick={() => {
+                              setEditingResource(null);
+                              setShowResourceEditor(true);
+                            }}
+                            className="bg-primary hover:bg-primary/90 text-xs sm:text-sm h-9 cursor-pointer"
+                          >
+                            <Upload className="w-4 h-4 mr-2" /> Subir Recurso
+                          </Button>
                         )}
+                      </div>
+                    )}
+
+                    {/* Resources Tab - Folder Level */}
+                    {currentFolderId && activeTab === 'resources' ? (
+                      <div className="mb-6">
                         {currentLevelResources.length > 0 ? (
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                             {currentLevelResources.map(resource => (
@@ -2147,107 +2152,113 @@ export default function QuizzesPage() {
                             ))}
                           </div>
                         ) : (
-                          <div className="text-center py-12 rounded-2xl bg-white/60 border border-slate-200/50">
-                            <p className="text-sm text-slate-500 mb-3">Sin recursos disponibles.</p>
+                          <div className="text-center py-16 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
+                            <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
+                              <Video className="w-6 h-6 text-slate-400" />
+                            </div>
+                            <h3 className="text-base font-bold text-slate-800 mb-1">Sin recursos en esta carpeta</h3>
+                            <p className="text-sm text-slate-500 mb-4 max-w-sm mx-auto">
+                              Sube videos, material de estudio, enlaces o documentos para esta carpeta.
+                            </p>
                             {canEdit && (
-                              <Button variant="outline" size="sm" onClick={() => { setEditingResource(null); setShowResourceEditor(true); }}>
-                                Subir recurso
+                              <Button size="sm" onClick={() => { setEditingResource(null); setShowResourceEditor(true); }} className="bg-primary hover:bg-primary/90 cursor-pointer">
+                                <Upload className="w-4 h-4 mr-2" /> Subir recurso
                               </Button>
                             )}
                           </div>
                         )}
                       </div>
-                    )}
+                    ) : (
+                      /* Quizzes / Folders Tab Content */
+                      <>
+                        <DroppableArea
+                          droppableId={currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`}
+                          type="FOLDER"
+                          className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"
+                        >
+                          {currentCourseFolders.map((folder, index) => (
+                            <DraggableItem key={folder.id} id={folder.id} index={index} isAdmin={canEdit}>
+                              <FolderCard
+                                folder={folder}
+                                itemCount={getRecursiveQuizCount(folder.id)}
+                                isAdmin={canEdit}
+                                onDelete={(id) => deleteFolderMutation.mutate(id)}
+                                onEdit={setEditingFolder}
+                                onClick={() => { setCurrentFolderId(folder.id); setActiveTab('quizzes'); }}
+                              />
+                            </DraggableItem>
+                          ))}
+                        </DroppableArea>
+                        <DroppableArea
+                          droppableId={currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`}
+                          type="SUBJECT"
+                          className="grid grid-cols-1 md:grid-cols-2 gap-3"
+                        >
+                          {currentFolderSubjects.map((subject, index) => (
+                            <DraggableItem key={subject.id} id={subject.id} index={index} isAdmin={canEdit}>
+                              <SubjectCard
+                                subject={subject}
+                                quizCount={getRecursiveQuizCount(subject.id)}
+                                stats={getSubjectStats(subject.id)}
+                                isAdmin={canEdit}
+                                onDelete={(id) => deleteSubjectMutation.mutate(id)}
+                                onEdit={setEditingSubject}
+                                onClick={() => { setSelectedSubject(subject); setView('list'); setActiveTab('quizzes'); }}
+                                onReviewWrong={handleReviewWrongBySubject}
+                              />
+                            </DraggableItem>
+                          ))}
+                        </DroppableArea>
 
-                    {/* Content: Folders, Subjects, Quizzes */}
-
-                    <DroppableArea
-                      droppableId={currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`}
-                      type="FOLDER"
-                      className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"
-                    >
-                      {currentCourseFolders.map((folder, index) => (
-                        <DraggableItem key={folder.id} id={folder.id} index={index} isAdmin={canEdit}>
-                          <FolderCard
-                            folder={folder}
-                            itemCount={getRecursiveQuizCount(folder.id)}
-                            isAdmin={canEdit}
-                            onDelete={(id) => deleteFolderMutation.mutate(id)}
-                            onEdit={setEditingFolder}
-                            onClick={() => setCurrentFolderId(folder.id)}
-                          />
-                        </DraggableItem>
-                      ))}
-                    </DroppableArea>
-                    <DroppableArea
-                      droppableId={currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`}
-                      type="SUBJECT"
-                      className="grid grid-cols-1 md:grid-cols-2 gap-3"
-                    >
-                      {currentFolderSubjects.map((subject, index) => (
-                        <DraggableItem key={subject.id} id={subject.id} index={index} isAdmin={canEdit}>
-                          <SubjectCard
-                            subject={subject}
-                            quizCount={getRecursiveQuizCount(subject.id)}
-                            stats={getSubjectStats(subject.id)}
-                            isAdmin={canEdit}
-                            onDelete={(id) => deleteSubjectMutation.mutate(id)}
-                            onEdit={setEditingSubject}
-                            onClick={() => { setSelectedSubject(subject); setView('list'); }}
-                            onReviewWrong={handleReviewWrongBySubject}
-                          />
-                        </DraggableItem>
-                      ))}
-                    </DroppableArea>
-
-
-                    {/* Tabs de cuestionarios y audios dentro de carpeta */}
-                    {currentFolderId && (
-                      <div className="mt-6">
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between">
-                            <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
-                              <BookOpen className="w-5 h-5 text-indigo-600" /> Cuestionarios ({currentFolderQuizzes.length})
-                            </h2>
-                            {canEdit && (
-                              <Button onClick={() => openQuizImporter()} size="sm" className="bg-primary hover:bg-primary/90">
-                                <Upload className="w-4 h-4 mr-2" /> Subir Cuestionario (JSON)
-                              </Button>
-                            )}
-                          </div>
-                          {currentFolderQuizzes.length === 0 ? (
-                            <div className="flex flex-col items-center justify-center py-12 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
-                              <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-                                <BookOpen className="w-6 h-6 text-slate-400" />
+                        {/* Quizzes dentro de carpeta */}
+                        {currentFolderId && (
+                          <div className="mt-6">
+                            <div className="space-y-4">
+                              <div className="flex items-center justify-between">
+                                <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
+                                  <BookOpen className="w-5 h-5 text-indigo-600" /> Cuestionarios ({currentFolderQuizzes.length})
+                                </h2>
+                                {canEdit && (
+                                  <Button onClick={() => openQuizImporter()} size="sm" className="bg-primary hover:bg-primary/90">
+                                    <Upload className="w-4 h-4 mr-2" /> Subir Cuestionario (JSON)
+                                  </Button>
+                                )}
                               </div>
-                              <h3 className="text-base font-bold text-slate-800 mb-1">Sin cuestionarios</h3>
-                              <p className="text-sm text-slate-500 mb-4">Sube un archivo JSON para comenzar.</p>
-                              {canEdit && (
-                                <Button onClick={() => openQuizImporter()} size="sm" className="bg-primary hover:bg-primary/90">
-                                  <Upload className="w-4 h-4 mr-2" /> Importar JSON
-                                </Button>
+                              {currentFolderQuizzes.length === 0 ? (
+                                <div className="flex flex-col items-center justify-center py-12 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
+                                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                                    <BookOpen className="w-6 h-6 text-slate-400" />
+                                  </div>
+                                  <h3 className="text-base font-bold text-slate-800 mb-1">Sin cuestionarios</h3>
+                                  <p className="text-sm text-slate-500 mb-4">Sube un archivo JSON para comenzar.</p>
+                                  {canEdit && (
+                                    <Button onClick={() => openQuizImporter()} size="sm" className="bg-primary hover:bg-primary/90">
+                                      <Upload className="w-4 h-4 mr-2" /> Importar JSON
+                                    </Button>
+                                  )}
+                                </div>
+                              ) : (
+                                <div className="space-y-2">
+                                  {currentFolderQuizzes.map((quiz) => (
+                                    <QuizListItem
+                                      key={quiz.id}
+                                      quiz={quiz}
+                                      attempts={attempts.filter(a => sameId(a.quiz_id, quiz.id))}
+                                      progress={quizProgressById[quiz.id]}
+                                      isAdmin={canEdit}
+                                      onStart={handleStartQuiz}
+                                      onEdit={setEditingQuiz}
+                                      onDelete={(id) => deleteQuizMutation.mutate(id)}
+                                      onStartSwipe={handleStartSwipeMode}
+                                      onMove={setMovingQuiz}
+                                    />
+                                  ))}
+                                </div>
                               )}
                             </div>
-                          ) : (
-                            <div className="space-y-2">
-                              {currentFolderQuizzes.map((quiz) => (
-                                <QuizListItem
-                                  key={quiz.id}
-                                  quiz={quiz}
-                                  attempts={attempts.filter(a => sameId(a.quiz_id, quiz.id))}
-                                  progress={quizProgressById[quiz.id]}
-                                  isAdmin={canEdit}
-                                  onStart={handleStartQuiz}
-                                  onEdit={setEditingQuiz}
-                                  onDelete={(id) => deleteQuizMutation.mutate(id)}
-                                  onStartSwipe={handleStartSwipeMode}
-                                  onMove={setMovingQuiz}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
+                          </div>
+                        )}
+                      </>
                     )}
 
                     {!currentFolderId && currentCourseFolders.length === 0 && currentFolderSubjects.length === 0 && (
@@ -2272,119 +2283,196 @@ export default function QuizzesPage() {
                       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                         <div>
                           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">{selectedSubject.name}</h1>
-                          <p className="text-sm text-slate-500 mt-0.5">{subjectQuizzes.length} {subjectQuizzes.length === 1 ? 'cuestionario' : 'cuestionarios'}</p>
+                          <p className="text-sm text-slate-500 mt-0.5">
+                            {activeTab === 'resources'
+                              ? `${currentLevelResources.length} ${currentLevelResources.length === 1 ? 'recurso' : 'recursos'}`
+                              : `${subjectQuizzes.length} ${subjectQuizzes.length === 1 ? 'cuestionario' : 'cuestionarios'}`
+                            }
+                          </p>
                         </div>
                         {isAdmin && (
                           <div className="flex flex-wrap gap-2">
-                            <Button onClick={() => openQuizImporter()} variant="outline" className="text-xs sm:text-sm h-9">
-                              <Upload className="w-4 h-4 mr-2" /> Importar JSON
-                            </Button>
-
-                            <Button onClick={() => setEditingQuiz({ title: '', subject_id: selectedSubject.id, questions: [] })} className="bg-primary hover:bg-primary/90 text-xs sm:text-sm h-9">
-                              <Plus className="w-4 h-4 mr-2" /> Nuevo
-                            </Button>
-
-                            <Dialog open={showFolderDialog} onOpenChange={setShowFolderDialog}>
-                              <DialogTrigger asChild>
-                                <Button variant="outline" className="text-xs sm:text-sm h-9">
-                                  <FolderPlus className="w-4 h-4 mr-2" /> Carpeta
+                            {activeTab === 'resources' ? (
+                              <Button
+                                onClick={() => { setEditingResource(null); setShowResourceEditor(true); }}
+                                className="bg-primary hover:bg-primary/90 text-xs sm:text-sm h-9 cursor-pointer"
+                              >
+                                <Upload className="w-4 h-4 mr-2" /> Subir Recurso
+                              </Button>
+                            ) : (
+                              <>
+                                <Button onClick={() => openQuizImporter()} variant="outline" className="text-xs sm:text-sm h-9">
+                                  <Upload className="w-4 h-4 mr-2" /> Importar JSON
                                 </Button>
-                              </DialogTrigger>
-                              <DialogContent>
-                                <DialogHeader><DialogTitle>Crear carpeta en {selectedSubject.name}</DialogTitle></DialogHeader>
-                                <div className="space-y-4 mt-4">
-                                  <div>
-                                    <Label>Nombre</Label>
-                                    <Input value={newItem.name} onChange={(e) => setNewItem({ ...newItem, name: e.target.value })} placeholder="Ej: Módulo 1" />
-                                  </div>
-                                  <Button onClick={() => createFolderMutation.mutate({ ...newItem, subject_id: selectedSubject.id })} className="w-full bg-primary hover:bg-primary/90">
-                                    Crear carpeta
-                                  </Button>
-                                </div>
-                              </DialogContent>
-                            </Dialog>
+
+                                <Button onClick={() => setEditingQuiz({ title: '', subject_id: selectedSubject.id, questions: [] })} className="bg-primary hover:bg-primary/90 text-xs sm:text-sm h-9">
+                                  <Plus className="w-4 h-4 mr-2" /> Nuevo
+                                </Button>
+
+                                <Dialog open={showFolderDialog} onOpenChange={setShowFolderDialog}>
+                                  <DialogTrigger asChild>
+                                    <Button variant="outline" className="text-xs sm:text-sm h-9">
+                                      <FolderPlus className="w-4 h-4 mr-2" /> Carpeta
+                                    </Button>
+                                  </DialogTrigger>
+                                  <DialogContent>
+                                    <DialogHeader><DialogTitle>Crear carpeta en {selectedSubject.name}</DialogTitle></DialogHeader>
+                                    <div className="space-y-4 mt-4">
+                                      <div>
+                                        <Label>Nombre</Label>
+                                        <Input value={newItem.name} onChange={(e) => setNewItem({ ...newItem, name: e.target.value })} placeholder="Ej: Módulo 1" />
+                                      </div>
+                                      <Button onClick={() => createFolderMutation.mutate({ ...newItem, subject_id: selectedSubject.id })} className="w-full bg-primary hover:bg-primary/90">
+                                        Crear carpeta
+                                      </Button>
+                                    </div>
+                                  </DialogContent>
+                                </Dialog>
+                              </>
+                            )}
                           </div>
                         )}
                       </div>
 
-
-                      {/* Carpetas dentro de la materia con droppable */}
-                      {folders.filter(f => folderBelongsToContainer(f, 'subject', selectedSubject.id)).length > 0 && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-                          {folders.filter(f => folderBelongsToContainer(f, 'subject', selectedSubject.id)).map((folder) => (
-                            <DroppableArea key={folder.id} droppableId={`folder-${folder.id}`} type="QUIZ" className="h-full">
-                              <FolderCard
-                                folder={folder}
-                                itemCount={getRecursiveQuizCount(folder.id)}
-                                isAdmin={isAdmin}
-                                onDelete={(id) => deleteFolderMutation.mutate(id)}
-                                onEdit={setEditingFolder}
-                                onClick={() => { setCurrentFolderId(folder.id); setView('subjects'); }}
-                              />
-                            </DroppableArea>
-                          ))}
+                      {/* Tabs for Quizzes / Resources - Subject Level */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div className="flex flex-wrap gap-1 bg-slate-100 rounded-lg p-1 w-fit max-w-full">
+                          <button
+                            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'quizzes' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
+                            onClick={() => setActiveTab('quizzes')}
+                          >
+                            Cuestionarios ({subjectQuizzes.length})
+                          </button>
+                          <button
+                            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'resources' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
+                            onClick={() => setActiveTab('resources')}
+                          >
+                            Recursos ({currentLevelResources.length})
+                          </button>
                         </div>
-                      )}
+                      </div>
 
-                      {selectedQuizzes.length > 0 && isAdmin && (
-                        <div className="mb-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg flex flex-wrap items-center justify-between gap-3">
-                          <span className="text-sm font-medium text-indigo-900">
-                            {selectedQuizzes.length} cuestionario{selectedQuizzes.length > 1 ? 's' : ''} seleccionado{selectedQuizzes.length > 1 ? 's' : ''}
-                          </span>
-                          <div className="flex gap-2">
-                            <Button size="sm" variant="outline" onClick={() => setSelectedQuizzes([])}>
-                              Cancelar
-                            </Button>
-                          </div>
-                        </div>
-                      )}
-
-                      {subjectQuizzes.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-16 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
-                          <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-                            <BookOpen className="w-6 h-6 text-slate-400" />
-                          </div>
-                          <h3 className="text-base font-bold text-slate-800 mb-1">Sin cuestionarios</h3>
-                          <p className="text-sm text-slate-500 mb-5 text-center max-w-xs">
-                            Sube un archivo JSON o crea uno manualmente.
-                          </p>
-                          {isAdmin && (
-                            <div className="flex flex-wrap gap-2 justify-center">
-                              <Button onClick={() => openQuizImporter()} variant="outline" size="sm">
-                                <Upload className="w-4 h-4 mr-2" /> Importar JSON
-                              </Button>
-                              <Button size="sm" className="bg-primary hover:bg-primary/90" onClick={() => setEditingQuiz({ title: '', subject_id: selectedSubject.id, questions: [] })}>
-                                <Plus className="w-4 h-4 mr-2" /> Crear
-                              </Button>
+                      {/* Resources Tab Content for Subject */}
+                      {activeTab === 'resources' ? (
+                        <div className="mb-6">
+                          {currentLevelResources.length > 0 ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                              {currentLevelResources.map(resource => (
+                                <ResourceCard
+                                  key={resource.id}
+                                  resource={resource}
+                                  canEdit={canEdit}
+                                  onClick={(r) => setViewingResource(r)}
+                                  onEdit={(r) => {
+                                    setEditingResource(r);
+                                    setShowResourceEditor(true);
+                                  }}
+                                  onDelete={(id) => {
+                                    if (confirm('¿Estás seguro de eliminar este recurso?')) {
+                                      deleteResourceMutation.mutate(id);
+                                    }
+                                  }}
+                                />
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="text-center py-16 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
+                              <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
+                                <Video className="w-6 h-6 text-slate-400" />
+                              </div>
+                              <h3 className="text-base font-bold text-slate-800 mb-1">Sin recursos en {selectedSubject.name}</h3>
+                              <p className="text-sm text-slate-500 mb-4 max-w-sm mx-auto">
+                                Sube videos, material de estudio, enlaces o documentos para los estudiantes de esta materia.
+                              </p>
+                              {canEdit && (
+                                <Button size="sm" onClick={() => { setEditingResource(null); setShowResourceEditor(true); }} className="bg-primary hover:bg-primary/90 cursor-pointer">
+                                  <Upload className="w-4 h-4 mr-2" /> Subir recurso
+                                </Button>
+                              )}
                             </div>
                           )}
                         </div>
                       ) : (
-                        <DroppableArea droppableId={`subject-${selectedSubject.id}`} type="QUIZ" className="space-y-2.5">
-                          {subjectQuizzes.map((quiz, index) => (
-                            <DraggableItem key={quiz.id} id={quiz.id} index={index} isAdmin={isAdmin}>
-                              <QuizListItem
-                                quiz={quiz}
-                                attempts={attempts.filter(a => sameId(a.quiz_id, quiz.id))}
-                                progress={quizProgressById[quiz.id]}
-                                isAdmin={isAdmin}
-                                onStart={handleStartQuiz}
-                                onEdit={setEditingQuiz}
-                                onDelete={(id) => deleteQuizMutation.mutate(id)}
-                                onStartSwipe={handleStartSwipeMode}
-                                onMove={setMovingQuiz}
-                                isSelected={selectedQuizzes.includes(quiz.id)}
-                                onSelect={(id) => {
-                                  if (selectedQuizzes.includes(id)) {
-                                    setSelectedQuizzes(selectedQuizzes.filter(qId => qId !== id));
-                                  } else {
-                                    setSelectedQuizzes([...selectedQuizzes, id]);
-                                  }
-                                }}
-                              />
-                            </DraggableItem>
-                          ))}
-                        </DroppableArea>
+                        <>
+                          {/* Carpetas dentro de la materia con droppable */}
+                          {folders.filter(f => folderBelongsToContainer(f, 'subject', selectedSubject.id)).length > 0 && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                              {folders.filter(f => folderBelongsToContainer(f, 'subject', selectedSubject.id)).map((folder) => (
+                                <DroppableArea key={folder.id} droppableId={`folder-${folder.id}`} type="QUIZ" className="h-full">
+                                  <FolderCard
+                                    folder={folder}
+                                    itemCount={getRecursiveQuizCount(folder.id)}
+                                    isAdmin={isAdmin}
+                                    onDelete={(id) => deleteFolderMutation.mutate(id)}
+                                    onEdit={setEditingFolder}
+                                    onClick={() => { setCurrentFolderId(folder.id); setView('subjects'); setActiveTab('quizzes'); }}
+                                  />
+                                </DroppableArea>
+                              ))}
+                            </div>
+                          )}
+
+                          {selectedQuizzes.length > 0 && isAdmin && (
+                            <div className="mb-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg flex flex-wrap items-center justify-between gap-3">
+                              <span className="text-sm font-medium text-indigo-900">
+                                {selectedQuizzes.length} cuestionario{selectedQuizzes.length > 1 ? 's' : ''} seleccionado{selectedQuizzes.length > 1 ? 's' : ''}
+                              </span>
+                              <div className="flex gap-2">
+                                <Button size="sm" variant="outline" onClick={() => setSelectedQuizzes([])}>
+                                  Cancelar
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+
+                          {subjectQuizzes.length === 0 ? (
+                            <div className="flex flex-col items-center justify-center py-16 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
+                              <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                                <BookOpen className="w-6 h-6 text-slate-400" />
+                              </div>
+                              <h3 className="text-base font-bold text-slate-800 mb-1">Sin cuestionarios</h3>
+                              <p className="text-sm text-slate-500 mb-5 text-center max-w-xs">
+                                Sube un archivo JSON o crea uno manualmente.
+                              </p>
+                              {isAdmin && (
+                                <div className="flex flex-wrap gap-2 justify-center">
+                                  <Button onClick={() => openQuizImporter()} variant="outline" size="sm">
+                                    <Upload className="w-4 h-4 mr-2" /> Importar JSON
+                                  </Button>
+                                  <Button size="sm" className="bg-primary hover:bg-primary/90" onClick={() => setEditingQuiz({ title: '', subject_id: selectedSubject.id, questions: [] })}>
+                                    <Plus className="w-4 h-4 mr-2" /> Crear
+                                  </Button>
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <DroppableArea droppableId={`subject-${selectedSubject.id}`} type="QUIZ" className="space-y-2.5">
+                              {subjectQuizzes.map((quiz, index) => (
+                                <DraggableItem key={quiz.id} id={quiz.id} index={index} isAdmin={isAdmin}>
+                                  <QuizListItem
+                                    quiz={quiz}
+                                    attempts={attempts.filter(a => sameId(a.quiz_id, quiz.id))}
+                                    progress={quizProgressById[quiz.id]}
+                                    isAdmin={isAdmin}
+                                    onStart={handleStartQuiz}
+                                    onEdit={setEditingQuiz}
+                                    onDelete={(id) => deleteQuizMutation.mutate(id)}
+                                    onStartSwipe={handleStartSwipeMode}
+                                    onMove={setMovingQuiz}
+                                    isSelected={selectedQuizzes.includes(quiz.id)}
+                                    onSelect={(id) => {
+                                      if (selectedQuizzes.includes(id)) {
+                                        setSelectedQuizzes(selectedQuizzes.filter(qId => qId !== id));
+                                      } else {
+                                        setSelectedQuizzes([...selectedQuizzes, id]);
+                                      }
+                                    }}
+                                  />
+                                </DraggableItem>
+                              ))}
+                            </DroppableArea>
+                          )}
+                        </>
                       )}
                     </motion.div>
                   </div>
