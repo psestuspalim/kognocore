@@ -23,7 +23,7 @@ export default function AdminKpiCard({ icon: Icon, label, value, trend, loading 
           )}
           <div className="flex-1 min-w-0">
             <p className="text-2xl font-bold text-slate-900">{value}</p>
-            <p className="text-xs font-medium uppercase tracking-[0.08em] text-slate-500 truncate">{label}</p>
+            <p className="text-sm font-medium text-slate-600">{label}</p>
           </div>
           {trend && (
             <div className="text-xs font-semibold text-emerald-600">

@@ -98,12 +98,12 @@ export function canMoveItemToTarget(itemType, targetType) {
     course: [], // no se mueve dentro de otro contenedor
     folder: ["course", "folder", "subject"],
     subject: ["course", "folder"],
-    quiz: ["subject", "folder"],
+    quiz: ["course", "subject", "folder"],
   };
 
   if (!targetType) {
     // mover a raíz: solo folders/subjects huérfanos, si lo permites
-    return itemType === "folder" || itemType === "subject";
+    return itemType === "folder" || itemType === "subject" || itemType === "quiz";
   }
 
   return rules[itemType]?.includes(targetType) ?? false;

@@ -19,6 +19,7 @@ import StudentProgressModal from '../components/admin/StudentProgressModal';
 import AnswerReviewPanel from '../components/admin/AnswerReviewPanel';
 import AttemptQuizReviewer from '../components/quiz/AttemptQuizReviewer';
 import { normalizeQuizQuestion } from '@/lib/quiz-normalization';
+import { buildStudentDirectory, attemptActivityTimestamp, activityTimestamp, isInternalStudentEmail } from '@/lib/student-activity';
 
 export default function AdminProgress() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -73,117 +74,26 @@ export default function AdminProgress() {
   });
 
   const { data: users = [], isLoading: usersLoading, isError: usersError } = useQuery({
-    queryKey: ['users'],
+    queryKey: ['all-users'],
     queryFn: () => client.entities.User.list('-created_date', 1000),
   });
 
-  const { data: enrollments = [] } = useQuery({
+  const { data: enrollments = [], isLoading: enrollmentsLoading, isError: enrollmentsError } = useQuery({
     queryKey: ['admin-progress-enrollments'],
     queryFn: () => client.entities.CourseEnrollment.list(),
   });
 
-  const buildStudentKey = (payload) => payload?.learner_id ? `lid:${payload.learner_id}` : (payload?.email || payload?.user_email ? `email:${payload.email || payload.user_email}` : payload?.id);
-
-  // Crear índice de estudiantes usando usuarios, inscripciones y también intentos.
-  const studentStats = {};
-  users
-    .filter((u) => u?.role !== 'admin' && !u?.is_admin)
-    .forEach((user) => {
-      const key = buildStudentKey(user);
-      if (!key) return;
-      studentStats[key] = {
-        key,
-        learner_id: user.learner_id || null,
-        email: user.email || null,
-        username: user.username || user.full_name || 'Sin nombre',
-        hasSignedIn: Boolean(user.last_sign_in_at),
-        attempts: [],
-        totalQuizzes: 0,
-        totalCorrect: 0,
-        totalQuestions: 0
-      };
-    });
-
-  enrollments.forEach((e) => {
-    const key = buildStudentKey({ learner_id: e.learner_id, user_email: e.user_email });
-    if (!key) return;
-    if (!studentStats[key]) {
-      studentStats[key] = {
-        key,
-        learner_id: e.learner_id || null,
-        email: e.user_email || null,
-        username: e.username || 'Sin nombre',
-        hasSignedIn: false,
-        attempts: [],
-        totalQuizzes: 0,
-        totalCorrect: 0,
-        totalQuestions: 0
-      };
-    } else if ((!studentStats[key].username || studentStats[key].username === 'Sin nombre') && e.username) {
-      studentStats[key].username = e.username;
-    }
-  });
-
-  attempts.forEach((attempt) => {
-    const key = buildStudentKey({ learner_id: attempt.learner_id, user_email: attempt.user_email });
-    if (!key) return;
-
-    if (!studentStats[key]) {
-      studentStats[key] = {
-        key,
-        learner_id: attempt.learner_id || null,
-        email: attempt.user_email || null,
-        username: attempt.username || 'Sin nombre',
-        hasSignedIn: false,
-        attempts: [],
-        totalQuizzes: 0,
-        totalCorrect: 0,
-        totalQuestions: 0
-      };
-    }
-
-    studentStats[key].attempts.push(attempt);
-    studentStats[key].totalQuizzes += 1;
-    studentStats[key].totalCorrect += attempt.score || 0;
-    studentStats[key].totalQuestions += attempt.total_questions || 0;
-    if (!studentStats[key].email && attempt.user_email) studentStats[key].email = attempt.user_email;
-    if ((!studentStats[key].username || studentStats[key].username === 'Sin nombre') && attempt.username) {
-      studentStats[key].username = attempt.username;
-    }
-  });
-
-
-  const toggleAttemptExpand = (attemptId) => {
-    setExpandedAttempts(prev => ({
-      ...prev,
-      [attemptId]: !prev[attemptId]
-    }));
-  };
-
-  // A student counts as active once they have signed in or left at least one attempt.
-  const lastActivity = (student) => student.attempts.reduce((latest, attempt) => {
-    const time = new Date(attempt.completed_at || attempt.updated_date || attempt.created_date || 0).getTime();
-    return Number.isFinite(time) && time > latest ? time : latest;
-  }, 0);
-  const allStudents = Object.values(studentStats).map((student) => ({
-    ...student,
-    isActive: student.hasSignedIn || student.attempts.length > 0,
-    lastActivity: lastActivity(student)
-  }));
-  const pendingStudentsCount = allStudents.filter((student) => !student.isActive).length;
+  const allStudents = buildStudentDirectory(users, enrollments, attempts);
+  const directoryLoading = attemptsLoading || usersLoading || enrollmentsLoading;
+  const directoryError = attemptsError || usersError || enrollmentsError;
+  const pendingStudentsCount = allStudents.filter(student => !student.hasUsed).length;
   const students = allStudents
-    .filter((student) => showPendingStudents || student.isActive)
-    .filter((student) => {
-      const search = searchTerm.toLowerCase();
-      return (
-        (student.username || '').toLowerCase().includes(search) ||
-        (student.email || '').toLowerCase().includes(search) ||
-        (student.learner_id || '').toLowerCase().includes(search)
-      );
-    })
-    .sort((a, b) => Number(b.isActive) - Number(a.isActive)
-      || b.lastActivity - a.lastActivity
-      || (a.username || '').localeCompare(b.username || '', 'es'));
+    .filter(student => showPendingStudents || student.hasUsed)
+    .filter(student => [student.username, student.full_name, student.email, student.learner_id].some(value => String(value || '').toLowerCase().includes(searchTerm.trim().toLowerCase())));
+
+  const toggleAttemptExpand = attemptId => {
+    setExpandedAttempts(previous => ({ ...previous, [attemptId]: !previous[attemptId] }));
+  };
 
   const getQuizTitle = (quizId) => {
     const quiz = quizzes.find(q => q.id === quizId);
@@ -622,10 +532,12 @@ export default function AdminProgress() {
               <div className="lg:col-span-1">
                 <Card>
                   <CardHeader className="p-4 sm:p-6">
-                    <CardTitle className="text-base sm:text-lg">Estudiantes ({students.filter((student) => student.isActive).length})</CardTitle>
+                    <CardTitle className="text-base sm:text-lg">Estudiantes ({students.length})</CardTitle>
+                    <p className="text-sm text-muted-foreground">Ordenados por último ingreso o intento.</p>
                     <div className="relative mt-4">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                       <Input
+                        aria-label="Buscar estudiante en progreso"
                         placeholder="Buscar estudiante..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -640,13 +552,15 @@ export default function AdminProgress() {
                         className="mt-2 h-auto justify-start whitespace-normal px-2 py-1.5 text-left text-xs text-gray-600"
                       >
                         {showPendingStudents
-                          ? `Ocultar ${pendingStudentsCount} sin primer ingreso`
-                          : `Mostrar ${pendingStudentsCount} sin primer ingreso`}
+                          ? `Ocultar ${pendingStudentsCount} sin uso registrado`
+                          : `Mostrar ${pendingStudentsCount} sin uso registrado`}
                       </Button>
                     )}
                   </CardHeader>
                   <CardContent className="max-h-[400px] sm:max-h-[600px] overflow-y-auto space-y-2 p-3 sm:p-6">
-                    {students.map((student) => {
+                    {directoryLoading && <p role="status" className="p-4 text-sm">Cargando estudiantes y actividad…</p>}
+                    {directoryError && <div role="alert" className="space-y-2 p-4"><p className="text-sm">No se pudo cargar el directorio completo.</p><Button variant="outline" onClick={() => queryClient.invalidateQueries()}>Reintentar</Button></div>}
+                    {!directoryLoading && !directoryError && students.map((student) => {
                       const avgScore = student.totalQuestions > 0
                         ? Math.round((student.totalCorrect / student.totalQuestions) * 100)
                         : 0;
@@ -654,9 +568,9 @@ export default function AdminProgress() {
                       return (
                         <button
                           key={student.key}
-                          disabled={!student.isActive}
+                          aria-pressed={selectedStudent?.key === student.key}
                           onClick={() => setSelectedStudent(student)}
-                          className={`w-full text-left p-4 rounded-lg border-2 transition-all disabled:cursor-not-allowed disabled:opacity-60 ${!student.isActive
+                          className={`w-full text-left p-4 rounded-lg border-2 transition-all disabled:cursor-not-allowed disabled:opacity-60 ${!student.hasUsed
                               ? 'border-gray-200 bg-gray-50'
                               : selectedStudent?.key === student.key
                               ? 'border-indigo-500 bg-indigo-50'
@@ -667,11 +581,12 @@ export default function AdminProgress() {
                             {student.username || 'Sin nombre'}
                           </div>
                           <div className="text-sm text-gray-500 mb-2">
-                            {student.email || student.learner_id || 'Sin email'}
+                            {isInternalStudentEmail(student.email) ? student.full_name : student.email || student.full_name}
                           </div>
+                          <p className="mb-2 text-sm text-muted-foreground">{student.lastActivity ? `Último uso: ${format(new Date(student.lastActivity), 'dd/MM/yy HH:mm')}` : student.activityLabel}</p>
                           <div className="flex items-center justify-between">
-                            {!student.isActive ? (
-                              <Badge variant="outline">Pendiente de primer ingreso</Badge>
+                            {!student.hasUsed ? (
+                              <Badge variant="outline">Sin uso registrado</Badge>
                             ) : (
                               <>
                             <span className="text-xs text-gray-600">
@@ -684,7 +599,7 @@ export default function AdminProgress() {
                                     'bg-red-100 text-red-800'
                               }
                             >
-                              {avgScore}%
+                              {student.totalQuestions > 0 ? `${avgScore}%` : 'Sin respuestas'}
                             </Badge>
                               </>
                             )}
@@ -692,7 +607,7 @@ export default function AdminProgress() {
                         </button>
                       );
                     })}
-                    {students.length === 0 && (
+                    {!directoryLoading && !directoryError && students.length === 0 && (
                       <div className="text-center py-8 text-gray-500">
                         No se encontraron estudiantes
                       </div>
@@ -844,7 +759,7 @@ export default function AdminProgress() {
                         {[true, false].map((completed) => {
                           const groupedAttempts = selectedStudent.attempts
                             .filter(attempt => Boolean(attempt.is_completed) === completed)
-                            .sort((a, b) => new Date(b.completed_at || b.created_date) - new Date(a.completed_at || a.created_date));
+                            .sort((a, b) => attemptActivityTimestamp(b) - attemptActivityTimestamp(a));
                           return (
                             <section key={String(completed)} className="space-y-3">
                               <h3 className="font-semibold text-slate-800">
@@ -876,7 +791,7 @@ export default function AdminProgress() {
                                     <div className="flex items-center gap-3 text-xs text-gray-500">
                                       <span className="flex items-center gap-1">
                                         <Calendar className="w-3 h-3" />
-                                        {format(new Date(attempt.completed_at || attempt.created_date), 'dd/MM/yy HH:mm')}
+                                        {activityTimestamp(attempt.completed_at || attempt.created_date) ? format(new Date(attempt.completed_at || attempt.created_date), 'dd/MM/yy HH:mm') : 'Fecha no disponible'}
                                       </span>
                                       {attempt.wrong_questions?.length > 0 && (
                                         <span className="text-red-500">
@@ -896,6 +811,7 @@ export default function AdminProgress() {
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => setSelectedAttempt({ attempt, quizTitle })}
+                                      aria-label={`Ver intento de ${quizTitle}`}
                                       className="h-8 w-8 p-0 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
                                     >
                                       <Eye className="w-4 h-4" />
@@ -903,7 +819,8 @@ export default function AdminProgress() {
                                     <Button
                                       variant="ghost"
                                       size="sm"
-                                      onClick={() => deleteAttemptMutation.mutate(attempt.id)}
+                                      onClick={() => { if (window.confirm('¿Eliminar este intento? Se quitará del historial y del progreso del estudiante.')) deleteAttemptMutation.mutate(attempt.id); }}
+                                      aria-label={`Eliminar intento de ${quizTitle}`}
                                       className="h-8 w-8 p-0 text-red-500 hover:text-red-600 hover:bg-red-50"
                                     >
                                       <Trash2 className="w-4 h-4" />
@@ -913,6 +830,8 @@ export default function AdminProgress() {
                                         variant="ghost"
                                         size="sm"
                                         onClick={() => toggleAttemptExpand(attempt.id)}
+                                        aria-label={isExpanded ? 'Ocultar preguntas incorrectas' : 'Mostrar preguntas incorrectas'}
+                                        aria-expanded={Boolean(isExpanded)}
                                         className="h-8 w-8 p-0"
                                       >
                                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1009,7 +928,7 @@ export default function AdminProgress() {
 
           <TabsContent value="review">
             <AnswerReviewPanel
-              students={Object.values(studentStats)}
+              students={allStudents}
               quizzes={quizzes}
               subjects={subjects}
               getRows={getAttemptQuestionRows}

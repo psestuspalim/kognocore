@@ -1,71 +1,20 @@
-// components/utils/moveItems.js
+import { planContentMove } from '../../lib/content-organization.js';
 
-/**
- * Mueve items (folders, subjects, quizzes) actualizando sus relaciones parent/container
- * 
- * @param {Array} items - Array de {type, id}
- * @param {string|null} targetId - ID del contenedor destino (null = raíz)
- * @param {string|null} targetType - Tipo del contenedor destino ('course', 'folder', 'subject')
- * @param {Object} mutationFns - Objetos mutation de react-query para cada tipo
- */
+// Plan the whole change first so a cycle or invalid target never causes partial writes.
+// Inherited course/subject references also move with the descendants.
 export async function moveItemsInBackend(items, targetId, targetType, mutationFns) {
-  const { updateFolder, updateSubject, updateQuiz } = mutationFns;
-
-  for (const item of items) {
-    if (item.type === 'quiz') {
-      // Quiz puede ir a subject o folder
-      const updateData = {};
-      if (targetType === 'subject') {
-        updateData.subject_id = targetId;
-        updateData.folder_id = null;
-      } else if (targetType === 'folder') {
-        updateData.folder_id = targetId;
-        updateData.subject_id = null;
-      } else {
-        updateData.subject_id = null;
-        updateData.folder_id = null;
-      }
-      await updateQuiz({ 
-        id: item.id, 
-        data: updateData
-      });
-    } 
-    else if (item.type === 'subject') {
-      const updateData = {};
-      if (!targetId) {
-        // Mover a raíz
-        updateData.course_id = null;
-        updateData.folder_id = null;
-      } else if (targetType === 'course') {
-        updateData.course_id = targetId;
-        updateData.folder_id = null;
-      } else if (targetType === 'folder') {
-        updateData.folder_id = targetId;
-        updateData.course_id = null;
-      }
-      await updateSubject({ id: item.id, data: updateData });
-    } 
-    else if (item.type === 'folder') {
-      const updateData = {};
-      if (!targetId) {
-        // Mover a raíz
-        updateData.course_id = null;
-        updateData.parent_id = null;
-        updateData.subject_id = null;
-      } else if (targetType === 'course') {
-        updateData.course_id = targetId;
-        updateData.parent_id = null;
-        updateData.subject_id = null;
-      } else if (targetType === 'folder') {
-        updateData.parent_id = targetId;
-        updateData.course_id = null;
-        updateData.subject_id = null;
-      } else if (targetType === 'subject') {
-        updateData.subject_id = targetId;
-        updateData.course_id = null;
-        updateData.parent_id = null;
-      }
-      await updateFolder({ id: item.id, data: updateData });
+  const { updateFolder, updateSubject, updateQuiz, containers = [], quizzes = [] } = mutationFns;
+  const changes = planContentMove(items, targetId, targetType, containers, quizzes);
+  const update = { folder: updateFolder, subject: updateSubject, quiz: updateQuiz };
+  let completed = 0;
+  try {
+    for (const change of changes) {
+      await update[change.type]({ id: change.id, data: change.data });
+      completed++;
     }
+  } catch (error) {
+    throw new Error(completed
+      ? 'El movimiento se interrumpió tras actualizar ' + completed + ' elementos. La lista se actualizará; revisa la ubicación antes de reintentar.'
+      : error.message || 'No se pudo mover el contenido.');
   }
 }

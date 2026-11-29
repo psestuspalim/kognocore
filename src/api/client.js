@@ -412,16 +412,33 @@ const buildRemoteQuery = (criteria = {}, fields = []) => {
   return query ? `?${query}` : '';
 };
 
+const fetchPaginatedCollection = async (endpoint, collection, criteria, fields) => {
+  const params = new URLSearchParams(buildRemoteQuery(criteria, fields));
+  params.set('batch', '200');
+  const items = new Map();
+  let offset = 0;
+  for (;;) {
+    params.set('offset', String(offset));
+    const data = await requestJson(`${endpoint}?${params.toString()}`);
+    if (!Array.isArray(data?.[collection])) throw new Error('El servidor no devolvió una lista válida.');
+    data[collection].forEach(item => { if (item?.id) items.set(item.id, item); });
+    // Managed enrollments are a bounded list of assigned courses from the auth service.
+    if (data.has_more !== true) return [...items.values()];
+    if (!Number.isSafeInteger(data.next_offset) || data.next_offset <= offset || data[collection].length === 0) {
+      throw new Error('No se pudo completar la carga del historial. Reintenta.');
+    }
+    offset = data.next_offset;
+  }
+};
+
 const fetchRemoteAttempts = async (criteria = {}) => {
   await flushPendingSync('QuizAttempt');
-  const data = await requestJson(`/api/attempts${buildRemoteQuery(criteria, ['learner_id', 'user_email'])}`);
-  return Array.isArray(data?.attempts) ? data.attempts : [];
+  return fetchPaginatedCollection('/api/attempts', 'attempts', criteria, ['learner_id', 'user_email']);
 };
 
 const fetchRemoteEnrollments = async (criteria = {}) => {
   await flushPendingSync('CourseEnrollment');
-  const data = await requestJson(`/api/enrollments${buildRemoteQuery(criteria, ['learner_id', 'user_email', 'course_id'])}`);
-  return Array.isArray(data?.enrollments) ? data.enrollments : [];
+  return fetchPaginatedCollection('/api/enrollments', 'enrollments', criteria, ['learner_id', 'user_email', 'course_id']);
 };
 
 const fetchRemoteAccessCodes = async () => {
@@ -588,6 +605,12 @@ const mockClient = {
           }
 
           const viewer = await mockClient.auth.me();
+          if ((viewer.is_admin || viewer.role === 'admin') && ['QuizAttempt', 'CourseEnrollment'].includes(entityName)) {
+            const remote = entityName === 'QuizAttempt' ? await fetchRemoteAttempts() : await fetchRemoteEnrollments();
+            // Preserve unsynced local writes, but base administrative reports on server records.
+            saveItems(entityName, mergeById(remote, getItems(entityName).filter(item => item._sync_status === 'pending')));
+            return sortByField(remote, orderBy);
+          }
           if (viewer.managed_student && ['Quiz', 'QuizAttempt', 'CourseEnrollment'].includes(entityName)) {
             const items = entityName === 'Quiz'
               ? mergeById(await fetchRemoteQuizzes(), getItems('Quiz'))
@@ -650,6 +673,10 @@ const mockClient = {
         },
         filter: async (criteria, orderBy) => {
           const viewer = await mockClient.auth.me();
+          if ((viewer.is_admin || viewer.role === 'admin') && ['QuizAttempt', 'CourseEnrollment'].includes(entityName)) {
+            const remote = entityName === 'QuizAttempt' ? await fetchRemoteAttempts(criteria) : await fetchRemoteEnrollments(criteria);
+            return sortByField(remote.filter(item => Object.entries(criteria || {}).every(([key, value]) => item[key] === value)), orderBy);
+          }
           if (entityName === 'User' || CATALOG_ENTITIES.includes(entityName) || (viewer.managed_student && ['Quiz', 'QuizAttempt', 'CourseEnrollment'].includes(entityName))) {
             const items = await mockClient.entities[entityName].list(orderBy);
             return items.filter(item => Object.entries(criteria || {}).every(([key, value]) => item[key] === value));

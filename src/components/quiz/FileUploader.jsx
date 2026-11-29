@@ -3,91 +3,17 @@ import { AlertCircle, Loader2, Search, CornerDownRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { fromCompactFormat, isSimplifiedFormat, fromSimplifiedFormat } from '../utils/quizFormats';
-import { normalizeExpandedQuiz, normalizeQuizQuestion, validateNormalizedQuiz } from '@/lib/quiz-normalization';
+import { processJsonData } from '@/lib/quiz-import';
 
-export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
+export default function FileUploader({ onUploadSuccess, submitLabel = 'Importar cuestionario' }) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState(null);
   const [errorDetails, setErrorDetails] = useState(null); // { message, line, column, position, questionIndex }
   const [jsonText, setJsonText] = useState('');
   const [jsonErrors, setJsonErrors] = useState([]);
   const textareaRef = useRef(null);
-
-  const processJsonData = (data, fileName = 'Quiz') => {
-    if (!data || typeof data !== 'object') throw new Error('El JSON debe contener un cuestionario.');
-    let questions = [];
-    let title = fileName.replace(/\.(json|txt)$/i, '');
-    let description = '';
-
-    // FORMATO SIMPLIFICADO ESPAÑOL { id, pregunta, opciones, correcta, justificacion, serie }
-    if (isSimplifiedFormat(data)) {
-      const simplified = fromSimplifiedFormat(data);
-      title = simplified.title !== 'Cuestionario' ? simplified.title : title;
-      description = simplified.description || '';
-      questions = simplified.questions;
-    }
-
-    // FORMATO NUEVO {t, q} con estructura compacta
-    else if (data.t && data.q && Array.isArray(data.q) && !data.m) {
-      const expanded = fromCompactFormat(data);
-      title = expanded.title || title;
-      description = expanded.description || '';
-      questions = expanded.questions;
-    }
-    // FORMATO ARRAY DIRECTO
-    else if (Array.isArray(data)) {
-      questions = data.map(normalizeQuizQuestion);
-    }
-    // FORMATO METADATA NUEVO {metadata, q}
-    else if (data.metadata && data.q && Array.isArray(data.q)) {
-      title = data.metadata.title || title;
-      description = `Tema: ${data.metadata.tp || ''} (${data.metadata.total} preguntas)`;
-      const difMap = { 1: 'fácil', 2: 'moderado', 3: 'difícil' };
-
-      questions = data.q.map((q, index) => normalizeQuizQuestion({
-        ...q,
-        question: q.x,
-        type: q.qt || 'multiple-choice',
-        difficulty: difMap[q.dif] || 'moderado',
-        bloomLevel: 'Comprender',
-        tags: [data.metadata.sj, data.metadata.tp, q.sb].filter(Boolean),
-        answerOptions: q.o
-      }, index));
-    }
-    // FORMATO CON WRAPPER 'quiz'
-    else if (data.quiz && Array.isArray(data.quiz)) {
-      title = data.title || title;
-      description = data.description || '';
-      questions = data.quiz.map(normalizeQuizQuestion);
-    }
-    // FORMATO COMPLETO ESTÁNDAR
-    else if (data.bloque || data.items || data.preguntas) {
-      title = data.title || data.titulo || data.bloque?.titulo || title;
-      description = data.description || (data.bloque ? `Sesión: ${data.bloque.sesion || ''} | Páginas: ${data.bloque.paginas || ''}` : '');
-      const raw = data.items || data.preguntas || data.questions || [];
-      if (!Array.isArray(raw)) throw new Error('Las preguntas deben estar en un array.');
-      questions = raw.map((q, idx) => normalizeQuizQuestion(q, idx));
-    }
-    else if (data.questions && Array.isArray(data.questions)) {
-      title = data.title || title;
-      description = data.description || '';
-      questions = data.questions.map(normalizeQuizQuestion);
-    }
-    else {
-      throw new Error('Formato JSON no reconocido');
-    }
-
-    const normalized = normalizeExpandedQuiz({ ...data, title, description, questions }, title);
-    if (data.bloque) normalized.bloque = data.bloque;
-    const validationErrors = validateNormalizedQuiz(normalized);
-    if (validationErrors.length > 0) {
-      const error = new Error(validationErrors.map((item) => item.text).join(' '));
-      error.validationErrors = validationErrors;
-      throw error;
-    }
-    return normalized;
-  };
+  const [preview, setPreview] = useState(null);
+  const [fileName, setFileName] = useState('Quiz');
 
   const parseSyntaxError = (errMessage, text) => {
     let position = null;
@@ -136,14 +62,17 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
     }
   };
 
-  const updateJsonText = (text) => {
+  const updateJsonText = (text, sourceName = fileName) => {
     setJsonText(text);
+    setPreview(null);
     setJsonErrors([]);
     setError(null);
     setErrorDetails(null);
     if (!text.trim()) return;
     try {
-      const validation = validateJsonSchema(JSON.parse(text));
+      const parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
+      const validation = validateJsonSchema(parsed);
+      if (!validation.errors.length) setPreview(processJsonData(parsed, sourceName));
       setJsonErrors([...validation.errors, ...validation.info]);
       if (validation.errors.length) {
         setError(`${validation.errors.length} error(es) encontrado(s) en la estructura`);
@@ -211,7 +140,7 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
 
     // Calcular scroll en el textarea
     const linesBefore = text.slice(0, targetStart).split('\n').length;
-    const lineHeight = 18; // approx font-mono text-xs line height
+    const lineHeight = 18; // approx font-mono text-sm line height
     textarea.scrollTop = Math.max(0, (linesBefore - 4) * lineHeight);
 
     // Scroll de la ventana al textarea
@@ -225,11 +154,12 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
       setIsProcessing(true);
       setError(null);
 
-      const parsed = JSON.parse(jsonText);
-      const processed = await processJsonData(parsed);
+      const parsed = JSON.parse(jsonText.replace(/^\uFEFF/, ''));
+      const processed = processJsonData(parsed, fileName);
 
       await onUploadSuccess(processed);
       setJsonText('');
+      setPreview(null);
       setJsonErrors([]);
       setErrorDetails(null);
     } catch (err) {
@@ -247,7 +177,7 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
           <h3 className="text-lg font-semibold text-gray-900 mb-1">
             Importar cuestionario
           </h3>
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-sm text-slate-500 mb-3">
             Sube un archivo o pega su contenido. Acepta opción múltiple y preguntas abiertas: respuesta corta, numéricas, enumeración, secuencia, completar y relación.
           </p>
         </div>
@@ -264,7 +194,8 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
               if (!file) return;
               setIsProcessing(true);
               try {
-                updateJsonText((await file.text()).replace(/^\uFEFF/, ''));
+                setFileName(file.name);
+                updateJsonText((await file.text()).replace(/^\uFEFF/, ''), file.name);
               } catch {
                 setError('No se pudo leer el archivo. Vuelve a seleccionarlo.');
               } finally {
@@ -275,30 +206,34 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
           />
         </label>
 
+        <label htmlFor="quiz-json-input" className="mb-2 block text-sm font-medium">Contenido JSON</label>
         {/* Textarea con selector directo */}
         <div className="relative">
           <Textarea
             ref={textareaRef}
             id="quiz-json-input"
             name="quiz-json"
+            disabled={isProcessing}
+            aria-invalid={Boolean(error)}
             value={jsonText}
             onChange={(e) => updateJsonText(e.target.value)}
             placeholder='Pega aquí tu archivo JSON...'
-            className="min-h-[320px] max-h-[500px] font-mono text-xs mb-4 resize-y leading-relaxed bg-slate-50/50 focus:bg-white transition-colors"
+            className="min-h-[200px] max-h-[500px] font-mono text-sm mb-4 resize-y leading-relaxed bg-slate-50/50 focus:bg-white transition-colors"
             rows={16}
           />
         </div>
 
+        {preview && <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950"><p className="font-semibold">{preview.title}</p><p className="mt-1 text-sm">{preview.questions.length} preguntas validadas · {new Set(preview.questions.map((q) => q.type)).size} tipos de pregunta</p><p className="mt-2 text-sm">Primera pregunta: {preview.questions[0]?.question}</p></div>}
         {/* ALERTA DE ERROR CON BOTÓN "IR DIRECTO AL ERROR" */}
         {error && (
-          <div className="mb-4 p-4 rounded-xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div role="alert" className="mb-4 p-4 rounded-xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5 flex-1">
               <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs font-bold text-rose-900 uppercase tracking-wide">
+                <p className="text-sm font-bold text-rose-900 uppercase tracking-wide">
                   Error detectado
                 </p>
-                <p className="text-xs text-rose-800 mt-0.5">
+                <p className="text-sm text-rose-800 mt-0.5">
                   {error}
                   {errorDetails?.line && ` (Línea ${errorDetails.line}${errorDetails.column ? `, Columna ${errorDetails.column}` : ''})`}
                 </p>
@@ -310,7 +245,7 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
                 type="button"
                 size="sm"
                 onClick={() => jumpToErrorPosition(errorDetails)}
-                className="bg-rose-600 hover:bg-rose-700 text-white font-medium text-xs px-3.5 h-9 shrink-0 shadow-xs flex items-center gap-1.5"
+                className="bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm px-3.5 h-9 shrink-0 shadow-xs flex items-center gap-1.5"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Ir directo al error</span>
@@ -322,7 +257,7 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
         {/* Lista de Errores y Advertencias Detallada */}
         {jsonErrors.length > 0 && (
           <div className="mb-4 p-3.5 rounded-xl max-h-60 overflow-y-auto border bg-slate-50 border-slate-200">
-            <p className="text-xs font-bold mb-2 text-slate-800 flex items-center gap-1.5">
+            <p className="text-sm font-bold mb-2 text-slate-800 flex items-center gap-1.5">
               <span>Informe de validación:</span>
             </p>
             <div className="space-y-1.5">
@@ -334,7 +269,7 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
                 return (
                   <div
                     key={idx}
-                    className={`flex items-center justify-between gap-2 p-1.5 rounded-lg text-xs ${
+                    className={`flex items-center justify-between gap-2 p-1.5 rounded-lg text-sm ${
                       isErr ? 'bg-rose-100/70 text-rose-900 font-medium' :
                       isWarn ? 'bg-amber-100/70 text-amber-900' :
                       'bg-blue-50 text-blue-800'
@@ -345,7 +280,7 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
                       <button
                         type="button"
                         onClick={() => jumpToErrorPosition({ qIndex: item.qIndex })}
-                        className="px-2 py-0.5 text-xs font-semibold rounded bg-white/80 hover:bg-white text-slate-700 border border-slate-300 flex items-center gap-1 shadow-2xs hover:text-indigo-600 transition-colors"
+                        className="px-2 py-0.5 text-sm font-semibold rounded bg-white/80 hover:bg-white text-slate-700 border border-slate-300 flex items-center gap-1 shadow-2xs hover:text-indigo-600 transition-colors"
                       >
                         <CornerDownRight className="w-3 h-3" />
                         <span>Ir a P{item.qIndex}</span>
@@ -362,11 +297,11 @@ export default function FileUploader({ onUploadSuccess, jsonOnly = false }) {
         <div className="flex gap-3 pt-2">
           <Button
             onClick={handlePasteSubmit}
-            disabled={isProcessing || !jsonText.trim() || Boolean(error)}
+            disabled={isProcessing || !preview}
             className="bg-indigo-600 hover:bg-indigo-700 h-10 px-5 text-sm font-semibold rounded-xl"
           >
             {isProcessing ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-            {isProcessing ? 'Procesando...' : 'Cargar cuestionario'}
+            {isProcessing ? 'Procesando...' : submitLabel}
           </Button>
         </div>
       </Card>

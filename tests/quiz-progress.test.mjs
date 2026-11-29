@@ -97,8 +97,7 @@ test('reload retains each learner and quiz independently, including selected fee
 });
 
 test('JSON conversion preserves wrong-option explanations in object and array formats', async () => {
-  const source = readFileSync(new URL('../src/components/utils/quizFormats.jsx', import.meta.url), 'utf8');
-  const { fromSimplifiedFormat } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+  const { fromSimplifiedFormat } = await import('../src/lib/quiz-formats.js');
   for (const opciones of [{ a: { texto: 'wrong', rationale: 'Why wrong' }, b: 'right' },
     [{ letra: 'a', texto: 'wrong', rationale: 'Why wrong' }, { letra: 'b', texto: 'right' }]]) {
     const quiz = fromSimplifiedFormat([{ pregunta: 'Question', opciones, correcta: 'b', justificacion: 'Why right' }]);

@@ -1,326 +1,116 @@
-import { useState, useEffect } from 'react';
-import { client } from '@/api/client';
+import { useMemo, useState, lazy, Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, Users, FileJson, Wrench, FileDown, Settings, LayoutDashboard, Activity, Eye } from 'lucide-react';
-import AdminShell from '../components/admin/AdminShell';
-import AdminPageHeader from '../components/admin/AdminPageHeader';
-import AdminKpiCard from '../components/admin/AdminKpiCard';
-import AdminDashboardCard from '../components/admin/AdminDashboardCard';
-import { motion } from 'framer-motion';
-import QuizExporter from '../components/admin/QuizExporter';
-import MaintenanceToolsModal from '../components/admin/MaintenanceToolsModal';
-import GlobalSettingsModal from '../components/admin/GlobalSettingsModal';
+import { Link } from 'react-router-dom';
+import { BookOpen, Users, FileJson, Wrench, FileDown, LayoutDashboard, Activity, UserPlus, Flag, KeyRound } from 'lucide-react';
+import { client } from '@/api/client';
+import { useAuth } from '@/lib/AuthContext';
+import { buildStudentDirectory } from '@/lib/student-activity';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import AdminShell from '@/components/admin/AdminShell';
+import AdminPageHeader from '@/components/admin/AdminPageHeader';
+import AdminKpiCard from '@/components/admin/AdminKpiCard';
+
+const QuizExporter = lazy(() => import('@/components/admin/QuizExporter'));
+const MaintenanceToolsModal = lazy(() => import('@/components/admin/MaintenanceToolsModal'));
+
+const actions = [
+  { href: '/AdminContent', icon: BookOpen, label: 'Organizar el curso', description: 'Materias, carpetas y quizzes en una sola estructura.' },
+  { href: '/AdminJsonManager', icon: FileJson, label: 'Importar quizzes', description: 'Elige el destino, revisa las preguntas y guarda.' },
+  { href: '/AdminStudents', icon: Users, label: 'Consultar estudiantes', description: 'Último uso, progreso y permisos de acceso.' },
+  { href: '/AdminUserGenerator', icon: UserPlus, label: 'Crear cuentas', description: 'Prepara los accesos de un alumno o de un grupo.' },
+];
 
 export default function AdminHome() {
-  const [currentUser, setCurrentUser] = useState(null);
+  const { user } = useAuth();
   const [showQuizExporter, setShowQuizExporter] = useState(false);
   const [showMaintenanceTools, setShowMaintenanceTools] = useState(false);
-  const [showGlobalSettings, setShowGlobalSettings] = useState(false);
-
-  useEffect(() => {
-    const loadUser = async () => {
-      const user = await client.auth.me();
-      setCurrentUser(user);
-    };
-    loadUser();
-  }, []);
-
-  const { data: courses = [] } = useQuery({
-    queryKey: ['courses'],
-    queryFn: () => client.entities.Course.list('order')
-  });
-
-  const { data: folders = [] } = useQuery({
-    queryKey: ['all-folders'],
-    queryFn: () => client.entities.Folder.list()
-  });
-
-  const { data: subjects = [] } = useQuery({
-    queryKey: ['subjects'],
-    queryFn: () => client.entities.Subject.list('order'),
-    enabled: currentUser?.role === 'admin'
-  });
-
-  const { data: quizzes = [] } = useQuery({
-    queryKey: ['quizzes'],
-    queryFn: () => client.entities.Quiz.list('-created_date', 100)
-  });
-
-  const { data: allUsers = [] } = useQuery({
-    queryKey: ['all-users'],
-    queryFn: () => client.entities.User.list(),
-    enabled: currentUser?.role === 'admin'
-  });
-
-  const { data: attempts = [] } = useQuery({
-    queryKey: ['admin-home-attempts'],
-    queryFn: () => client.entities.QuizAttempt.list('-created_date', 5000),
-    enabled: currentUser?.role === 'admin'
-  });
-
-  const { data: enrollments = [] } = useQuery({
-    queryKey: ['all-enrollments'],
-    queryFn: () => client.entities.CourseEnrollment.list(),
-    enabled: currentUser?.role === 'admin'
-  });
-
-  const { data: sessions = [] } = useQuery({
-    queryKey: ['live-sessions'],
-    queryFn: async () => {
-      const allSessions = await client.entities.QuizSession.filter({ is_active: true });
-      return allSessions.slice(0, 5);
-    },
-    enabled: currentUser?.role === 'admin',
-    refetchInterval: 5000
-  });
-
-  if (!currentUser || currentUser.role !== 'admin') {
-    return (
-      <div className="min-h-dvh flex items-center justify-center">
-        <p className="text-gray-500">Acceso denegado</p>
-      </div>
-    );
-  }
-
-  // Calculate stats for dashboard cards
-  const contentStats = [
-    { label: 'Cursos', value: courses.length },
-    { label: 'Materias', value: subjects.length },
-    { label: 'Carpetas', value: folders.length },
-    { label: 'Quizzes', value: quizzes.length }
-  ];
-
-  const uniqueStudentKeys = new Set();
-  allUsers.filter((u) => u?.role !== 'admin' && !u?.is_admin).forEach((u) => {
-    if (u.learner_id) uniqueStudentKeys.add(`lid:${u.learner_id}`);
-    else if (u.email) uniqueStudentKeys.add(`email:${u.email}`);
-    else if (u.id) uniqueStudentKeys.add(`id:${u.id}`);
-  });
-  attempts.forEach((a) => {
-    if (a.learner_id) uniqueStudentKeys.add(`lid:${a.learner_id}`);
-    else if (a.user_email) uniqueStudentKeys.add(`email:${a.user_email}`);
-  });
-  enrollments.forEach((e) => {
-    if (e.learner_id) uniqueStudentKeys.add(`lid:${e.learner_id}`);
-    else if (e.user_email) uniqueStudentKeys.add(`email:${e.user_email}`);
-  });
-  const totalStudents = uniqueStudentKeys.size;
-
-  const pendingRequests = enrollments.filter(e => e.status === 'pending').length;
-
-  const studentStats = [
-    { label: 'Total', value: totalStudents },
-    { label: 'Admins', value: allUsers.filter(u => u.role === 'admin').length },
-    { label: 'Solicitudes', value: pendingRequests },
-    { label: 'Activos', value: sessions.length }
-  ];
-
-  const quizStats = [
-    { label: 'Total Quizzes', value: quizzes.length },
-    { label: 'Preguntas', value: quizzes.reduce((acc, q) => acc + (q.total_questions || q.questions?.length || 0), 0) },
-    { label: 'Visibles', value: quizzes.filter(q => !q.is_hidden).length },
-    { label: 'Ocultos', value: quizzes.filter(q => q.is_hidden).length }
-  ];
+  const enabled = user?.role === 'admin';
+  const coursesQuery = useQuery({ queryKey: ['courses'], queryFn: () => client.entities.Course.list('order'), enabled });
+  const quizzesQuery = useQuery({ queryKey: ['quizzes'], queryFn: () => client.entities.Quiz.list('-created_date'), enabled });
+  const usersQuery = useQuery({ queryKey: ['all-users'], queryFn: () => client.entities.User.list(), enabled });
+  const attemptsQuery = useQuery({ queryKey: ['admin-home-attempts'], queryFn: () => client.entities.QuizAttempt.list('-created_date'), enabled });
+  const enrollmentsQuery = useQuery({ queryKey: ['all-enrollments'], queryFn: () => client.entities.CourseEnrollment.list('-created_date'), enabled });
+  const courses = coursesQuery.data || [];
+  const quizzes = quizzesQuery.data || [];
+  const enrollments = enrollmentsQuery.data || [];
+  const students = useMemo(() => buildStudentDirectory(usersQuery.data, enrollmentsQuery.data, attemptsQuery.data), [usersQuery.data, enrollmentsQuery.data, attemptsQuery.data]);
+  const activityLoading = usersQuery.isPending || attemptsQuery.isPending || enrollmentsQuery.isPending;
+  const activityError = usersQuery.isError || attemptsQuery.isError || enrollmentsQuery.isError;
+  const queries = [coursesQuery, quizzesQuery, usersQuery, attemptsQuery, enrollmentsQuery];
+  const hasError = queries.some(query => query.isError);
+  const usedStudents = students.filter(student => student.hasUsed);
+  const recentStudents = students.filter(student => student.isRecent);
+  const unusedStudents = students.filter(student => !student.hasUsed);
+  const pendingRequests = enrollments.filter(enrollment => enrollment.status === 'pending').length;
 
   return (
     <AdminShell>
-      <AdminPageHeader
-        icon={LayoutDashboard}
-        title="Dashboard"
-        subtitle={`Bienvenido, ${currentUser.full_name || currentUser.email}`}
-      />
-
-      {/* KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <AdminKpiCard
-          icon={BookOpen}
-          label="Cursos"
-          value={courses.length}
-        />
-        <AdminKpiCard
-          icon={Users}
-          label="Estudiantes"
-          value={totalStudents}
-        />
-        <AdminKpiCard
-          icon={FileJson}
-          label="Quizzes"
-          value={quizzes.length}
-        />
-        <AdminKpiCard
-          icon={Activity}
-          label="Sesiones Activas"
-          value={sessions.length}
-        />
+      <AdminPageHeader icon={LayoutDashboard} title="Resumen" subtitle="Organiza tus cursos y acompaña el avance de tus estudiantes." actions={
+        <Button asChild className="min-h-11 gap-2"><Link to="/AdminJsonManager"><FileJson className="h-4 w-4" />Importar quizzes</Link></Button>
+      } />
+      {hasError && <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <p>No se pudieron cargar todos los datos. Los indicadores incompletos se muestran sin cifra.</p>
+        <Button variant="outline" onClick={() => queries.filter(query => query.isError).forEach(query => void query.refetch())}>Reintentar</Button>
+      </div>}
+      <div className="mb-3 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <AdminKpiCard icon={BookOpen} label="Cursos" value={coursesQuery.isError ? '—' : courses.length} loading={coursesQuery.isPending} />
+        <AdminKpiCard icon={FileJson} label="Quizzes disponibles" value={quizzesQuery.isError ? '—' : quizzes.filter(quiz => !quiz.is_hidden && !quiz.is_deleted).length} loading={quizzesQuery.isPending} />
+        <AdminKpiCard icon={Activity} label="Con actividad en 30 días" value={activityError ? '—' : recentStudents.length} loading={activityLoading} />
+        <AdminKpiCard icon={Users} label="Estudiantes sin uso" value={activityError ? '—' : unusedStudents.length} loading={activityLoading} />
       </div>
+      <p className="mb-8 text-sm text-slate-600">La actividad se basa en accesos e intentos registrados. Crear una cuenta o inscribirla a un curso no cuenta como uso.</p>
 
-      <Card className="mb-8 border-white/70 bg-white/80">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-lg font-semibold text-slate-900">Ruta rápida de operación</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-3 md:grid-cols-3">
-            <Link to={createPageUrl('AdminProgress')} className="rounded-xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-white p-4 hover:shadow-md transition-shadow">
-              <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Seguimiento</p>
-              <p className="mt-1 text-base font-semibold text-slate-900">Progreso y reportes PDF</p>
-            </Link>
-            <Link to={createPageUrl('AdminStudents')} className="rounded-xl border border-sky-200 bg-linear-to-br from-sky-50 to-white p-4 hover:shadow-md transition-shadow">
-              <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Usuarios</p>
-              <p className="mt-1 text-base font-semibold text-slate-900">Ver estudiantes e intentos</p>
-            </Link>
-            <Link to={createPageUrl('AdminContent')} className="rounded-xl border border-indigo-200 bg-linear-to-br from-indigo-50 to-white p-4 hover:shadow-md transition-shadow">
-              <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Contenido</p>
-              <p className="mt-1 text-base font-semibold text-slate-900">Gestionar cursos y estructura</p>
-            </Link>
-          </div>
-          <div className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
-            Flujo recomendado: estructura el contenido en <strong>Cursos → Materias → Carpetas → Quizzes</strong>, luego revisa actividad en <strong>Progreso</strong>.
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Main Feature Blocks */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <AdminDashboardCard
-            title="Contenido"
-            description="Cursos, materias, carpetas y quizzes"
-            count={courses.length + subjects.length + folders.length + quizzes.length}
-            stats={contentStats}
-            variant="stats"
-            primaryActionLabel="Gestionar"
-            primaryActionTo="AdminContent"
-            icon={BookOpen}
-            iconColor="text-blue-600"
-            countColor="text-blue-600"
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-        >
-          <AdminDashboardCard
-            title="Estudiantes"
-            description="Usuarios, solicitudes y actividad"
-            count={totalStudents}
-            stats={studentStats}
-            variant="stats"
-            primaryActionLabel="Ver estudiantes"
-            primaryActionTo="AdminStudents"
-            icon={Users}
-            iconColor="text-green-600"
-            countColor="text-green-600"
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-        >
-          <AdminDashboardCard
-            title="JSON Manager"
-            description="Importar, validar y convertir JSON"
-            count={quizzes.length}
-            stats={quizStats}
-            variant="stats"
-            primaryActionLabel="Administrar JSON"
-            primaryActionTo="AdminJsonManager"
-            icon={FileJson}
-            iconColor="text-purple-600"
-            countColor="text-purple-600"
-          />
-        </motion.div>
-      </div>
-
-      {/* Maintenance Tools Section */}
-      <div className="mb-8">
-        <h2 className="font-display text-xl font-semibold text-slate-900 mb-4 flex items-center gap-2">
-          <Wrench className="w-5 h-5 text-slate-500" />
-          Herramientas de Mantenimiento y Gestión
-        </h2>
-        <div className="surface-panel p-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link to={`${createPageUrl('AdminProgress')}?tab=review`} className="contents">
-              <Button
-                variant="outline"
-                className="h-24 flex flex-col items-center justify-center gap-2 border-white/80 bg-white/75 hover:bg-amber-50 hover:border-amber-200 hover:text-amber-700 transition-all text-slate-800"
-              >
-                <Eye className="w-6 h-6 text-amber-600" />
-                <span className="font-semibold">Revisar Respuestas</span>
-                <span className="text-xs text-slate-500 font-normal">Corregir incorrectas manualmente</span>
-              </Button>
-            </Link>
-            <Button
-              variant="outline"
-              className="h-24 flex flex-col items-center justify-center gap-2 border-white/80 bg-white/75 hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 transition-all"
-              onClick={() => setShowQuizExporter(true)}
-            >
-              <FileDown className="w-6 h-6" />
-              <span className="font-semibold">Exportar Quizzes</span>
-              <span className="text-xs text-slate-500 font-normal">Descargar JSON organizados</span>
-            </Button>
-
-            <Button
-              variant="outline"
-              className="h-24 flex flex-col items-center justify-center gap-2 border-white/80 bg-white/75 hover:bg-orange-50 hover:border-orange-200 hover:text-orange-700 transition-all"
-              onClick={() => setShowMaintenanceTools(true)}
-            >
-              <Settings className="w-6 h-6" />
-              <span className="font-semibold">Herramientas de Reparación</span>
-              <span className="text-xs text-slate-500 font-normal">Limpieza y mantenimiento</span>
-            </Button>
-
-            <Button
-              variant="outline"
-              className="h-24 flex flex-col items-center justify-center gap-2 border-white/80 bg-white/75 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700 transition-all"
-              onClick={() => setShowGlobalSettings(true)}
-            >
-              <Wrench className="w-6 h-6" />
-              <span className="font-semibold">Configuración Global</span>
-              <span className="text-xs text-slate-500 font-normal">Vars. del Sistema (Tutor IA)</span>
-            </Button>
-          </div>
-
-          <p className="text-sm text-slate-600 mt-4 bg-cyan-50/80 p-3 rounded-lg border border-cyan-100 flex items-start gap-2">
-            <Wrench className="w-4 h-4 text-blue-600 mt-0.5" />
-            <span>Las herramientas de reparación están protegidas con confirmaciones adicionales para prevenir cambios accidentales.</span>
-          </p>
+      <section aria-labelledby="admin-actions" className="mb-8">
+        <h2 id="admin-actions" className="mb-4 text-xl font-bold text-slate-900">Tu trabajo diario</h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {actions.map(({ href, icon: Icon, label, description }) => <Link key={href} to={href} className="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <Icon className="mb-4 h-6 w-6 text-primary" aria-hidden="true" />
+            <h3 className="mb-2 text-base font-semibold text-slate-900">{label}</h3>
+            <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+          </Link>)}
         </div>
+      </section>
+
+      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+        <Card>
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
+            <CardTitle className="text-lg">Actividad más reciente</CardTitle>
+            <Button asChild variant="outline" size="sm"><Link to="/AdminStudents">Ver estudiantes</Link></Button>
+          </CardHeader>
+          <CardContent>
+            {activityLoading ? <p role="status" className="py-6 text-sm text-slate-500">Cargando actividad…</p> : activityError ? <p className="py-6 text-sm text-slate-600">No se pudo completar el resumen de actividad.</p> : usedStudents.length === 0 ? <p className="py-6 text-sm text-slate-600">Todavía no hay accesos ni intentos registrados.</p> : <ul className="divide-y divide-slate-100">
+              {usedStudents.slice(0, 6).map(student => <li key={student.key || student.learner_id || student.email || student.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div className="min-w-0"><p className="break-words font-semibold text-slate-900">{student.full_name || student.username || student.email || 'Estudiante'}</p><p className="text-sm text-slate-600">{student.activityLabel}</p></div>
+                {student.lastActivity > 0 ? <time dateTime={new Date(student.lastActivity).toISOString()} className="text-sm text-slate-600">{new Date(student.lastActivity).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time> : <span className="text-sm text-slate-500">Fecha no disponible</span>}
+              </li>)}
+            </ul>}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle className="text-lg">Seguimiento del curso</CardTitle></CardHeader>
+          <CardContent className="space-y-3">
+            <Link to="/CourseManagement?tab=requests" className="flex min-h-14 items-center gap-3 rounded-xl border border-slate-200 p-3 hover:bg-slate-50"><KeyRound className="h-5 w-5 text-primary" /><span className="flex-1 text-sm font-semibold">Solicitudes de inscripción</span><span className="font-bold">{enrollmentsQuery.isPending || enrollmentsQuery.isError ? '—' : pendingRequests}</span></Link>
+            <Link to="/AdminProgress" className="flex min-h-14 items-center gap-3 rounded-xl border border-slate-200 p-3 hover:bg-slate-50"><Activity className="h-5 w-5 text-primary" /><span className="text-sm font-semibold">Consultar progreso y revisar respuestas</span></Link>
+            <Link to="/AdminQuestionReviews" className="flex min-h-14 items-center gap-3 rounded-xl border border-slate-200 p-3 hover:bg-slate-50"><Flag className="h-5 w-5 text-primary" /><span className="text-sm font-semibold">Resolver preguntas reportadas</span></Link>
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Quiz Exporter Modal */}
+      <details className="mt-8 rounded-2xl border border-slate-200 bg-white p-5">
+        <summary className="cursor-pointer text-base font-semibold text-slate-700">Exportación y mantenimiento</summary>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button variant="outline" className="min-h-11 gap-2" onClick={() => setShowQuizExporter(true)}><FileDown className="h-4 w-4" />Exportar quizzes</Button>
+          <Button variant="outline" className="min-h-11 gap-2" onClick={() => setShowMaintenanceTools(true)}><Wrench className="h-4 w-4" />Herramientas de mantenimiento</Button>
+        </div>
+      </details>
       <Dialog open={showQuizExporter} onOpenChange={setShowQuizExporter}>
-        <DialogContent className="max-w-4xl h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Exportar Quizzes</DialogTitle>
-          </DialogHeader>
-          <QuizExporter onClose={() => setShowQuizExporter(false)} />
+        <DialogContent className="max-w-4xl"><DialogHeader><DialogTitle>Exportar quizzes</DialogTitle><DialogDescription>Descarga una copia de tus cuestionarios.</DialogDescription></DialogHeader>
+          {showQuizExporter && <Suspense fallback={<p role="status">Cargando exportación…</p>}><QuizExporter onClose={() => setShowQuizExporter(false)} /></Suspense>}
         </DialogContent>
       </Dialog>
-
-      {/* Maintenance Tools Modal */}
-      <MaintenanceToolsModal
-        open={showMaintenanceTools}
-        onOpenChange={setShowMaintenanceTools}
-      />
-
-      {/* Global Settings Modal */}
-      <GlobalSettingsModal
-        open={showGlobalSettings}
-        onOpenChange={setShowGlobalSettings}
-      />
+      {showMaintenanceTools && <Suspense fallback={<p role="status">Cargando herramientas…</p>}><MaintenanceToolsModal open onOpenChange={setShowMaintenanceTools} /></Suspense>}
     </AdminShell>
   );
 }

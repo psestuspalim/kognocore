@@ -1,88 +1,34 @@
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Trash2, Pencil, EyeOff, Users, RotateCcw, CheckCircle2 } from 'lucide-react';
-import { buildPalette } from '@/utils/theme';
+import { BookOpen, Trash2, Pencil, EyeOff, MoreHorizontal, RotateCcw } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
-export default function SubjectCard({ subject, quizCount, stats, onClick, onDelete, onEdit, isAdmin, onReviewWrong }) {
+export default function SubjectCard({ subject, quizCount = 0, stats, onClick, onDelete, onEdit, isAdmin, onReviewWrong }) {
   const { totalCorrect = 0, totalWrong = 0, totalAnswered = 0 } = stats || {};
-  const correctPercentage = totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : 0;
-
-  const p = buildPalette(subject.color || '#10b981');
-
   return (
-    <Card
-      onClick={onClick}
-      className="cursor-pointer transition-all duration-150 overflow-hidden relative group rounded-xl border hover:-translate-y-0.5 hover:shadow-lg"
-      style={{
-        background: p.cardBg,
-        borderColor: p.border,
-        borderLeft: `4px solid ${subject.color || '#10b981'}`,
-        boxShadow: '0 1px 3px 0 rgba(0,0,0,0.06)',
-      }}
-    >
-      <CardContent className="p-4">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-              style={{ backgroundColor: p.iconBg }}
-            >
-              <BookOpen className="w-5 h-5" style={{ color: p.iconColor }} />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <h3 className="font-bold text-slate-900 text-[15px] truncate flex items-center gap-1.5">
-                {subject.name}
-                {subject.is_hidden && <EyeOff className="w-3 h-3 text-slate-400" />}
-                {subject.visibility === 'specific' && <Users className="w-3 h-3" style={{ color: p.iconColor }} />}
-              </h3>
-
-              <div className="flex items-center gap-2 mt-1.5">
-                <span className="text-xs text-slate-500">{quizCount} {quizCount === 1 ? 'quiz' : 'quizzes'}</span>
-                {totalAnswered > 0 && (
-                  <span className={`text-xs font-semibold flex items-center gap-0.5 ${correctPercentage >= 70 ? 'text-emerald-600' : 'text-amber-600'}`}>
-                    <CheckCircle2 className="w-3 h-3" />
-                    {Math.round(correctPercentage)}%
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {isAdmin && (
-            <div className="flex gap-0.5 shrink-0 opacity-100 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" onClick={(e) => e.stopPropagation()}>
-              {onEdit && (
-                <Button variant="ghost" size="icon"
-                  onClick={(e) => { e.stopPropagation(); onEdit(subject); }}
-                  className="h-11 w-11 sm:h-7 sm:w-7 text-slate-400 hover:text-slate-700 rounded-lg">
-                  <Pencil className="w-3.5 h-3.5" />
-                </Button>
-              )}
-              {onDelete && (
-                <Button variant="ghost" size="icon"
-                  onClick={(e) => { e.stopPropagation(); onDelete(subject.id); }}
-                  className="h-11 w-11 sm:h-7 sm:w-7 text-slate-400 hover:text-red-500 rounded-lg">
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
-              )}
-            </div>
-          )}
-        </div>
-
-        {totalWrong > 0 && onReviewWrong && (
-          <div className="mt-3 pt-2.5 border-t" style={{ borderColor: p.border }}>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="w-full text-xs h-7 text-rose-600 hover:bg-rose-50 hover:text-rose-700 p-0 justify-start px-2 rounded-md"
-              onClick={(e) => { e.stopPropagation(); onReviewWrong(subject.id); }}
-            >
-              <RotateCcw className="w-3 h-3 mr-1.5" />
-              Repasar {totalWrong} incorrectas
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-indigo-300">
+      <div className="flex items-start gap-2">
+        <button type="button" onClick={onClick} className="flex min-w-0 flex-1 items-start gap-4 rounded-2xl p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><BookOpen className="h-6 w-6" aria-hidden="true" /></span>
+          <span className="min-w-0 flex-1 space-y-2">
+            <span className="block text-sm font-medium text-slate-500">Materia</span>
+            <span className="block text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">{subject.name}</span>
+            {subject.description && <span className="block line-clamp-2 text-sm leading-relaxed text-slate-600">{subject.description}</span>}
+            <span className="block text-sm text-slate-600">{quizCount} {quizCount === 1 ? 'cuestionario' : 'cuestionarios'}{totalAnswered > 0 ? ` · ${Math.round(totalCorrect / totalAnswered * 100)}% de aciertos` : ''}</span>
+            {subject.is_hidden && <span className="inline-flex items-center gap-1 text-sm text-amber-800"><EyeOff className="h-4 w-4" /> Oculta para estudiantes</span>}
+            <span className="block text-sm font-semibold text-indigo-700">Explorar materia</span>
+          </span>
+        </button>
+        {isAdmin && <DropdownMenu>
+          <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="mr-2 mt-2 h-11 w-11 shrink-0" aria-label={`Administrar materia ${subject.name}`}><MoreHorizontal className="h-5 w-5" /></Button></DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {onEdit && <DropdownMenuItem onClick={() => onEdit(subject)}><Pencil className="mr-2 h-4 w-4" />Editar materia</DropdownMenuItem>}
+            {onDelete && <DropdownMenuItem className="text-red-700 focus:text-red-700" onClick={() => onDelete(subject.id)}><Trash2 className="mr-2 h-4 w-4" />Enviar a la papelera</DropdownMenuItem>}
+          </DropdownMenuContent>
+        </DropdownMenu>}
+      </div>
+      {totalWrong > 0 && onReviewWrong && <div className="mx-5 mb-4 border-t border-slate-100 pt-3">
+        <Button variant="outline" className="min-h-11 w-full text-rose-700" onClick={() => onReviewWrong(subject.id)}><RotateCcw className="mr-2 h-4 w-4" />Repasar respuestas incorrectas</Button>
+      </div>}
+    </article>
   );
 }

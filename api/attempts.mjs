@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { requireAdmin, requireDataActor } from './_auth.mjs'
 import { canAccessCourse } from './_students.mjs'
 import { approveAnswer } from './_answer-review.mjs'
+import { readPagination, paginationMetadata } from './_pagination.mjs'
 
 function getSupabaseAdmin() {
   const url = process.env.SUPABASE_URL
@@ -22,6 +23,8 @@ export async function GET(req) {
     }
 
     const url = new URL(req.url)
+    const pagination = readPagination(url.searchParams)
+    if (!pagination) return Response.json({ error: 'Paginación inválida.' }, { status: 400 })
     const learnerId = authorization.actor.learnerId || url.searchParams.get('learner_id')
     const userEmail = authorization.actor.student?.email || url.searchParams.get('user_email')
     if (authorization.actor.kind === 'student' && !authorization.actor.student && (learnerId?.startsWith('user_') || userEmail?.endsWith('@students.kognocore.local'))) return Response.json({ error: 'Acceso denegado.' }, { status: 403 })
@@ -34,6 +37,8 @@ export async function GET(req) {
       .from('quiz_attempts')
       .select('id, payload, created_date, updated_date')
       .order('created_date', { ascending: false })
+      .order('id', { ascending: false })
+      .range(pagination.offset, pagination.offset + pagination.batch)
 
     if (learnerId) query = query.eq('payload->>learner_id', learnerId)
     else if (userEmail) query = query.eq('payload->>user_email', userEmail)
@@ -45,21 +50,22 @@ export async function GET(req) {
     }
 
     // Published question corrections are applied on read so every client sees the regraded attempt.
-    const ids = [...new Set((data || []).map(row => row.payload?.quiz_id).filter(Boolean))]
+    const page = (data || []).slice(0, pagination.batch)
+    const ids = [...new Set(page.map(row => row.payload?.quiz_id).filter(Boolean))]
     const corrections = new Map()
     for (let offset = 0; offset < ids.length; offset += 100) {
       const result = await supabase.from('quizzes').select('id, payload').in('id', ids.slice(offset, offset + 100))
       if (result.error) return new Response(JSON.stringify({ error: 'No se pudo listar intentos' }), { status: 500 })
       for (const quiz of result.data || []) corrections.set(quiz.id, quiz.payload)
     }
-    const attempts = (data || []).map((row) => ({
+    const attempts = page.map((row) => ({
       id: row.id,
       created_date: row.created_date || row.payload?.created_date,
       updated_date: row.updated_date || row.payload?.updated_date,
       ...applyQuestionCorrections(row.payload || {}, corrections.get(row.payload?.quiz_id))
     }))
 
-    return new Response(JSON.stringify({ attempts }), { status: 200 })
+    return new Response(JSON.stringify({ attempts, ...paginationMetadata((data || []).length, pagination) }), { status: 200 })
   } catch (_err) {
     return new Response(JSON.stringify({ error: 'Bad request' }), { status: 400 })
   }

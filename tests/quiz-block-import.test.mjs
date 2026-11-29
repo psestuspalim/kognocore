@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { processJsonData } from '../src/lib/quiz-import.js';
 import { correctAnswerText } from '../src/lib/answer-report.js';
 import { normalizeExpandedQuiz, normalizeQuizQuestion, validateNormalizedQuiz } from '../src/lib/quiz-normalization.js';
 
@@ -22,8 +23,7 @@ const { motorAnatomia } = await import(`data:text/javascript;base64,${Buffer.fro
 
 test('imports a block through the uploader and validates every question', async () => {
   const source = await readFile(new URL('../src/components/quiz/FileUploader.jsx', import.meta.url), 'utf8');
-  const context = vm.createContext({ normalizeExpandedQuiz, normalizeQuizQuestion, validateNormalizedQuiz, isSimplifiedFormat: () => false });
-  vm.runInContext(source.slice(source.indexOf('  const processJsonData ='), source.indexOf('  const parseSyntaxError =')), context);
+  const context = vm.createContext({ processJsonData });
   vm.runInContext(source.slice(source.indexOf('  const validateJsonSchema ='), source.indexOf('  const updateJsonText =')), context);
   context.data = fixture;
   const result = vm.runInContext('processJsonData(data)', context);

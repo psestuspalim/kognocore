@@ -1,93 +1,54 @@
 import { summarizeQuizProgress } from '@/lib/quiz-progress';
 import QuizProgressIndicator from './QuizProgressIndicator';
 import { Button } from '@/components/ui/button';
-import { Pencil, Trash2, ChevronRight, Smartphone, FolderInput } from 'lucide-react';
+import { BookOpen, MoreHorizontal, Pencil, Trash2, FolderInput, EyeOff, Play, RotateCcw } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
-export default function QuizListItem({
-  quiz,
-  attempts = [],
-  progress,
-  isAdmin,
-  onStart,
-  onEdit,
-  onDelete,
-  onStartSwipe,
-  onMove,
-  isSelected = false,
-  onSelect
-}) {
+export default function QuizListItem({ quiz, attempts = [], progress, isAdmin, onStart, onEdit, onDelete, onMove, isSelected = false, onSelect }) {
   const totalQuestions = quiz.total_questions || quiz.questions?.length || quiz.q?.length || 0;
   const quizProgress = progress || summarizeQuizProgress(quiz, attempts);
+  const actionLabel = quizProgress.status === 'in-progress' ? 'Continuar' : quizProgress.status === 'completed' ? 'Practicar de nuevo' : 'Comenzar';
+  const ActionIcon = quizProgress.status === 'completed' ? RotateCcw : Play;
+  const title = quiz.title || quiz.m?.t || 'Cuestionario';
 
   return (
-    <div
-      className={`group flex flex-wrap items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-white border transition-colors duration-150 hover:shadow-xs cursor-pointer ${
-        isSelected ? 'ring-2 ring-primary border-primary/30' : 'border-slate-200 hover:border-slate-300'
-      }`}
-      onClick={() => onStart(quiz, totalQuestions, 'all', attempts)}
-    >
+    <article className={`group flex flex-wrap items-start gap-4 rounded-2xl border bg-white p-4 sm:p-5 transition-colors hover:border-indigo-300 ${isSelected ? 'ring-2 ring-primary border-primary/30' : 'border-slate-200'}`}>
       {isAdmin && onSelect && (
-        <input
-          type="checkbox"
-          checked={isSelected}
-          onChange={() => onSelect(quiz.id)}
-          className="w-4 h-4 text-primary rounded cursor-pointer shrink-0"
-          onClick={(e) => e.stopPropagation()}
-        />
+        <input type="checkbox" checked={isSelected} onChange={() => onSelect(quiz.id)}
+          aria-label={`Seleccionar ${title}`} className="mt-3 h-5 w-5 shrink-0 rounded text-primary" />
       )}
-
-      <div className="flex-1 min-w-0">
-        <h4 className="font-semibold text-slate-800 text-sm sm:text-base leading-tight wrap-break-word">
-          {quiz.title}
-        </h4>
+      <div aria-hidden="true" className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700 sm:flex">
+        <BookOpen className="h-6 w-6" />
+      </div>
+      <div className="min-w-0 flex-1 basis-48">
+        <div className="mb-1 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <span>{totalQuestions} {totalQuestions === 1 ? 'pregunta' : 'preguntas'}</span>
+          {isAdmin && quiz.is_hidden && <span className="inline-flex items-center gap-1 text-amber-800"><EyeOff className="h-4 w-4" /> Oculto</span>}
+        </div>
+        <h3 className="text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">{title}</h3>
+        {quiz.description && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-600">{quiz.description}</p>}
         <QuizProgressIndicator progress={quizProgress} />
       </div>
-
-      {/* Actions */}
-      <div className="flex w-full sm:w-auto justify-end items-center gap-0.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-        {onStartSwipe && (
-          <Button
-            variant="ghost" size="icon"
-            onClick={() => onStartSwipe(quiz)}
-            className="h-11 w-11 text-slate-400 hover:text-primary hover:bg-primary/5"
-            title="Modo V/F"
-          >
-            <Smartphone className="w-4 h-4" />
-          </Button>
-        )}
-
+      <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:self-center">
+        <Button onClick={() => onStart(quiz, totalQuestions, 'all', attempts)} disabled={!totalQuestions}
+          aria-label={`${actionLabel}: ${title}`} className="min-h-11 flex-1 rounded-xl px-4 sm:flex-none">
+          <ActionIcon className="mr-2 h-4 w-4" aria-hidden="true" />{totalQuestions ? actionLabel : 'Sin preguntas'}
+        </Button>
         {isAdmin && (
-          <>
-            {onMove && (
-              <Button
-                variant="ghost" size="icon"
-                onClick={() => onMove(quiz)}
-                className="h-9 w-9 text-slate-500 hover:text-amber-700 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
-                title="Mover"
-              >
-                <FolderInput className="w-4 h-4" />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="h-11 w-11 rounded-xl" aria-label={`Administrar ${title}`}>
+                <MoreHorizontal className="h-5 w-5" />
               </Button>
-            )}
-            <Button
-              variant="ghost" size="icon"
-              onClick={() => onEdit(quiz)}
-              className="h-9 w-9 text-slate-500 hover:text-slate-800 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
-              title="Editar"
-            >
-              <Pencil className="w-4 h-4" />
-            </Button>
-            <Button
-              variant="ghost" size="icon"
-              onClick={() => onDelete(quiz.id)}
-              className="h-9 w-9 text-slate-500 hover:text-red-600 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
-              title="Eliminar"
-            >
-              <Trash2 className="w-4 h-4" />
-            </Button>
-          </>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {onEdit && <DropdownMenuItem onClick={() => onEdit(quiz)}><Pencil className="mr-2 h-4 w-4" />Editar cuestionario</DropdownMenuItem>}
+              {onMove && <DropdownMenuItem onClick={() => onMove(quiz)}><FolderInput className="mr-2 h-4 w-4" />Mover a otra carpeta</DropdownMenuItem>}
+              {onDelete && <DropdownMenuItem className="text-red-700 focus:text-red-700" onClick={() => onDelete(quiz.id)}><Trash2 className="mr-2 h-4 w-4" />Enviar a la papelera</DropdownMenuItem>}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
-        <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors ml-1" />
       </div>
-    </div>
+    </article>
   );
 }

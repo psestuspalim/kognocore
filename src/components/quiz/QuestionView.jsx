@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
-import { Lightbulb, ChevronRight, ChevronLeft, Bookmark, ZoomIn, X } from 'lucide-react';
+import { Lightbulb, ChevronRight, ChevronLeft, Bookmark, ZoomIn } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { client } from '@/api/client';
 import MathText from './MathText';
 import ImageQuestionView from './ImageQuestionView';
@@ -44,12 +45,13 @@ export default function QuestionView({
   const scrollContainerRef = useRef(null);
   const feedbackContainerRef = useRef(null);
   const feedbackContainerMobileRef = useRef(null);
+  const questionTitleRef = useRef(null);
 
   // Auto-scroll gently to feedback on mobile
   useEffect(() => {
     if (showFeedback && typeof window !== 'undefined' && window.innerWidth < 1024) {
       const timer = setTimeout(() => {
-        feedbackContainerMobileRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        feedbackContainerMobileRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
       }, 100);
       return () => clearTimeout(timer);
     }
@@ -83,6 +85,7 @@ export default function QuestionView({
     setIsImageZoomed(false);
     scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'instant' });
     feedbackContainerRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+    questionTitleRef.current?.focus({ preventScroll: true });
   }, [questionNumber, question]);
 
   // Actualizar sesión en vivo
@@ -146,7 +149,8 @@ export default function QuestionView({
   // Soporte para atajos de teclado (A, B, C, D, 1, 2, 3, 4, Enter, Espacio, Flecha)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isImageZoomed ||
+        e.target.closest('button, a, input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
 
       const key = e.key.toLowerCase();
 
@@ -173,7 +177,7 @@ export default function QuestionView({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showFeedback, isReviewMode, handleSelectAnswer, handleNext, onNext, onPrev]);
+  }, [showFeedback, isReviewMode, handleSelectAnswer, handleNext, onNext, onPrev, isImageZoomed]);
 
   const qType = normalizeQuestionType(question?.tipo || question?.type || '');
   const isOpenEnded = OPEN_ENDED_TYPES.has(qType) || (options.length === 0 && Boolean(question?.respuesta || question?.blancos));
@@ -304,17 +308,17 @@ export default function QuestionView({
             </button>
 
             <div className="min-w-0 flex-1 max-w-sm">
+              {quizTitle && <p className="mb-1 truncate text-center text-sm font-medium text-slate-600" title={quizTitle}>{quizTitle}</p>}
               <div className="flex items-center justify-center gap-3 mb-1.5">
                 <span className="text-base sm:text-lg font-bold text-slate-800 truncate">
                   {questionNumber} de {totalQuestions}
                 </span>
-                <div className="flex items-center gap-1 text-sm sm:text-base">
-                  <span className="text-emerald-600 font-semibold">{correctAnswers}</span>
-                  <span className="text-slate-300">/</span>
-                  <span className="text-rose-500 font-semibold">{wrongAnswers}</span>
+                <div className="hidden items-center gap-2 text-sm sm:flex">
+                  <span className="text-emerald-700 font-semibold">{correctAnswers} aciertos</span>
+                  <span className="text-rose-700 font-semibold">{wrongAnswers} errores</span>
                 </div>
               </div>
-              <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div role="progressbar" aria-label="Preguntas contestadas" aria-valuenow={answeredCount} aria-valuemin={0} aria-valuemax={totalQuestions} className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary rounded-full"
                   style={{ width: `${progressPercent}%` }}
@@ -325,6 +329,8 @@ export default function QuestionView({
             <button
               onClick={handleToggleMark}
               title={isMarked ? 'Marcada para revisión' : 'Marcar para revisión'}
+              aria-label={isMarked ? 'Quitar marca de revisión' : 'Marcar para revisión'}
+              aria-pressed={isMarked}
               className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border transition-colors shrink-0 ${
                 isMarked
                   ? 'border-amber-300 bg-amber-50 text-amber-600'
@@ -353,7 +359,7 @@ export default function QuestionView({
             )}
 
             {/* Question text */}
-            <div className="text-sm sm:text-base font-medium leading-snug text-slate-900">
+            <div ref={questionTitleRef} tabIndex={-1} role="heading" aria-level={1} className="rounded-xl bg-white p-4 text-base font-medium leading-relaxed text-slate-900 outline-none">
               <MathText text={question?.question || question?.text} />
             </div>
 
@@ -378,25 +384,17 @@ export default function QuestionView({
             )}
 
             {/* Image zoom modal */}
-            {isImageZoomed && question?.imageUrl && (
-              <div
-                className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
-                onClick={() => setIsImageZoomed(false)}
-              >
-                <div className="relative max-w-4xl max-h-[90vh] bg-white rounded-2xl p-2 shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
-                  <button
-                    onClick={() => setIsImageZoomed(false)}
-                    className="absolute top-3 right-3 z-10 bg-slate-900/70 hover:bg-slate-900 text-white rounded-full p-1.5 transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
+            {question?.imageUrl && (
+              <Dialog open={isImageZoomed} onOpenChange={setIsImageZoomed}>
+                <DialogContent className="z-[60] max-w-4xl bg-white" aria-describedby={undefined}>
+                  <DialogHeader><DialogTitle>Imagen de la pregunta {questionNumber}</DialogTitle></DialogHeader>
                   <img
                     src={question.imageUrl}
                     alt="Imagen ampliada"
-                    className="max-h-[85vh] w-auto object-contain mx-auto rounded-xl"
+                    className="max-h-[75dvh] w-auto object-contain mx-auto rounded-xl"
                   />
-                </div>
-              </div>
+                </DialogContent>
+              </Dialog>
             )}
 
             {/* Hint */}
@@ -404,7 +402,8 @@ export default function QuestionView({
               <div>
                 <button
                   onClick={() => setShowHint(!showHint)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 hover:text-amber-700 transition-colors"
+                  aria-expanded={showHint}
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-amber-800 hover:text-amber-900 transition-colors"
                 >
                   <Lightbulb className="w-3.5 h-3.5" />
                   <span>{showHint ? 'Ocultar pista' : 'Ver pista'}</span>
@@ -427,7 +426,7 @@ export default function QuestionView({
                   className={getOptionStyle(index)}
                 >
                   {getLetterBadge(index)}
-                  <div className="pt-0.5 min-w-0 flex-1 text-sm sm:text-[15px] font-normal leading-snug text-slate-800">
+                  <div className="pt-0.5 min-w-0 flex-1 text-base font-normal leading-relaxed text-slate-800">
                     <MathText text={option.text} />
                   </div>
                 </button>
@@ -436,7 +435,7 @@ export default function QuestionView({
 
             {/* Mobile Feedback Section: visible directly below options on mobile screens */}
             {showFeedback && (
-              <div ref={feedbackContainerMobileRef} className="block lg:hidden mt-4 pt-3 border-t border-slate-200">
+              <div ref={feedbackContainerMobileRef} aria-live="polite" className="block lg:hidden mt-4 pt-3 border-t border-slate-200">
                 <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs space-y-3 text-sm leading-snug">
                   <h2 className={`font-bold text-base ${selectedOption?.isCorrect ? 'text-emerald-700' : 'text-rose-700'}`}>
                     {selectedOption?.isCorrect ? '¡Respuesta correcta!' : 'Por qué tu respuesta es incorrecta'}

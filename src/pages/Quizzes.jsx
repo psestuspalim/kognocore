@@ -4,7 +4,9 @@ import { selfCorrectAnswer } from '@/lib/answer-correction';
 import { motorAnatomia } from '@/lib/normalizador';
 import { normalizeQuizQuestion } from '@/lib/quiz-normalization';
 import { quizBelongsToSubject } from '@/lib/quiz-membership';
-import { sessionKey, countDescendantQuizzes, shuffleAnswerOptions, summarizeQuizProgress } from '@/lib/quiz-progress';
+import { prepareQuizImport } from '@/lib/quiz-import';
+import { sortCatalogItems, filterQuizCatalog, catalogDescendants, getCatalogPath, parseCatalogDropTarget, reorderCatalogItems } from '@/lib/quiz-catalog';
+import { sessionKey, shuffleAnswerOptions, summarizeQuizProgress } from '@/lib/quiz-progress';
 import { useState, useEffect, useRef } from 'react';
 import { client } from '@/api/client';
 import { getFolderColor } from '@/utils/folderColors';
@@ -13,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/AuthContext';
 import LogoutButton from '@/components/auth/LogoutButton';
 import { getOrCreateStudentAlias, getOrCreateLearnerId } from '@/lib/learner-id';
-import { Plus, ArrowLeft, BookOpen, FolderPlus, Folder, Upload, Video } from 'lucide-react';
+import { Plus, ArrowLeft, BookOpen, FolderPlus, Folder, Upload, Video, Search, X, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { buildContainers } from '../components/utils/contentTree';
@@ -250,6 +252,9 @@ export default function QuizzesPage() {
   const [view, setView] = useState('home');
   const [selectedCourse, setSelectedCourse] = useState(null); // resolved after queries load
   const [selectedSubject, setSelectedSubject] = useState(null); // resolved after queries load
+  const [catalogSearch, setCatalogSearch] = useState('');
+  const [catalogStatus, setCatalogStatus] = useState('all');
+  const [catalogSort, setCatalogSort] = useState('course');
 
   const [selectedQuiz, setSelectedQuiz] = useState(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -287,7 +292,6 @@ export default function QuizzesPage() {
   const [currentFolderId, setCurrentFolderId] = useState(null);
 
   const [showBulkUploader, setShowBulkUploader] = useState(false);
-  const [activeSubjectTab, setActiveSubjectTab] = useState('quizzes');
   const [swipeMode, setSwipeMode] = useState(false);
   const [questionStartTime, setQuestionStartTime] = useState(Date.now());
 
@@ -297,13 +301,8 @@ export default function QuizzesPage() {
   const [showFolderDialog, setShowFolderDialog] = useState(false);
   const [showAIGenerator, setShowAIGenerator] = useState(false);
   const [explorerMode, setExplorerMode] = useState(false);
-  const [movingQuiz, setMovingQuiz] = useState(null);
   const [newItem, setNewItem] = useState({ name: '', description: '', color: '#6366f1' });
-  const [selectedQuizzes, setSelectedQuizzes] = useState([]);
   const [showJoinModal, setShowJoinModal] = useState(false);
-  const [showFeatureAnalytics, setShowFeatureAnalytics] = useState(false);
-  const [showContentManager, setShowContentManager] = useState(false);
-  const [showQuizExporter, setShowQuizExporter] = useState(false);
   const [showGlobalUploaderDialog, setShowGlobalUploaderDialog] = useState(false);
   const [importDestination, setImportDestination] = useState(null);
 
@@ -313,10 +312,16 @@ export default function QuizzesPage() {
   const [viewingResource, setViewingResource] = useState(null);
   const [activeTab, setActiveTab] = useState('quizzes'); // 'quizzes' or 'resources'
 
+  useEffect(() => {
+    setCatalogSearch('');
+    setCatalogStatus('all');
+  }, [selectedCourse?.id, selectedSubject?.id, currentFolderId]);
+
   const queryClient = useQueryClient();
   const startingQuizRef = useRef(false);
   const quizRunRef = useRef(0);
   const pendingQuizExitRef = useRef(null);
+  const openedEditorLinkRef = useRef(null);
 
   // --- Queries (declared before effects) ---
   const { data: courses = [], isPending: coursesLoading, error: coursesError, refetch: reloadCourses } = useQuery({
@@ -639,6 +644,7 @@ export default function QuizzesPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['quizzes'] });
       setShowUploader(false);
+      setEditingQuiz(null);
     },
   });
 
@@ -732,66 +738,26 @@ export default function QuizzesPage() {
     if (!destination) return;
     if (destination.droppableId === source.droppableId && destination.index === source.index) return;
 
-    const destParts = destination.droppableId.split('-');
-    const destType = destParts[0]; // 'course', 'folder', 'root', 'subject'
-    const destId = destParts[1] || null;
-
-    if (type === 'COURSE') {
-      const course = courses.find(c => c.id === draggableId);
-      if (course) {
-        await updateCourseMutation.mutateAsync({ id: course.id, data: { order: destination.index } });
-      }
-    } else if (type === 'FOLDER') {
-      const folder = folders.find(f => f.id === draggableId);
-      if (folder) {
-        const newData = { order: destination.index };
-        if (destType === 'course') {
-          newData.course_id = destId;
-          newData.parent_id = null;
-          newData.subject_id = null;
-        } else if (destType === 'folder') {
-          newData.parent_id = destId;
-          newData.course_id = null;
-          newData.subject_id = null;
-        } else if (destType === 'subject') {
-          newData.subject_id = destId;
-          newData.course_id = null;
-          newData.parent_id = null;
-        } else if (destType === 'root') {
-          newData.course_id = null;
-          newData.parent_id = null;
-          newData.subject_id = null;
+    const target = parseCatalogDropTarget(destination.droppableId);
+    try {
+      if (destination.droppableId === source.droppableId) {
+        const siblings = type === 'COURSE' ? visibleCourses : type === 'FOLDER' ? currentCourseFolders
+          : type === 'SUBJECT' ? currentFolderSubjects : subjectQuizzes;
+        const entity = type === 'COURSE' ? client.entities.Course : type === 'FOLDER' ? client.entities.Folder
+          : type === 'SUBJECT' ? client.entities.Subject : client.entities.Quiz;
+        for (const item of reorderCatalogItems(siblings, draggableId, destination.index)) {
+          await entity.update(item.id, { order: item.order });
         }
-        await updateFolderMutation.mutateAsync({ id: folder.id, data: newData });
+      } else {
+        await moveItemsInBackend([{ id: draggableId, type: type.toLowerCase() }], target.id, target.type, {
+          containers: buildContainers(courses, folders, subjects), quizzes,
+          updateFolder: params => updateFolderMutation.mutateAsync(params),
+          updateSubject: params => updateSubjectMutation.mutateAsync(params),
+          updateQuiz: params => updateQuizMutation.mutateAsync(params)
+        });
       }
-    } else if (type === 'SUBJECT') {
-      const subject = subjects.find(s => s.id === draggableId);
-      if (subject) {
-        const newData = { order: destination.index };
-        if (destType === 'course') {
-          newData.course_id = destId;
-          newData.folder_id = null;
-        } else if (destType === 'folder') {
-          newData.folder_id = destId;
-        } else if (destType === 'root') {
-          newData.course_id = null;
-          newData.folder_id = null;
-        }
-        await updateSubjectMutation.mutateAsync({ id: subject.id, data: newData });
-      }
-    } else if (type === 'QUIZ') {
-      const quiz = quizzes.find(q => q.id === draggableId);
-      if (quiz) {
-        const newData = {};
-        if (destType === 'folder') {
-          newData.folder_id = destId;
-          newData.subject_id = null;
-        } else if (destType === 'subject') {
-          newData.subject_id = destId;
-          newData.folder_id = null;
-        }
-        await updateQuizMutation.mutateAsync({ id: quiz.id, data: newData });
-      }
+    } catch (error) {
+      toast.error(error.message || 'No se pudo reorganizar el contenido.');
     }
 
     queryClient.invalidateQueries({ queryKey: ['courses'] });
@@ -843,54 +809,68 @@ export default function QuizzesPage() {
     return true;
   };
 
-  const visibleCourses = courses.filter(c => c && c.id && canUserAccess(c));
-
-
-  // Filtered data
-  // visibleCourses already defined above for debugging
-  const unassignedSubjects = subjects.filter(s => s && s.id && !s.course_id && canUserAccess(s));
-  const unassignedFolders = folders.filter(f => folderBelongsToContainer(f, 'root') && canUserAccess(f));
-  const currentCourseSubjects = selectedCourse
-    ? subjects.filter(s => s && s.id && sameId(s.course_id, selectedCourse.id) && canUserAccess(s, selectedCourse))
-    : [];
-  const currentCourseFolders = folders.filter(f =>
-    folderBelongsToContainer(f, currentFolderId ? 'folder' : 'course', currentFolderId || selectedCourse?.id) &&
-    canUserAccess(f, selectedCourse)
-  );
-
-  const currentFolderQuizzes = currentFolderId
-    ? quizzes.filter(q => q && q.id && sameId(q.folder_id, currentFolderId) && (isAdmin || !q.is_hidden))
-    : [];
-  const currentFolderSubjects = currentFolderId
-    ? subjects.filter(s => s && s.id && sameId(s.folder_id, currentFolderId) && canUserAccess(s))
-    : currentCourseSubjects.filter(s => s && s.id && !s.folder_id);
-
-  const matchesSubject = quizBelongsToSubject;
-
-  // A quiz filed in a folder is listed inside that folder only. If its folder no
-  // longer exists it falls back to the subject, so it never becomes unreachable.
+  const catalogContainers = buildContainers(courses, folders, subjects);
+  const accessibleContainers = catalogContainers.filter(node =>
+    getCatalogPath(node.id, catalogContainers).every(parent => canUserAccess(parent)));
+  const accessibleIds = new Set(accessibleContainers.map(node => String(node.id)));
   const existingFolderIds = new Set(folders.filter(f => f?.id).map(f => String(f.id)));
+  const existingSubjectIds = new Set(subjects.filter(s => s?.id).map(s => String(s.id)));
+  const quizOwner = quiz => existingFolderIds.has(String(quiz.folder_id)) ? quiz.folder_id
+    : existingSubjectIds.has(String(quiz.subject_id)) ? quiz.subject_id : quiz.course_id;
+  const visibleQuizzes = quizzes.filter(quiz => quiz?.id && canUserAccess(quiz) &&
+    (quizOwner(quiz) == null || accessibleIds.has(String(quizOwner(quiz)))));
+  const visibleCourses = sortCatalogItems(courses.filter(c => c?.id && accessibleIds.has(String(c.id))));
+  const unassignedSubjects = subjects.filter(s => s?.id && !s.course_id && accessibleIds.has(String(s.id)));
+  const currentCourseSubjects = selectedCourse
+    ? sortCatalogItems(subjects.filter(s => s?.id && sameId(s.course_id, selectedCourse.id) && accessibleIds.has(String(s.id))))
+    : [];
+  const currentCourseFolders = sortCatalogItems(folders.filter(f =>
+    folderBelongsToContainer(f, currentFolderId ? 'folder' : 'course', currentFolderId || selectedCourse?.id) &&
+    accessibleIds.has(String(f.id))));
+  const subjectFolders = sortCatalogItems(folders.filter(f =>
+    folderBelongsToContainer(f, 'subject', selectedSubject?.id) && accessibleIds.has(String(f.id))));
+  const currentFolderQuizzes = filterQuizCatalog(visibleQuizzes.filter(q => currentFolderId
+    ? sameId(q.folder_id, currentFolderId)
+    : selectedCourse && sameId(q.course_id, selectedCourse.id) && !existingFolderIds.has(String(q.folder_id)) && !existingSubjectIds.has(String(q.subject_id))), { sort: catalogSort });
+  const currentFolderSubjects = currentFolderId
+    ? sortCatalogItems(subjects.filter(s => s?.id && sameId(s.folder_id, currentFolderId) && accessibleIds.has(String(s.id))))
+    : currentCourseSubjects.filter(s => !s.folder_id);
+
   const isFiledInFolder = (quiz) => quiz.folder_id != null && existingFolderIds.has(String(quiz.folder_id));
   const subjectQuizzes = selectedSubject
-    ? quizzes.filter(q => q && q.id && matchesSubject(q, selectedSubject) && !isFiledInFolder(q) && (isAdmin || !q.is_hidden))
+    ? filterQuizCatalog(visibleQuizzes.filter(q => quizBelongsToSubject(q, selectedSubject) && !isFiledInFolder(q)), { sort: catalogSort })
     : [];
 
-  const currentLevelQuizzes = currentFolderId ? currentFolderQuizzes : subjectQuizzes;
-
   const currentFolder = currentFolderId ? folders.find(f => sameId(f.id, currentFolderId)) : null;
-  const currentSubject = selectedSubject || (currentFolder?.subject_id ? subjects.find(s => sameId(s.id, currentFolder.subject_id)) : null);
-  const currentCourse =
-    selectedCourse ||
-    (currentSubject?.course_id ? courses.find(c => sameId(c.id, currentSubject.course_id)) : null) ||
-    (currentFolder?.course_id ? courses.find(c => sameId(c.id, currentFolder.course_id)) : null);
 
-  const currentLevelResources = selectedSubject
-    ? resources.filter(r => (sameId(r.subject_id, selectedSubject.id) || (r.folder_id && folders.some(f => sameId(f.id, r.folder_id) && sameId(f.subject_id, selectedSubject.id)))) && (isAdmin || !r.is_hidden))
-    : currentFolderId
-      ? resources.filter(r => (sameId(r.folder_id, currentFolderId) || (currentFolder?.subject_id && sameId(r.subject_id, currentFolder.subject_id))) && (isAdmin || !r.is_hidden))
+  const currentLevelResources = currentFolderId
+    ? resources.filter(r => sameId(r.folder_id, currentFolderId) && canUserAccess(r))
+    : selectedSubject
+      ? resources.filter(r => sameId(r.subject_id, selectedSubject.id) && !r.folder_id && canUserAccess(r))
       : selectedCourse
-        ? resources.filter(r => sameId(r.course_id, selectedCourse.id) && !r.subject_id && !r.folder_id && (isAdmin || !r.is_hidden))
+        ? resources.filter(r => sameId(r.course_id, selectedCourse.id) && !r.subject_id && !r.folder_id && canUserAccess(r))
         : [];
+
+  const currentContainerId = currentFolderId || selectedSubject?.id || selectedCourse?.id;
+  const breadcrumbs = getCatalogPath(currentContainerId, catalogContainers);
+  const navigateToContainer = (container) => {
+    const path = getCatalogPath(container.id, catalogContainers);
+    setSelectedCourse(path.find(node => node.type === 'course') || null);
+    setSelectedSubject(path.find(node => node.type === 'subject') || null);
+    setCurrentFolderId(container.type === 'folder' ? container.id : null);
+    setView(container.type === 'subject' ? 'list' : 'subjects');
+    setActiveTab('quizzes');
+  };
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    const quizId = new URLSearchParams(window.location.search).get('editQuiz');
+    if (!quizId || openedEditorLinkRef.current === quizId) return;
+    const quiz = quizzes.find(item => sameId(item.id, quizId));
+    if (!quiz) return;
+    openedEditorLinkRef.current = quizId;
+    setEditingQuiz(quiz);
+  }, [isAdmin, quizzes]);
 
 
   const TopBar = () => (
@@ -901,29 +881,6 @@ export default function QuizzesPage() {
           <button onClick={handleHome} className="font-bold text-lg tracking-tight text-slate-900 hover:text-primary transition-colors shrink-0">
             Kognocore
           </button>
-          {(selectedCourse || selectedSubject || currentFolderId) && (
-            <span className="text-slate-300 shrink-0">/</span>
-          )}
-          {selectedCourse && (
-            <button
-              onClick={() => { setSelectedSubject(null); setCurrentFolderId(null); setView('subjects'); }}
-              className="text-sm text-slate-500 hover:text-slate-800 transition-colors truncate max-w-[120px] sm:max-w-[200px]"
-            >
-              {selectedCourse.name}
-            </button>
-          )}
-          {selectedSubject && !currentFolderId && (
-            <>
-              <span className="text-slate-300 shrink-0">/</span>
-              <span className="text-sm font-medium text-slate-700 truncate max-w-[120px] sm:max-w-[200px]">{selectedSubject.name}</span>
-            </>
-          )}
-          {currentFolderId && (
-            <>
-              <span className="text-slate-300 shrink-0">/</span>
-              <span className="text-sm font-medium text-slate-700 truncate max-w-[120px] sm:max-w-[200px]">{folders.find(f => sameId(f.id, currentFolderId))?.name}</span>
-            </>
-          )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {currentUser?.username && currentUser?.role !== 'admin' && (
@@ -935,6 +892,14 @@ export default function QuizzesPage() {
           <LogoutButton />
         </div>
       </div>
+      {breadcrumbs.length > 0 && <nav aria-label="Ubicación en el curso" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-3 pb-3 text-sm sm:px-6 lg:px-8">
+        <button onClick={handleHome} className="min-h-9 rounded px-1 text-slate-600 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">Mis cursos</button>
+        {breadcrumbs.map((node, index) => <span key={node.id} className="inline-flex min-w-0 items-center gap-2">
+          <span aria-hidden="true" className="text-slate-400">/</span>
+          <button onClick={() => navigateToContainer(node)} aria-current={index === breadcrumbs.length - 1 ? 'page' : undefined}
+            className="min-h-9 rounded px-1 text-left text-slate-700 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary [overflow-wrap:anywhere]">{node.name}</button>
+        </span>)}
+      </nav>}
     </header>
   );
 
@@ -1504,8 +1469,9 @@ export default function QuizzesPage() {
     setSwipeMode(false);
     setCurrentAttemptId(null);
     setCurrentSessionId(null);
-    if (selectedSubject) setView('list');
-    else if (currentFolderId || selectedCourse) setView('subjects');
+    if (currentFolderId) setView('subjects');
+    else if (selectedSubject) setView('list');
+    else if (selectedCourse) setView('subjects');
     else setView('home');
 
     void (async () => {
@@ -1575,7 +1541,7 @@ export default function QuizzesPage() {
     queryClient.invalidateQueries({ queryKey: ['attempts'] });
     setSwipeMode(false);
     setSelectedQuiz(null);
-    setView('list');
+    setView(currentFolderId ? 'subjects' : selectedSubject ? 'list' : selectedCourse ? 'subjects' : 'home');
   };
 
   const handleHome = () => {
@@ -1652,7 +1618,7 @@ export default function QuizzesPage() {
 
   const getSubjectStats = (subjectId) => {
     const subj = subjects.find(s => sameId(s.id, subjectId)) || { id: subjectId };
-    const subjectQuizzes = quizzes.filter(q => sameId(q.subject_id, subjectId) || matchesSubject(q, subj));
+    const subjectQuizzes = visibleQuizzes.filter(q => sameId(q.subject_id, subjectId) || quizBelongsToSubject(q, subj));
     const subjectQuizIds = new Set(subjectQuizzes.map(q => q.id));
 
     const subjectAttempts = attempts.filter(a =>
@@ -1704,11 +1670,22 @@ export default function QuizzesPage() {
     return { totalCorrect, totalWrong, totalAnswered };
   };
 
-  const getRecursiveQuizCount = (id) => countDescendantQuizzes(id,
-    buildContainers(courses, folders, subjects), quizzes.filter(q => isAdmin || !q.is_hidden));
+  const getRecursiveQuizCount = (id) => catalogDescendants(id, accessibleContainers, visibleQuizzes).length;
 
   const quizProgressById = Object.fromEntries(quizzes.map(quiz => [quiz.id,
   summarizeQuizProgress(quiz, attempts, getActiveQuizSession(currentUser, quiz.id))]));
+
+  const scopeQuizzes = currentContainerId
+    ? catalogDescendants(currentContainerId, accessibleContainers, visibleQuizzes)
+    : visibleQuizzes;
+  const catalogFiltering = !!catalogSearch.trim() || catalogStatus !== 'all';
+  const catalogResults = filterQuizCatalog(scopeQuizzes.map(quiz => ({ ...quiz,
+    catalog_path: getCatalogPath(quizOwner(quiz), accessibleContainers).map(node => node.name).join(' / ')
+  })), { search: catalogSearch, status: catalogStatus, sort: catalogSort, progress: quizProgressById });
+  const scopeCompleted = scopeQuizzes.filter(quiz => quizProgressById[quiz.id]?.status === 'completed').length;
+  const getFolderProgress = (id) => ({ completed: catalogDescendants(id, accessibleContainers, visibleQuizzes)
+    .filter(quiz => quizProgressById[quiz.id]?.status === 'completed').length });
+  const catalogVisible = ['home', 'subjects', 'list'].includes(view) && !editingCourse && !editingSubject && !editingFolder && !editingQuiz && !explorerMode && activeTab === 'quizzes';
 
   // Auto-assign alias if missing (students get a persistent random alias)
   if (currentUser && !currentUser.username && currentUser.role !== 'admin') {
@@ -1728,18 +1705,10 @@ export default function QuizzesPage() {
       if (explorerMode) return { label: "catálogo", action: () => setExplorerMode(false) };
       if (showUploader || showBulkUploader || showAIGenerator) return null;
 
-      if (view === 'list' && currentFolderId) {
-        const parentFolder = folders.find(f => sameId(f.id, currentFolderId));
-        if (parentFolder?.parent_id) return { label: folders.find(f => sameId(f.id, parentFolder.parent_id))?.name || 'Atrás', action: () => setCurrentFolderId(parentFolder.parent_id) };
-        return { label: selectedCourse?.name || 'Atrás', action: () => { setCurrentFolderId(null); setView('subjects'); } };
+      if (view === 'list' || view === 'subjects') {
+        const parent = breadcrumbs.at(-2);
+        return parent ? { label: parent.name, action: () => navigateToContainer(parent) } : { label: 'Cursos', action: handleHome };
       }
-      if (view === 'list') return { label: selectedCourse?.name || 'Cursos', action: () => { setSelectedSubject(null); setView('subjects'); } };
-      if (view === 'subjects' && currentFolderId) {
-        const parentFolder = folders.find(f => sameId(f.id, currentFolderId));
-        if (parentFolder?.parent_id) return { label: folders.find(f => sameId(f.id, parentFolder.parent_id))?.name || 'Atrás', action: () => setCurrentFolderId(parentFolder.parent_id) };
-        return { label: selectedCourse?.name || 'Cursos', action: () => { setCurrentFolderId(null); } };
-      }
-      if (view === 'subjects') return { label: 'Cursos', action: handleHome };
       return null;
     };
     const back = getBackAction();
@@ -1760,6 +1729,44 @@ export default function QuizzesPage() {
         <DragDropContext onDragEnd={handleDragEnd}>
           <div className={view === 'quiz' ? "h-dvh overflow-y-auto overscroll-contain" : "min-h-dvh"}>
             <div className={view === 'quiz' ? "" : "max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-8"}>
+              {catalogVisible && <section aria-label="Buscar y filtrar cuestionarios" className="mb-6 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 sm:p-5">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold text-slate-900">Tu próxima práctica</p>
+                  <span className="inline-flex items-center gap-2 text-sm text-slate-600"><CheckCircle2 className="h-4 w-4 text-indigo-700" aria-hidden="true" />{scopeCompleted} de {scopeQuizzes.length} cuestionarios completados</span>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+                  <div>
+                    <Label htmlFor="catalog-search" className="mb-1.5 block text-sm">Buscar en {breadcrumbs.at(-1)?.name || 'mis cursos'}</Label>
+                    <div className="relative"><Search className="pointer-events-none absolute left-3 top-3 h-5 w-5 text-slate-500" aria-hidden="true" />
+                      <Input id="catalog-search" type="search" value={catalogSearch} onChange={event => setCatalogSearch(event.target.value)}
+                        placeholder="Tema, cuestionario o carpeta…" className="h-11 bg-white pl-10 text-base" />
+                    </div>
+                  </div>
+                  <div><Label htmlFor="catalog-status" className="mb-1.5 block text-sm">Mi avance</Label>
+                    <select id="catalog-status" value={catalogStatus} onChange={event => setCatalogStatus(event.target.value)} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-primary">
+                      <option value="all">Todos</option><option value="not-started">Sin iniciar</option><option value="in-progress">En progreso</option><option value="completed">Completados</option>
+                    </select>
+                  </div>
+                  <div><Label htmlFor="catalog-sort" className="mb-1.5 block text-sm">Ordenar</Label>
+                    <select id="catalog-sort" value={catalogSort} onChange={event => setCatalogSort(event.target.value)} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-primary">
+                      <option value="course">Orden del curso</option><option value="title">Nombre</option><option value="newest">Más recientes</option>
+                    </select>
+                  </div>
+                </div>
+              </section>}
+              {catalogVisible && catalogFiltering && <section className="space-y-4" aria-label="Resultados de cuestionarios">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h1 className="text-xl font-bold text-slate-900" aria-live="polite">{catalogResults.length} {catalogResults.length === 1 ? 'cuestionario encontrado' : 'cuestionarios encontrados'}</h1>
+                  <Button variant="outline" className="min-h-11" onClick={() => { setCatalogSearch(''); setCatalogStatus('all'); }}><X className="mr-2 h-4 w-4" />Limpiar filtros</Button>
+                </div>
+                {catalogResults.map(quiz => <div key={quiz.id} className="space-y-2">
+                  <p className="text-sm text-slate-600">{quiz.catalog_path || 'Sin carpeta asignada'}</p>
+                  <QuizListItem quiz={quiz} progress={quizProgressById[quiz.id]} attempts={attempts.filter(attempt => sameId(attempt.quiz_id, quiz.id))} isAdmin={canEdit}
+                    onStart={(item, count, deck, records) => { const owner = accessibleContainers.find(node => sameId(node.id, quizOwner(item))); if (owner) navigateToContainer(owner); handleStartQuiz(item, count, deck, records); }}
+                    onEdit={setEditingQuiz} onDelete={id => deleteQuizMutation.mutate(id)} />
+                </div>)}
+                {catalogResults.length === 0 && <p className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600">No hay cuestionarios que coincidan. Prueba con otro tema o cambia el filtro de avance.</p>}
+              </section>}
               <AnimatePresence mode="wait">
                 {/* Course Editor */}
                 {editingCourse && (
@@ -1803,31 +1810,33 @@ export default function QuizzesPage() {
                     <QuizEditor
                       quiz={editingQuiz}
                       subjects={subjects}
-                      onSave={(data) => updateQuizMutation.mutate({ id: editingQuiz.id, data })}
+                      onSave={(data) => editingQuiz.id
+                        ? updateQuizMutation.mutateAsync({ id: editingQuiz.id, data })
+                        : createQuizMutation.mutateAsync(data)}
                       onCancel={() => setEditingQuiz(null)}
                     />
                   </motion.div>
                 )}
 
                 {/* Home View - Courses + Unassigned Subjects */}
-                {view === 'home' && !editingCourse && !editingSubject && !editingFolder && !editingQuiz && !explorerMode && (
+                {view === 'home' && !catalogFiltering && !editingCourse && !editingSubject && !editingFolder && !editingQuiz && !explorerMode && (
                   <motion.div key="courses" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0 } }}>
 
 
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                       <div>
-                        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Mis Cursos</h1>
-                        <p className="text-sm text-slate-500 mt-0.5">Selecciona un curso para comenzar</p>
+                        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Mis cursos</h1>
+                        <p className="text-base text-slate-600 mt-1">Explora los temas, retoma tu avance y practica a tu ritmo.</p>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <Button
+                        {isAdmin && <Button
                           onClick={() => openQuizImporter()}
                           variant="outline"
                           className="text-xs sm:text-sm h-9 border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100/80"
                         >
                           <Upload className="w-4 h-4 mr-2" />
                           Importar JSON
-                        </Button>
+                        </Button>}
                         {!canEdit && (
                           <Button
                             onClick={() => setShowJoinModal(true)}
@@ -1878,11 +1887,11 @@ export default function QuizzesPage() {
                               <CourseCard
                                 course={course}
                                 quizCount={getRecursiveQuizCount(course.id)}
-                                subjectCount={subjects.filter(s => sameId(s.course_id, course.id)).length}
+                                subjectCount={subjects.filter(s => sameId(s.course_id, course.id) && accessibleIds.has(String(s.id))).length}
                                 isAdmin={canEdit}
                                 onEdit={setEditingCourse}
                                 onDelete={(id) => deleteCourseMutation.mutate(id)}
-                                onClick={() => { setSelectedCourse(course); setView('subjects'); }}
+                                onClick={() => navigateToContainer({ ...course, type: 'course' })}
                               />
                             </DraggableItem>
                           ))}
@@ -1915,7 +1924,7 @@ export default function QuizzesPage() {
                   </div>
                 )} */}
 
-                    {visibleCourses.length === 0 && unassignedSubjects.length === 0 && (
+                    {visibleCourses.length === 0 && (
                       <div className="flex flex-col items-center justify-center py-14 px-4 rounded-xl bg-white border border-slate-200">
                         <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mb-5">
                           <BookOpen className="w-7 h-7 text-slate-400" />
@@ -1969,6 +1978,8 @@ export default function QuizzesPage() {
                       currentContainerId={null}
                       onMoveItems={async (items, targetId, targetType) => {
                         await moveItemsInBackend(items, targetId, targetType, {
+                          containers: catalogContainers,
+                          quizzes,
                           updateFolder: (params) => updateFolderMutation.mutateAsync(params),
                           updateSubject: (params) => updateSubjectMutation.mutateAsync(params),
                           updateQuiz: (params) => updateQuizMutation.mutateAsync(params)
@@ -2030,7 +2041,7 @@ export default function QuizzesPage() {
                 )}
 
                 {/* Subjects View (inside a course or folder) */}
-                {view === 'subjects' && (selectedCourse || currentFolderId) && !editingCourse && !editingSubject && !editingFolder && !editingQuiz && !showBulkUploader && !showAIGenerator && !showUploader && !explorerMode && (
+                {view === 'subjects' && !catalogFiltering && (selectedCourse || currentFolderId) && !editingCourse && !editingSubject && !editingFolder && !editingQuiz && !showBulkUploader && !showAIGenerator && !showUploader && !explorerMode && (
                   <motion.div key="subjects" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0 } }}>
 
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
@@ -2104,14 +2115,14 @@ export default function QuizzesPage() {
                     </div>
 
                     {/* Tabs for Quizzes/Resources - Folder Level */}
-                    {currentFolderId && (
+                    {(currentFolderId || selectedCourse) && (
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                         <div className="flex flex-wrap gap-1 bg-slate-100 rounded-lg p-1 w-fit max-w-full">
                           <button
                             className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'quizzes' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
                             onClick={() => setActiveTab('quizzes')}
                           >
-                            Cuestionarios ({currentFolderQuizzes.length})
+                            Contenido del curso
                           </button>
                           <button
                             className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'resources' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
@@ -2137,7 +2148,7 @@ export default function QuizzesPage() {
                     )}
 
                     {/* Resources Tab - Folder Level */}
-                    {currentFolderId && activeTab === 'resources' ? (
+                    {activeTab === 'resources' ? (
                       <div className="mb-6">
                         {currentLevelResources.length > 0 ? (
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -2166,7 +2177,7 @@ export default function QuizzesPage() {
                             </div>
                             <h3 className="text-base font-bold text-slate-800 mb-1">Sin recursos en esta carpeta</h3>
                             <p className="text-sm text-slate-500 mb-4 max-w-sm mx-auto">
-                              Sube videos, material de estudio, enlaces o documentos para esta carpeta.
+                              {canEdit ? 'Añade videos, documentos o enlaces para complementar el estudio.' : 'Cuando tu docente añada material de estudio, aparecerá aquí.'}
                             </p>
                             {canEdit && (
                               <Button size="sm" onClick={() => { setEditingResource(null); setShowResourceEditor(true); }} className="bg-primary hover:bg-primary/90 cursor-pointer">
@@ -2180,7 +2191,7 @@ export default function QuizzesPage() {
                       /* Quizzes / Folders Tab Content */
                       <>
                         <DroppableArea
-                          droppableId={currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`}
+                          droppableId={(currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`) + '|FOLDER'}
                           type="FOLDER"
                           className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"
                         >
@@ -2189,16 +2200,17 @@ export default function QuizzesPage() {
                               <FolderCard
                                 folder={folder}
                                 itemCount={getRecursiveQuizCount(folder.id)}
+                                progress={getFolderProgress(folder.id)}
                                 isAdmin={canEdit}
                                 onDelete={(id) => deleteFolderMutation.mutate(id)}
                                 onEdit={setEditingFolder}
-                                onClick={() => { setCurrentFolderId(folder.id); setActiveTab('quizzes'); }}
+                                onClick={() => navigateToContainer({ ...folder, type: 'folder' })}
                               />
                             </DraggableItem>
                           ))}
                         </DroppableArea>
                         <DroppableArea
-                          droppableId={currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`}
+                          droppableId={(currentFolderId ? `folder-${currentFolderId}` : `course-${selectedCourse?.id}`) + '|SUBJECT'}
                           type="SUBJECT"
                           className="grid grid-cols-1 md:grid-cols-2 gap-3"
                         >
@@ -2211,7 +2223,7 @@ export default function QuizzesPage() {
                                 isAdmin={canEdit}
                                 onDelete={(id) => deleteSubjectMutation.mutate(id)}
                                 onEdit={setEditingSubject}
-                                onClick={() => { setSelectedSubject(subject); setView('list'); setActiveTab('quizzes'); }}
+                                onClick={() => navigateToContainer({ ...subject, type: 'subject' })}
                                 onReviewWrong={handleReviewWrongBySubject}
                               />
                             </DraggableItem>
@@ -2219,18 +2231,13 @@ export default function QuizzesPage() {
                         </DroppableArea>
 
                         {/* Quizzes dentro de carpeta */}
-                        {currentFolderId && (
+                        {(currentFolderQuizzes.length > 0 || (currentCourseFolders.length === 0 && currentFolderSubjects.length === 0)) && (
                           <div className="mt-6">
                             <div className="space-y-4">
                               <div className="flex items-center justify-between">
                                 <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
                                   <BookOpen className="w-5 h-5 text-indigo-600" /> Cuestionarios ({currentFolderQuizzes.length})
                                 </h2>
-                                {canEdit && (
-                                  <Button onClick={() => openQuizImporter()} size="sm" className="bg-primary hover:bg-primary/90">
-                                    <Upload className="w-4 h-4 mr-2" /> Subir Cuestionario (JSON)
-                                  </Button>
-                                )}
                               </div>
                               {currentFolderQuizzes.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center py-12 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
@@ -2238,7 +2245,7 @@ export default function QuizzesPage() {
                                     <BookOpen className="w-6 h-6 text-slate-400" />
                                   </div>
                                   <h3 className="text-base font-bold text-slate-800 mb-1">Sin cuestionarios</h3>
-                                  <p className="text-sm text-slate-500 mb-4">Sube un archivo JSON para comenzar.</p>
+                                  <p className="text-sm text-slate-600 mb-4">{canEdit ? 'Importa un cuestionario para comenzar.' : 'Tu docente aún no ha publicado cuestionarios en esta sección.'}</p>
                                   {canEdit && (
                                     <Button onClick={() => openQuizImporter()} size="sm" className="bg-primary hover:bg-primary/90">
                                       <Upload className="w-4 h-4 mr-2" /> Importar JSON
@@ -2257,8 +2264,6 @@ export default function QuizzesPage() {
                                       onStart={handleStartQuiz}
                                       onEdit={setEditingQuiz}
                                       onDelete={(id) => deleteQuizMutation.mutate(id)}
-                                      onStartSwipe={handleStartSwipeMode}
-                                      onMove={setMovingQuiz}
                                     />
                                   ))}
                                 </div>
@@ -2269,22 +2274,13 @@ export default function QuizzesPage() {
                       </>
                     )}
 
-                    {!currentFolderId && currentCourseFolders.length === 0 && currentFolderSubjects.length === 0 && (
-                      <div className="flex flex-col items-center justify-center py-16 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-                          <Folder className="w-6 h-6 text-slate-400" />
-                        </div>
-                        <h3 className="text-base font-bold text-slate-800 mb-1">Sin contenido</h3>
-                        <p className="text-sm text-slate-500 text-center max-w-xs">Crea carpetas o materias para organizar el contenido.</p>
-                      </div>
-                    )}
                   </motion.div>
                 )}
 
 
 
                 {/* Quiz List View */}
-                {view === 'list' && selectedSubject && !showUploader && !editingQuiz && !showAIGenerator && !explorerMode && (
+                {view === 'list' && !catalogFiltering && selectedSubject && !showUploader && !editingQuiz && !editingFolder && !editingSubject && !editingCourse && !showAIGenerator && !explorerMode && (
                   <div>
                     <motion.div key="list" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0 } }}>
 
@@ -2294,7 +2290,7 @@ export default function QuizzesPage() {
                           <p className="text-sm text-slate-500 mt-0.5">
                             {activeTab === 'resources'
                               ? `${currentLevelResources.length} ${currentLevelResources.length === 1 ? 'recurso' : 'recursos'}`
-                              : `${subjectQuizzes.length} ${subjectQuizzes.length === 1 ? 'cuestionario' : 'cuestionarios'}`
+                              : `${getRecursiveQuizCount(selectedSubject.id)} cuestionarios en esta materia`
                             }
                           </p>
                         </div>
@@ -2349,7 +2345,7 @@ export default function QuizzesPage() {
                             className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'quizzes' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
                             onClick={() => setActiveTab('quizzes')}
                           >
-                            Cuestionarios ({subjectQuizzes.length})
+                            Cuestionarios ({getRecursiveQuizCount(selectedSubject.id)})
                           </button>
                           <button
                             className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${activeTab === 'resources' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}`}
@@ -2390,7 +2386,7 @@ export default function QuizzesPage() {
                               </div>
                               <h3 className="text-base font-bold text-slate-800 mb-1">Sin recursos en {selectedSubject.name}</h3>
                               <p className="text-sm text-slate-500 mb-4 max-w-sm mx-auto">
-                                Sube videos, material de estudio, enlaces o documentos para los estudiantes de esta materia.
+                                {canEdit ? 'Añade videos, documentos o enlaces para complementar esta materia.' : 'Cuando tu docente añada material de estudio, aparecerá aquí.'}
                               </p>
                               {canEdit && (
                                 <Button size="sm" onClick={() => { setEditingResource(null); setShowResourceEditor(true); }} className="bg-primary hover:bg-primary/90 cursor-pointer">
@@ -2403,44 +2399,32 @@ export default function QuizzesPage() {
                       ) : (
                         <>
                           {/* Carpetas dentro de la materia con droppable */}
-                          {folders.filter(f => folderBelongsToContainer(f, 'subject', selectedSubject.id)).length > 0 && (
+                          {subjectFolders.length > 0 && (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-                              {folders.filter(f => folderBelongsToContainer(f, 'subject', selectedSubject.id)).map((folder) => (
+                              {subjectFolders.map((folder) => (
                                 <DroppableArea key={folder.id} droppableId={`folder-${folder.id}`} type="QUIZ" className="h-full">
                                   <FolderCard
                                     folder={folder}
                                     itemCount={getRecursiveQuizCount(folder.id)}
+                                    progress={getFolderProgress(folder.id)}
                                     isAdmin={isAdmin}
                                     onDelete={(id) => deleteFolderMutation.mutate(id)}
                                     onEdit={setEditingFolder}
-                                    onClick={() => { setCurrentFolderId(folder.id); setView('subjects'); setActiveTab('quizzes'); }}
+                                    onClick={() => navigateToContainer({ ...folder, type: 'folder' })}
                                   />
                                 </DroppableArea>
                               ))}
                             </div>
                           )}
 
-                          {selectedQuizzes.length > 0 && isAdmin && (
-                            <div className="mb-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg flex flex-wrap items-center justify-between gap-3">
-                              <span className="text-sm font-medium text-indigo-900">
-                                {selectedQuizzes.length} cuestionario{selectedQuizzes.length > 1 ? 's' : ''} seleccionado{selectedQuizzes.length > 1 ? 's' : ''}
-                              </span>
-                              <div className="flex gap-2">
-                                <Button size="sm" variant="outline" onClick={() => setSelectedQuizzes([])}>
-                                  Cancelar
-                                </Button>
-                              </div>
-                            </div>
-                          )}
-
-                          {subjectQuizzes.length === 0 ? (
+                          {subjectQuizzes.length === 0 && subjectFolders.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-16 px-4 rounded-2xl bg-white/60 border border-slate-200/50">
                               <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
                                 <BookOpen className="w-6 h-6 text-slate-400" />
                               </div>
                               <h3 className="text-base font-bold text-slate-800 mb-1">Sin cuestionarios</h3>
                               <p className="text-sm text-slate-500 mb-5 text-center max-w-xs">
-                                Sube un archivo JSON o crea uno manualmente.
+                                {isAdmin ? 'Importa un archivo JSON o crea un cuestionario.' : 'Tu docente aún no ha publicado cuestionarios en esta materia.'}
                               </p>
                               {isAdmin && (
                                 <div className="flex flex-wrap gap-2 justify-center">
@@ -2465,16 +2449,6 @@ export default function QuizzesPage() {
                                     onStart={handleStartQuiz}
                                     onEdit={setEditingQuiz}
                                     onDelete={(id) => deleteQuizMutation.mutate(id)}
-                                    onStartSwipe={handleStartSwipeMode}
-                                    onMove={setMovingQuiz}
-                                    isSelected={selectedQuizzes.includes(quiz.id)}
-                                    onSelect={(id) => {
-                                      if (selectedQuizzes.includes(id)) {
-                                        setSelectedQuizzes(selectedQuizzes.filter(qId => qId !== id));
-                                      } else {
-                                        setSelectedQuizzes([...selectedQuizzes, id]);
-                                      }
-                                    }}
                                   />
                                 </DraggableItem>
                               ))}
@@ -2542,7 +2516,7 @@ export default function QuizzesPage() {
                       isPartial={score + wrongAnswers.length < selectedQuiz.questions.length}
                       onRetry={handleRetry}
                       onRetryWrong={handleRetryWrongQuestions}
-                      onHome={() => { setSelectedQuiz(null); setView('list'); }}
+                      onHome={() => { setSelectedQuiz(null); setView(currentFolderId ? 'subjects' : selectedSubject ? 'list' : selectedCourse ? 'subjects' : 'home'); }}
                     />
                     <details className="mx-auto mb-8 max-w-lg rounded-xl border bg-white p-4 [overflow-wrap:anywhere]">
                       <summary className="cursor-pointer font-medium">Reportar errores en las preguntas</summary>
@@ -2622,7 +2596,7 @@ export default function QuizzesPage() {
                 Importar / Cargar Cuestionario desde JSON
               </DialogTitle>
             </DialogHeader>
-            <p className="text-sm text-slate-600">Destino: {importDestination?.name || 'Directorio general'}</p>
+            <p className="text-sm text-slate-600">Destino: {importDestination?.name || 'Directorio general'}. Se guardará como borrador para revisar antes de publicarlo.</p>
             <Tabs defaultValue="import" className="mt-2">
               <TabsList>
                 <TabsTrigger value="import">Importar</TabsTrigger>
@@ -2636,13 +2610,11 @@ export default function QuizzesPage() {
                   onUploadSuccess={async (data) => {
                     if (!isAdmin || !importDestination) return;
                     const { name, ...destination } = importDestination;
-                    const payload = destination.folder_id || destination.subject_id || destination.course_id
-                      ? { ...data, ...destination }
-                      : buildQuizPayload(data);
+                    const payload = prepareQuizImport(data, destination, true);
                     await client.entities.Quiz.create(payload);
                     setShowGlobalUploaderDialog(false);
                     queryClient.invalidateQueries({ queryKey: ['quizzes'] });
-                    toast.success('Cuestionario importado en ' + name);
+                    toast.success('Borrador importado en ' + name);
                   }}
                   jsonOnly={true}
                 />

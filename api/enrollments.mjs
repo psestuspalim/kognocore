@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { requireAdmin, requireDataActor, forwardToAdminEdge } from './_auth.mjs'
+import { readPagination, paginationMetadata } from './_pagination.mjs'
 
 function getSupabaseAdmin() {
   const url = process.env.SUPABASE_URL
@@ -23,6 +24,8 @@ export async function GET(req) {
     }
 
     const url = new URL(req.url)
+    const pagination = readPagination(url.searchParams)
+    if (!pagination) return Response.json({ error: 'Paginación inválida.' }, { status: 400 })
     const learnerId = url.searchParams.get('learner_id')
     const userEmail = url.searchParams.get('user_email')
     const courseId = url.searchParams.get('course_id')
@@ -35,6 +38,8 @@ export async function GET(req) {
       .from('enrollments')
       .select('id, payload, created_date, updated_date')
       .order('created_date', { ascending: false })
+      .order('id', { ascending: false })
+      .range(pagination.offset, pagination.offset + pagination.batch)
 
     if (learnerId) query = query.eq('payload->>learner_id', learnerId)
     if (authorization.actor.kind === 'admin' && userEmail) query = query.eq('payload->>user_email', userEmail)
@@ -49,14 +54,14 @@ export async function GET(req) {
       return new Response(JSON.stringify({ error: 'No se pudo listar inscripciones' }), { status: 500 })
     }
 
-    const enrollments = (data || []).map((row) => ({
+    const enrollments = (data || []).slice(0, pagination.batch).map((row) => ({
       id: row.id,
       created_date: row.created_date || row.payload?.created_date,
       updated_date: row.updated_date || row.payload?.updated_date,
       ...(row.payload || {})
     }))
 
-    return new Response(JSON.stringify({ enrollments }), { status: 200 })
+    return new Response(JSON.stringify({ enrollments, ...paginationMetadata((data || []).length, pagination) }), { status: 200 })
   } catch (_err) {
     return new Response(JSON.stringify({ error: 'Bad request' }), { status: 400 })
   }
