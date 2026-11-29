@@ -2478,6 +2478,7 @@ export default function QuizzesPage() {
                       onCorrectAnswer={inputs => handleCorrectAnswer(currentQuestionIndex, inputs)}
                       onNext={handleNextQuestion}
                       savedAnswer={answerLog[currentQuestionIndex]}
+                      answerLog={answerLog}
                       onBack={handleExitQuiz}
                       previousAttempts={attempts.filter(a => a.quiz_id === selectedQuiz.id)}
                       quizId={selectedQuiz.id}
