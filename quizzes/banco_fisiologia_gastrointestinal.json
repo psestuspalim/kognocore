@@ -1,0 +1,3843 @@
+{
+  "id": "quiz_fisio_gastrointestinal",
+  "title": "Banco de Fisiología Gastrointestinal",
+  "description": "Guyton y Hall, Tratado de Fisiología Médica (14.ª ed.) — 73 reactivos únicos resueltos (opción múltiple, ordenamiento, relación y respuesta corta)",
+  "subject_id": "subj_fisiologia",
+  "folder_id": "folder_fisiologia",
+  "course_id": "course_enarm2026",
+  "is_hidden": false,
+  "metadata": {
+    "titulo": "Banco de Fisiología Gastrointestinal",
+    "fuente_principal": "Guyton y Hall, Tratado de Fisiología Médica (14.ª ed.)",
+    "version": "1.0",
+    "total_reactivos": 73,
+    "tipos_soportados": [
+      "opcion_multiple",
+      "ordenamiento",
+      "relacion",
+      "abierta"
+    ]
+  },
+  "questions": [
+    {
+      "id": "FISIO-GAS-001",
+      "questionId": "FISIO-GAS-001",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Los impulsos motores procedentes del centro de la deglución que se dirigen hacia la faringe y a la porción superior del esófago viajan por varios nervios, uno de los cuales es:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 798",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Los impulsos motores del centro de la deglución viajan hacia la faringe y el esófago superior a través de los pares craneales V, IX, X (vago) y XII, además de algunos nervios cervicales superiores.",
+      "justificacion": "Los impulsos motores del centro de la deglución viajan hacia la faringe y el esófago superior a través de los pares craneales V, IX, X (vago) y XII, además de algunos nervios cervicales superiores.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Nervio vago",
+          "isCorrect": true,
+          "rationale": "Los impulsos motores del centro de la deglución viajan hacia la faringe y el esófago superior a través de los pares craneales V, IX, X (vago) y XII, además de algunos nervios cervicales superiores.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "De Hering",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Facial",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Cuerda del tímpano",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Ciliar",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-002",
+      "questionId": "FISIO-GAS-002",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Qué cantidad de elementos hidrosolubles y no grasos transportados por el flujo sanguíneo gastrointestinal almacenan los hepatocitos después de una ingesta?",
+      "tema": "Circulación esplácnica y absorción",
+      "referencia": "Guyton 14.ª ed., p. 794",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Tras pasar por los sinusoides hepáticos, los hepatocitos absorben y almacenan temporalmente entre la mitad y dos terceras partes de los nutrientes hidrosolubles absorbidos en el intestino.",
+      "justificacion": "Tras pasar por los sinusoides hepáticos, los hepatocitos absorben y almacenan temporalmente entre la mitad y dos terceras partes de los nutrientes hidrosolubles absorbidos en el intestino.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Entre la mitad y dos terceras partes",
+          "isCorrect": true,
+          "rationale": "Tras pasar por los sinusoides hepáticos, los hepatocitos absorben y almacenan temporalmente entre la mitad y dos terceras partes de los nutrientes hidrosolubles absorbidos en el intestino.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "El total de estos elementos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Los hepatocitos no absorben estos elementos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Una tercera parte",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Menos del 1%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-003",
+      "questionId": "FISIO-GAS-003",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La activación de una de las siguientes estructuras encefálicas desencadena la realización de movimientos masticatorios:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 797",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Además de las áreas reticulares de los centros del gusto en el tronco encefálico, la estimulación del hipotálamo, la amígdala (complejo nuclear amigdalino) y la corteza cercana a áreas gustativas/olfatorias desencadena la masticación.",
+      "justificacion": "Además de las áreas reticulares de los centros del gusto en el tronco encefálico, la estimulación del hipotálamo, la amígdala (complejo nuclear amigdalino) y la corteza cercana a áreas gustativas/olfatorias desencadena la masticación.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "El bulbo raquídeo",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "La formación reticular de la protuberancia anular",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "El área de Broca",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "El complejo nuclear amigdalino",
+          "isCorrect": true,
+          "rationale": "Además de las áreas reticulares de los centros del gusto en el tronco encefálico, la estimulación del hipotálamo, la amígdala (complejo nuclear amigdalino) y la corteza cercana a áreas gustativas/olfatorias desencadena la masticación.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "El primer par craneal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-004",
+      "questionId": "FISIO-GAS-004",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Los potenciales en espiga son verdaderos potenciales de acción y se generan de forma automática cuando el potencial de reposo de la membrana del músculo liso gastrointestinal alcanza un valor de:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 788",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El potencial de reposo normal oscila entre -50 y -60 mV; los potenciales en espiga se disparan automáticamente cuando la membrana se despolariza por encima de -40 mV.",
+      "justificacion": "El potencial de reposo normal oscila entre -50 y -60 mV; los potenciales en espiga se disparan automáticamente cuando la membrana se despolariza por encima de -40 mV.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "-90 mV",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "-10 mV",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "-60 mV",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "-50 mV",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "-40 mV",
+          "isCorrect": true,
+          "rationale": "El potencial de reposo normal oscila entre -50 y -60 mV; los potenciales en espiga se disparan automáticamente cuando la membrana se despolariza por encima de -40 mV.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 4
+    },
+    {
+      "id": "FISIO-GAS-005",
+      "questionId": "FISIO-GAS-005",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Los reflejos inhibitorios enterogástricos se desencadenan con:",
+      "tema": "Regulación nerviosa y reflejos",
+      "referencia": "Guyton 14.ª ed., p. 801",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El duodeno inhibe el vaciamiento gástrico mediante reflejos enterogástricos activados por distensión duodenal, irritación mucosa, acidez, osmolalidad elevada y productos de degradación de proteínas y grasas.",
+      "justificacion": "El duodeno inhibe el vaciamiento gástrico mediante reflejos enterogástricos activados por distensión duodenal, irritación mucosa, acidez, osmolalidad elevada y productos de degradación de proteínas y grasas.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Factor intrínseco",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Productos de degradación de las proteínas",
+          "isCorrect": true,
+          "rationale": "El duodeno inhibe el vaciamiento gástrico mediante reflejos enterogástricos activados por distensión duodenal, irritación mucosa, acidez, osmolalidad elevada y productos de degradación de proteínas y grasas.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Hidratos de carbono",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Motilina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Amilasa salival",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-006",
+      "questionId": "FISIO-GAS-006",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "De su efecto sobre el contenido gástrico durante la digestión, usted deberá inferir que las sales biliares tienen actividad:",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las sales biliares ejercen una acción detergente que disminuye la tensión superficial de los glóbulos de grasa, facilitando su emulsión para la acción de la lipasa pancreática.",
+      "justificacion": "Las sales biliares ejercen una acción detergente que disminuye la tensión superficial de los glóbulos de grasa, facilitando su emulsión para la acción de la lipasa pancreática.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Detergente",
+          "isCorrect": true,
+          "rationale": "Las sales biliares ejercen una acción detergente que disminuye la tensión superficial de los glóbulos de grasa, facilitando su emulsión para la acción de la lipasa pancreática.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Amortiguadora del pH",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Desalinizadora",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Termoestabilizadora",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Bactericida",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-007",
+      "questionId": "FISIO-GAS-007",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Estas células secretan una sustancia que estimula a las células parietales:",
+      "tema": "Secreción gástrica",
+      "referencia": "Guyton 14.ª ed., p. 813",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las células similares a las enterocromafines (ECL) secretan histamina, un potente estimulador paracrino de la secreción de ácido clorhídrico por las células parietales.",
+      "justificacion": "Las células similares a las enterocromafines (ECL) secretan histamina, un potente estimulador paracrino de la secreción de ácido clorhídrico por las células parietales.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Células pépticas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Células mucosas del cuello",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Células oxínticas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Células ECL",
+          "isCorrect": true,
+          "rationale": "Las células similares a las enterocromafines (ECL) secretan histamina, un potente estimulador paracrino de la secreción de ácido clorhídrico por las células parietales.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Células parietales",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-008",
+      "questionId": "FISIO-GAS-008",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Este factor es secretado como respuesta refleja a la distensión de la pared gástrica y estimula la actividad de la bomba pilórica:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 801",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La distensión de la pared gástrica y ciertos alimentos estimulan a las células G antrales a liberar gastrina, la cual potencia la actividad de la bomba pilórica facilitando el vaciamiento gástrico.",
+      "justificacion": "La distensión de la pared gástrica y ciertos alimentos estimulan a las células G antrales a liberar gastrina, la cual potencia la actividad de la bomba pilórica facilitando el vaciamiento gástrico.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Bombesina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Serotonina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Gastrina",
+          "isCorrect": true,
+          "rationale": "La distensión de la pared gástrica y ciertos alimentos estimulan a las células G antrales a liberar gastrina, la cual potencia la actividad de la bomba pilórica facilitando el vaciamiento gástrico.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Motilina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Péptido Intestinal Vasoactivo",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-009",
+      "questionId": "FISIO-GAS-009",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Proviene de las células de la mucosa duodenal y se libera como respuesta al jugo gástrico ácido:",
+      "tema": "Regulación hormonal",
+      "referencia": "Guyton 14.ª ed., p. 792",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las células S de la mucosa duodenal secretan secretina cuando el quimo ácido llega al duodeno, estimulando la secreción pancreática y biliar rica en bicarbonato.",
+      "justificacion": "Las células S de la mucosa duodenal secretan secretina cuando el quimo ácido llega al duodeno, estimulando la secreción pancreática y biliar rica en bicarbonato.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Amilasa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Motilina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Gastrina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Secretina",
+          "isCorrect": true,
+          "rationale": "Las células S de la mucosa duodenal secretan secretina cuando el quimo ácido llega al duodeno, estimulando la secreción pancreática y biliar rica en bicarbonato.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Péptido inhibidor gástrico",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-010",
+      "questionId": "FISIO-GAS-010",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La vesícula biliar tiene una función reguladora de la concentración de los componentes biliares. Uno de esos componentes cuya concentración en la bilis contenida en la vesícula es menor que en la bilis hepática es:",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La mucosa vesicular absorbe activamente Na+, seguido pasivamente de agua, Cl- y HCO3-, reduciendo el contenido de agua y concentrando sales biliares, colesterol, lecitina y bilirrubina.",
+      "justificacion": "La mucosa vesicular absorbe activamente Na+, seguido pasivamente de agua, Cl- y HCO3-, reduciendo el contenido de agua y concentrando sales biliares, colesterol, lecitina y bilirrubina.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Colesterol",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Bilirrubina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Taurocolato",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Agua",
+          "isCorrect": true,
+          "rationale": "La mucosa vesicular absorbe activamente Na+, seguido pasivamente de agua, Cl- y HCO3-, reduciendo el contenido de agua y concentrando sales biliares, colesterol, lecitina y bilirrubina.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Lecitina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-011",
+      "questionId": "FISIO-GAS-011",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "El plexo ___ está formado en su mayor parte por cadenas lineales de numerosas neuronas interconectadas que se extienden a lo largo de todo el tubo digestivo:",
+      "tema": "Sistema nervioso entérico",
+      "referencia": "Guyton 14.ª ed., p. 789",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El plexo mientérico (de Auerbach), situado entre las capas musculares longitudinal y circular, forma cadenas lineales de neuronas interconectadas a lo largo de toda la pared gastrointestinal.",
+      "justificacion": "El plexo mientérico (de Auerbach), situado entre las capas musculares longitudinal y circular, forma cadenas lineales de neuronas interconectadas a lo largo de toda la pared gastrointestinal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "De Meissner",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Mientérico",
+          "isCorrect": true,
+          "rationale": "El plexo mientérico (de Auerbach), situado entre las capas musculares longitudinal y circular, forma cadenas lineales de neuronas interconectadas a lo largo de toda la pared gastrointestinal.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Submucoso",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Solar",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Prevertebral",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-012",
+      "questionId": "FISIO-GAS-012",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Casi todas las contracciones de la pared gastrointestinal son rítmicas y están determinadas por:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 787",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El ritmo de las contracciones gastrointestinales está determinado por la frecuencia de las ondas lentas (ritmo eléctrico basal) del músculo liso.",
+      "justificacion": "El ritmo de las contracciones gastrointestinales está determinado por la frecuencia de las ondas lentas (ritmo eléctrico basal) del músculo liso.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Potenciales en espiga",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "La distensión",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Las ondas lentas",
+          "isCorrect": true,
+          "rationale": "El ritmo de las contracciones gastrointestinales está determinado por la frecuencia de las ondas lentas (ritmo eléctrico basal) del músculo liso.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Contracciones tónicas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "La excitabilidad muscular",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-013",
+      "questionId": "FISIO-GAS-013",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Como parte del proceso de producción y secreción de las sales biliares, cada día se extraen del plasma ___ de colesterol que pasa a la bilis:",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 820",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "En el metabolismo de las sales biliares, el hígado secreta diariamente alrededor de 1 a 2 g de colesterol hacia la bilis.",
+      "justificacion": "En el metabolismo de las sales biliares, el hígado secreta diariamente alrededor de 1 a 2 g de colesterol hacia la bilis.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "200 mg",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "1 a 2 g",
+          "isCorrect": true,
+          "rationale": "En el metabolismo de las sales biliares, el hígado secreta diariamente alrededor de 1 a 2 g de colesterol hacia la bilis.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "4 a 6 g",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "10 a 20 g",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "180 g",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-014",
+      "questionId": "FISIO-GAS-014",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Su producción insuficiente involucrará un alto riesgo de pancreatitis:",
+      "tema": "Secreción pancreática",
+      "referencia": "Guyton 14.ª ed., p. 815",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El inhibidor de la tripsina impide la activación prematura del tripsinógeno dentro de las células acinares y conductos pancreáticos, evitando la autodigestión del páncreas (pancreatitis aguda).",
+      "justificacion": "El inhibidor de la tripsina impide la activación prematura del tripsinógeno dentro de las células acinares y conductos pancreáticos, evitando la autodigestión del páncreas (pancreatitis aguda).",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Bicarbonato",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Secretina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Colecistocinina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Inhibidor de tripsina",
+          "isCorrect": true,
+          "rationale": "El inhibidor de la tripsina impide la activación prematura del tripsinógeno dentro de las células acinares y conductos pancreáticos, evitando la autodigestión del páncreas (pancreatitis aguda).",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Amilasa pancreática",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-015",
+      "questionId": "FISIO-GAS-015",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La masticación de los alimentos reduce la probabilidad de:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 797",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Triturar los alimentos en partículas finas evita excoriaciones o abrasiones de la mucosa gastrointestinal y facilita el paso desde el estómago al intestino delgado.",
+      "justificacion": "Triturar los alimentos en partículas finas evita excoriaciones o abrasiones de la mucosa gastrointestinal y facilita el paso desde el estómago al intestino delgado.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Digestión indeseada",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Salivación de desperdicio",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Propulsión precoz de los alimentos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Infección por alimentos contaminados",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Abrasión de la pared del tubo digestivo",
+          "isCorrect": true,
+          "rationale": "Triturar los alimentos en partículas finas evita excoriaciones o abrasiones de la mucosa gastrointestinal y facilita el paso desde el estómago al intestino delgado.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 4
+    },
+    {
+      "id": "FISIO-GAS-016",
+      "questionId": "FISIO-GAS-016",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "El plexo de Auerbach rige la función ___ del tubo gastrointestinal:",
+      "tema": "Sistema nervioso entérico",
+      "referencia": "Guyton 14.ª ed., p. 789",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El plexo mientérico (de Auerbach) controla fundamentalmente la actividad motora (motilidad) a lo largo de todo el tubo digestivo, mientras que el submucoso (de Meissner) regula secreción y flujo sanguíneo local.",
+      "justificacion": "El plexo mientérico (de Auerbach) controla fundamentalmente la actividad motora (motilidad) a lo largo de todo el tubo digestivo, mientras que el submucoso (de Meissner) regula secreción y flujo sanguíneo local.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Regulatoria del flujo sanguíneo local",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "De movimiento",
+          "isCorrect": true,
+          "rationale": "El plexo mientérico (de Auerbach) controla fundamentalmente la actividad motora (motilidad) a lo largo de todo el tubo digestivo, mientras que el submucoso (de Meissner) regula secreción y flujo sanguíneo local.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Modulante del estado de activación de los canales de sodio y potasio",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Secretora",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "De la inervación simpática",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-017",
+      "questionId": "FISIO-GAS-017",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Cantidad de quimo que suele atravesar la válvula ileocecal diariamente:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 831",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Cada día atraviesan la válvula ileocecal hacia el ciego alrededor de 1500 a 2000 ml de quimo.",
+      "justificacion": "Cada día atraviesan la válvula ileocecal hacia el ciego alrededor de 1500 a 2000 ml de quimo.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "1000 a 1200 ml",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "2200 a 3000 ml",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "800 a 1200 ml",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "3000 a más ml",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "1500 a 2000 ml",
+          "isCorrect": true,
+          "rationale": "Cada día atraviesan la válvula ileocecal hacia el ciego alrededor de 1500 a 2000 ml de quimo.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 4
+    },
+    {
+      "id": "FISIO-GAS-018",
+      "questionId": "FISIO-GAS-018",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La denervación vagal no interfiere de manera significativa el paso del bolo alimenticio al estómago debido a:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 799",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Incluso tras la sección vagal, el plexo mientérico (de Auerbach) de los dos tercios inferiores del esófago mantiene suficiente excitabilidad para generar ondas peristálticas secundarias eficaces.",
+      "justificacion": "Incluso tras la sección vagal, el plexo mientérico (de Auerbach) de los dos tercios inferiores del esófago mantiene suficiente excitabilidad para generar ondas peristálticas secundarias eficaces.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Movimientos peristálticos primarios del esófago",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Actividad del plexo de Auerbach",
+          "isCorrect": true,
+          "rationale": "Incluso tras la sección vagal, el plexo mientérico (de Auerbach) de los dos tercios inferiores del esófago mantiene suficiente excitabilidad para generar ondas peristálticas secundarias eficaces.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Intervención del sistema nervioso de Meissner",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Fase faríngea de la deglución",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Efecto de la gravedad",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-019",
+      "questionId": "FISIO-GAS-019",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Desencadenante más potente de una acometida peristáltica:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 803",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La irritación intensa de la mucosa intestinal (como diarrea infecciosa o irritantes químicos/picantes intensos) desencadena contracciones rápidas y potentes llamadas acometidas peristálticas.",
+      "justificacion": "La irritación intensa de la mucosa intestinal (como diarrea infecciosa o irritantes químicos/picantes intensos) desencadena contracciones rápidas y potentes llamadas acometidas peristálticas.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Comida muy salada",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Comer ensalada",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Una salsa diabla",
+          "isCorrect": true,
+          "rationale": "La irritación intensa de la mucosa intestinal (como diarrea infecciosa o irritantes químicos/picantes intensos) desencadena contracciones rápidas y potentes llamadas acometidas peristálticas.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Una ingesta rápida",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Una comida muy grasosa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-020",
+      "questionId": "FISIO-GAS-020",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Desencadenante más probable de las ondas lentas del tubo gastrointestinal:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 788",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las células intersticiales de Cajal actúan como marcapasos eléctricos del músculo liso gastrointestinal, generando las ondas lentas mediante cambios cíclicos de potencial de membrana.",
+      "justificacion": "Las células intersticiales de Cajal actúan como marcapasos eléctricos del músculo liso gastrointestinal, generando las ondas lentas mediante cambios cíclicos de potencial de membrana.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Desconocido",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Células/neuronas intersticiales de Cajal",
+          "isCorrect": true,
+          "rationale": "Las células intersticiales de Cajal actúan como marcapasos eléctricos del músculo liso gastrointestinal, generando las ondas lentas mediante cambios cíclicos de potencial de membrana.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Músculo liso de pared intestinal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Plexo de Auerbach",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Células horizontales de Cajal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-021",
+      "questionId": "FISIO-GAS-021",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "El movimiento direccional de las ondas peristálticas hacia el ano parece deberse:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 793",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La propagación direccional aboral (hacia el ano) depende de una polarización intrínseca del propio plexo mientérico en sentido anal.",
+      "justificacion": "La propagación direccional aboral (hacia el ano) depende de una polarización intrínseca del propio plexo mientérico en sentido anal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "A la actividad muscularis mucosae",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "A la inactivación retrógrada al punto estimulado",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "A la inervación simpática",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "A una polarización intrínseca del plexo mientérico",
+          "isCorrect": true,
+          "rationale": "La propagación direccional aboral (hacia el ano) depende de una polarización intrínseca del propio plexo mientérico en sentido anal.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Al reflejo de Meissner",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-022",
+      "questionId": "FISIO-GAS-022",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Los impulsos motores procedentes del centro de la deglución se dirigen a la faringe y a la porción superior del esófago por varios pares craneales:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 798",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Los pares craneales implicados en la respuesta motora de la deglución son V, IX, X y XII; entre las opciones dadas, únicamente el XII es completamente correcto.",
+      "justificacion": "Los pares craneales implicados en la respuesta motora de la deglución son V, IX, X y XII; entre las opciones dadas, únicamente el XII es completamente correcto.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "XII",
+          "isCorrect": true,
+          "rationale": "Los pares craneales implicados en la respuesta motora de la deglución son V, IX, X y XII; entre las opciones dadas, únicamente el XII es completamente correcto.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "I, II, VIII",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "VI, VII, VIII",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "III y IV",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "V, VI",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-023",
+      "questionId": "FISIO-GAS-023",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Una de las características esenciales de la acción de la pepsina es su capacidad de digerir:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 825",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La pepsina es crucial porque digiere el colágeno de las carnes, una proteína poco atacada por otras enzimas digestivas, permitiendo que estas accedan a las proteínas celulares.",
+      "justificacion": "La pepsina es crucial porque digiere el colágeno de las carnes, una proteína poco atacada por otras enzimas digestivas, permitiendo que estas accedan a las proteínas celulares.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Colágeno",
+          "isCorrect": true,
+          "rationale": "La pepsina es crucial porque digiere el colágeno de las carnes, una proteína poco atacada por otras enzimas digestivas, permitiendo que estas accedan a las proteínas celulares.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Radical amino",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Enlaces peptídicos lisina-lisina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Celulosa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Enlaces aminoglucósidos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-024",
+      "questionId": "FISIO-GAS-024",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Este es uno de varios autacoides producidos por las glándulas gastrointestinales cuyo potente efecto vasodilatador sobre la mucosa permite la secreción intestinal:",
+      "tema": "Circulación esplácnica y secreción",
+      "referencia": "Guyton 14.ª ed., p. 794",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Algunas glándulas gastrointestinales liberan cininas (calidina y bradicinina), autacoides con potente acción vasodilatadora que aumentan el flujo sanguíneo mucoso durante la secreción.",
+      "justificacion": "Algunas glándulas gastrointestinales liberan cininas (calidina y bradicinina), autacoides con potente acción vasodilatadora que aumentan el flujo sanguíneo mucoso durante la secreción.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Secretina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Serotonina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Gastrina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Motilina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Calidina",
+          "isCorrect": true,
+          "rationale": "Algunas glándulas gastrointestinales liberan cininas (calidina y bradicinina), autacoides con potente acción vasodilatadora que aumentan el flujo sanguíneo mucoso durante la secreción.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 4
+    },
+    {
+      "id": "FISIO-GAS-025",
+      "questionId": "FISIO-GAS-025",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La administración de medicamentos antihistamínicos puede desencadenar xerostomía (baja producción de saliva). Por la ausencia de tiocianato, en un paciente con esta condición se podrá observar:",
+      "tema": "Secreción salival",
+      "referencia": "Guyton 14.ª ed., p. 810",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Los iones tiocianato y las enzimas proteolíticas (como la lisozima) de la saliva destruyen bacterias bucales; su deficiencia eleva marcadamente el riesgo de caries dentales.",
+      "justificacion": "Los iones tiocianato y las enzimas proteolíticas (como la lisozima) de la saliva destruyen bacterias bucales; su deficiencia eleva marcadamente el riesgo de caries dentales.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Caries dentales",
+          "isCorrect": true,
+          "rationale": "Los iones tiocianato y las enzimas proteolíticas (como la lisozima) de la saliva destruyen bacterias bucales; su deficiencia eleva marcadamente el riesgo de caries dentales.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Gingivitis",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Queratinización de mucosa oral",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Hiperglucemia",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Úlceras por resequedad",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-026",
+      "questionId": "FISIO-GAS-026",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "A diferencia de la producida por asma, la constricción bronquial producida por humo de tabaco inhalado se produce por:",
+      "tema": "Fisiología respiratoria (fuera de bloque GI)",
+      "referencia": "Guyton 14.ª ed., p. 1080",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El humo de tabaco y otros gases irritantes provocan constricción refleja de las vías aéreas por irritación directa de los receptores del epitelio bronquial.",
+      "justificacion": "El humo de tabaco y otros gases irritantes provocan constricción refleja de las vías aéreas por irritación directa de los receptores del epitelio bronquial.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Irritación local del epitelio bronquial",
+          "isCorrect": true,
+          "rationale": "El humo de tabaco y otros gases irritantes provocan constricción refleja de las vías aéreas por irritación directa de los receptores del epitelio bronquial.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Histamina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Atropina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Dopamina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Sustancia de reacción lenta de la anafilaxia",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-027",
+      "questionId": "FISIO-GAS-027",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Característica de la pared estomacal responsable de la existencia de la denominada barrera gástrica:",
+      "tema": "Secreción gástrica",
+      "referencia": "Guyton 14.ª ed., p. 812",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La barrera gástrica está formada por el moco alcalino viscoso y las uniones estrechas entre las células epiteliales adyacentes que impiden la retrodifusión de iones H+.",
+      "justificacion": "La barrera gástrica está formada por el moco alcalino viscoso y las uniones estrechas entre las células epiteliales adyacentes que impiden la retrodifusión de iones H+.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Uniones epiteliales estrechas",
+          "isCorrect": true,
+          "rationale": "La barrera gástrica está formada por el moco alcalino viscoso y las uniones estrechas entre las células epiteliales adyacentes que impiden la retrodifusión de iones H+.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Pliegues epiteliales gástricos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Epitelio cilíndrico pseudoestratificado",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Ambiente ácido",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Producción de pepsina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-028",
+      "questionId": "FISIO-GAS-028",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Volumen crítico de contenido intestinal que llega a la válvula ileocecal por encima del cual aparece diarrea:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 832",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La capacidad máxima de absorción del intestino grueso es de 5 a 8 litros de líquido y electrólitos diarios; cualquier exceso por encima de este volumen provoca diarrea.",
+      "justificacion": "La capacidad máxima de absorción del intestino grueso es de 5 a 8 litros de líquido y electrólitos diarios; cualquier exceso por encima de este volumen provoca diarrea.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "8 litros",
+          "isCorrect": true,
+          "rationale": "La capacidad máxima de absorción del intestino grueso es de 5 a 8 litros de líquido y electrólitos diarios; cualquier exceso por encima de este volumen provoca diarrea.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "180 litros",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "1 litro",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "2 litros",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "30 litros",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-029",
+      "questionId": "FISIO-GAS-029",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Si una persona padece enteropatía por gluten o sufrió colecistectomía, presentará esteatorrea tras comida grasosa. Si la condición deriva de colecistectomía, en las grasas fecales predominarán:",
+      "tema": "Fisiopatología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 836",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Cuando hay déficit de bilis o enzimas pancreáticas falla la digestión de lípidos (predominan grasas neutras no digeridas); en la enteropatía por gluten (esprúe) falla la absorción (predominan ácidos grasos).",
+      "justificacion": "Cuando hay déficit de bilis o enzimas pancreáticas falla la digestión de lípidos (predominan grasas neutras no digeridas); en la enteropatía por gluten (esprúe) falla la absorción (predominan ácidos grasos).",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Grasas neutras no digeridas",
+          "isCorrect": true,
+          "rationale": "Cuando hay déficit de bilis o enzimas pancreáticas falla la digestión de lípidos (predominan grasas neutras no digeridas); en la enteropatía por gluten (esprúe) falla la absorción (predominan ácidos grasos).",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Sales de ácidos grasos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Apolipoproteínas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Colesterol",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Lipoproteínas de alta densidad",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-030",
+      "questionId": "FISIO-GAS-030",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Como resultado de la absorción del colon, aproximadamente ___ % del agua que llega a la válvula ileocecal se pierde por vía fecal:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 831",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "De los ~1500 ml de quimo que llegan al colon cada día, se absorbe la gran mayoría y solo unos 100 ml (aproximadamente 6% o menos) se eliminan en las heces.",
+      "justificacion": "De los ~1500 ml de quimo que llegan al colon cada día, se absorbe la gran mayoría y solo unos 100 ml (aproximadamente 6% o menos) se eliminan en las heces.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Menos del 6%",
+          "isCorrect": true,
+          "rationale": "De los ~1500 ml de quimo que llegan al colon cada día, se absorbe la gran mayoría y solo unos 100 ml (aproximadamente 6% o menos) se eliminan en las heces.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Más del 90%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Más del 33%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Alrededor del 50%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "El 66%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-031",
+      "questionId": "FISIO-GAS-031",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La función de la llamada relajación receptiva parece ser:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 793",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La relajación del segmento intestinal distal al anillo de contracción peristáltica permite que el contenido avance sin resistencia en dirección anal.",
+      "justificacion": "La relajación del segmento intestinal distal al anillo de contracción peristáltica permite que el contenido avance sin resistencia en dirección anal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Generación de ondas peristálticas retrógradas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Estimulación mecánica de la secreción de moco intestinal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Propulsión del contenido intestinal",
+          "isCorrect": true,
+          "rationale": "La relajación del segmento intestinal distal al anillo de contracción peristáltica permite que el contenido avance sin resistencia en dirección anal.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Mezcla del contenido intestinal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Estasis que favorece la absorción",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-032",
+      "questionId": "FISIO-GAS-032",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Los iones de calcio se absorben hacia la sangre de manera activa sobre todo en:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 830",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El calcio se absorbe activamente principalmente en el duodeno, proceso regulado con precisión por la hormona paratiroidea (PTH) y la vitamina D.",
+      "justificacion": "El calcio se absorbe activamente principalmente en el duodeno, proceso regulado con precisión por la hormona paratiroidea (PTH) y la vitamina D.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Yeyuno",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Estómago",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Íleon",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Duodeno",
+          "isCorrect": true,
+          "rationale": "El calcio se absorbe activamente principalmente en el duodeno, proceso regulado con precisión por la hormona paratiroidea (PTH) y la vitamina D.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Porción inicial de colon",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-033",
+      "questionId": "FISIO-GAS-033",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La activación eléctrica de la musculatura del tubo digestivo se propaga en forma multidireccional y depende:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 787",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Al funcionar como un sincitio, la distancia que recorre una señal eléctrica en la pared muscular depende directamente del grado de excitabilidad del músculo liso.",
+      "justificacion": "Al funcionar como un sincitio, la distancia que recorre una señal eléctrica en la pared muscular depende directamente del grado de excitabilidad del músculo liso.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "De la excitabilidad muscular",
+          "isCorrect": true,
+          "rationale": "Al funcionar como un sincitio, la distancia que recorre una señal eléctrica en la pared muscular depende directamente del grado de excitabilidad del músculo liso.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Plexo nervioso de Meissner",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Células intersticiales de Cajal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Variaciones entre 5-15 mV y su frecuencia",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Separación entre marcapasos eléctrico",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-034",
+      "questionId": "FISIO-GAS-034",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La fase cefálica aporta alrededor del ___ de la secreción gástrica asociada a la ingesta alimenticia:",
+      "tema": "Secreción gástrica",
+      "referencia": "Guyton 14.ª ed., p. 813",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La secreción gástrica se distribuye aproximadamente en 30% durante la fase cefálica, 60% en la fase gástrica y 10% en la fase intestinal.",
+      "justificacion": "La secreción gástrica se distribuye aproximadamente en 30% durante la fase cefálica, 60% en la fase gástrica y 10% en la fase intestinal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "30%",
+          "isCorrect": true,
+          "rationale": "La secreción gástrica se distribuye aproximadamente en 30% durante la fase cefálica, 60% en la fase gástrica y 10% en la fase intestinal.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "50%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "60%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "10%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "90%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-035",
+      "questionId": "FISIO-GAS-035",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La atrofia gástrica y la anemia perniciosa se relacionan con la incapacidad de la mucosa de producir:",
+      "tema": "Secreción gástrica",
+      "referencia": "Guyton 14.ª ed., p. 834",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El factor intrínseco es indispensable para la absorción de vitamina B12 en el íleon distal; su ausencia en la atrofia gástrica conduce a anemia perniciosa.",
+      "justificacion": "El factor intrínseco es indispensable para la absorción de vitamina B12 en el íleon distal; su ausencia en la atrofia gástrica conduce a anemia perniciosa.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Factor intrínseco",
+          "isCorrect": true,
+          "rationale": "El factor intrínseco es indispensable para la absorción de vitamina B12 en el íleon distal; su ausencia en la atrofia gástrica conduce a anemia perniciosa.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Vitamina B12",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Gastrina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Bicarbonato",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Vitamina K",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-036",
+      "questionId": "FISIO-GAS-036",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La rapidez del vaciamiento gástrico es reducida por uno de los siguientes factores:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 802",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El quimo hipertónico (o hipotónico extremo) en el duodeno activa reflejos enterogástricos que frenan el vaciamiento gástrico para evitar cambios bruscos de electrólitos.",
+      "justificacion": "El quimo hipertónico (o hipotónico extremo) en el duodeno activa reflejos enterogástricos que frenan el vaciamiento gástrico para evitar cambios bruscos de electrólitos.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Rapidez de llegada de secreción pancreática al duodeno",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Frecuencia de los movimientos peristálticos duodenales",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Volumen de secreción salival",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Concentración osmolar del quimo",
+          "isCorrect": true,
+          "rationale": "El quimo hipertónico (o hipotónico extremo) en el duodeno activa reflejos enterogástricos que frenan el vaciamiento gástrico para evitar cambios bruscos de electrólitos.",
+          "errorType": ""
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Concentración plasmática de insulina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "id": "FISIO-GAS-037",
+      "questionId": "FISIO-GAS-037",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "En ausencia de sales biliares en el tubo digestivo, la absorción intestinal de los lípidos ingeridos sufre una alteración consistente en ___, con el consiguiente déficit metabólico de estos nutrientes:",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Sin sales biliares no se forman micelas eficaces y se pierde hasta el 40% de los lípidos ingeridos en las heces.",
+      "justificacion": "Sin sales biliares no se forman micelas eficaces y se pierde hasta el 40% de los lípidos ingeridos en las heces.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Reducción de alrededor de 10%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Incremento aproximado de 33%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Pérdida de hasta 40%",
+          "isCorrect": true,
+          "rationale": "Sin sales biliares no se forman micelas eficaces y se pierde hasta el 40% de los lípidos ingeridos en las heces.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Aumento de un 66%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Pérdida de más del 90%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-038",
+      "questionId": "FISIO-GAS-038",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "El músculo liso gastrointestinal funciona como un sincitio. Por lo tanto, las señales eléctricas que inician las contracciones musculares pueden viajar con rapidez de una fibra a otra dentro de cada haz, pero con mayor velocidad en sentido:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 787",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las uniones en hendidura entre las fibras de músculo liso permiten una conducción eléctrica mucho más rápida en sentido longitudinal que en sentido lateral.",
+      "justificacion": "Las uniones en hendidura entre las fibras de músculo liso permiten una conducción eléctrica mucho más rápida en sentido longitudinal que en sentido lateral.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Circular",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Radial",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Longitudinal",
+          "isCorrect": true,
+          "rationale": "Las uniones en hendidura entre las fibras de músculo liso permiten una conducción eléctrica mucho más rápida en sentido longitudinal que en sentido lateral.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Transversal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Lateral",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-039",
+      "questionId": "FISIO-GAS-039",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Cuál de las siguientes condiciones debería disminuir el estado general de contractilidad del músculo de la pared intestinal/abdominal?",
+      "tema": "Regulación nerviosa y reflejos",
+      "referencia": "Guyton 14.ª ed., p. 791",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El estrés y la ansiedad activan el sistema nervioso simpático (noradrenalina), que inhibe la motilidad y el tono general del músculo liso gastrointestinal (nota: la hipotensión sistémica también puede activar descarga simpática).",
+      "justificacion": "El estrés y la ansiedad activan el sistema nervioso simpático (noradrenalina), que inhibe la motilidad y el tono general del músculo liso gastrointestinal (nota: la hipotensión sistémica también puede activar descarga simpática).",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Relajación por fatiga",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Gastroenteritis por cólera",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Estado de ansiedad",
+          "isCorrect": true,
+          "rationale": "El estrés y la ansiedad activan el sistema nervioso simpático (noradrenalina), que inhibe la motilidad y el tono general del músculo liso gastrointestinal (nota: la hipotensión sistémica también puede activar descarga simpática).",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Disminución en la presión arterial sistémica",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Ingesta abundante de alimentos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-040",
+      "questionId": "FISIO-GAS-040",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La llamada 'relajación receptiva' es un componente:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 793",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La combinación del reflejo peristáltico y el movimiento aboral con relajación receptiva distal constituye la denominada 'ley del intestino'.",
+      "justificacion": "La combinación del reflejo peristáltico y el movimiento aboral con relajación receptiva distal constituye la denominada 'ley del intestino'.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "De la ley del intestino u ondas peristálticas",
+          "isCorrect": true,
+          "rationale": "La combinación del reflejo peristáltico y el movimiento aboral con relajación receptiva distal constituye la denominada 'ley del intestino'.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Del reflejo de vaciamiento gástrico",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "De los reflejos dolorosos que causan una inhibición general gastrointestinal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "De las ondas peristálticas retrógradas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "De los movimientos de mezcla",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-041",
+      "questionId": "FISIO-GAS-041",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "El colon recupera por absorción aproximadamente ___ % del agua que llega a la válvula ileocecal:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 831",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El intestino grueso absorbe alrededor del 94% del agua y electrólitos que ingresan por la válvula ileocecal, dejando solo ~6% en las heces.",
+      "justificacion": "El intestino grueso absorbe alrededor del 94% del agua y electrólitos que ingresan por la válvula ileocecal, dejando solo ~6% en las heces.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "5",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "50",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "10",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "66",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "94",
+          "isCorrect": true,
+          "rationale": "El intestino grueso absorbe alrededor del 94% del agua y electrólitos que ingresan por la válvula ileocecal, dejando solo ~6% en las heces.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 4
+    },
+    {
+      "id": "FISIO-GAS-042",
+      "questionId": "FISIO-GAS-042",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La estimulación simpática inhibe las glándulas de Brunner, efecto que predispone a:",
+      "tema": "Fisiopatología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 834",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las glándulas de Brunner secretan moco alcalino protector en el duodeno proximal; su inhibición simpática deja la mucosa vulnerable al ácido gástrico, predisponiendo a úlceras pépticas duodenales.",
+      "justificacion": "Las glándulas de Brunner secretan moco alcalino protector en el duodeno proximal; su inhibición simpática deja la mucosa vulnerable al ácido gástrico, predisponiendo a úlceras pépticas duodenales.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Úlceras duodenales",
+          "isCorrect": true,
+          "rationale": "Las glándulas de Brunner secretan moco alcalino protector en el duodeno proximal; su inhibición simpática deja la mucosa vulnerable al ácido gástrico, predisponiendo a úlceras pépticas duodenales.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Acalasia",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Hipovitaminosis K",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Estados de colon irritable",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Anemia perniciosa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-043",
+      "questionId": "FISIO-GAS-043",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La anemia perniciosa asociada a gastritis crónica está relacionada con la pérdida de:",
+      "tema": "Secreción gástrica",
+      "referencia": "Guyton 14.ª ed., p. 812",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las células parietales secretan el factor intrínseco necesario para absorber vitamina B12; su destrucción en la gastritis crónica atrófica causa anemia perniciosa.",
+      "justificacion": "Las células parietales secretan el factor intrínseco necesario para absorber vitamina B12; su destrucción en la gastritis crónica atrófica causa anemia perniciosa.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Glándulas oxínticas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Células mucosas superficiales",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Células parietales",
+          "isCorrect": true,
+          "rationale": "Las células parietales secretan el factor intrínseco necesario para absorber vitamina B12; su destrucción en la gastritis crónica atrófica causa anemia perniciosa.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Epitelio de absorción",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Glándulas de Brunner",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-044",
+      "questionId": "FISIO-GAS-044",
+      "type": "secuencia",
+      "tipo": "secuencia",
+      "prompt": "Ordene la secuencia del reflejo emético por movimiento (cinetosis):",
+      "question": "Ordene la secuencia del reflejo emético por movimiento (cinetosis):",
+      "tema": "Reflejo del vómito",
+      "referencia": "Guyton 14.ª ed., p. 838",
+      "difficulty": "moderado",
+      "bloomLevel": "Aplicar",
+      "hint": "",
+      "feedback": "El estímulo vestibular viaja del laberinto a los núcleos vestibulares, luego al cerebelo y de ahí a la zona gatillo quimiorreceptora ubicada en el área postrema para activar el centro del vómito.",
+      "justificacion": "El estímulo vestibular viaja del laberinto a los núcleos vestibulares, luego al cerebelo y de ahí a la zona gatillo quimiorreceptora ubicada en el área postrema para activar el centro del vómito.",
+      "respuesta": {
+        "pasos": [
+          {
+            "canonico": "Laberinto del oído interno",
+            "acepta": [
+              "Laberinto del oído interno"
+            ]
+          },
+          {
+            "canonico": "Núcleos vestibulares del tallo cerebral",
+            "acepta": [
+              "Núcleos vestibulares del tallo cerebral"
+            ]
+          },
+          {
+            "canonico": "Cerebelo",
+            "acepta": [
+              "Cerebelo"
+            ]
+          },
+          {
+            "canonico": "Zona gatillo",
+            "acepta": [
+              "Zona gatillo"
+            ]
+          },
+          {
+            "canonico": "Área postrema",
+            "acepta": [
+              "Área postrema"
+            ]
+          }
+        ],
+        "elementos": [
+          {
+            "canonico": "Laberinto del oído interno",
+            "acepta": [
+              "Laberinto del oído interno"
+            ]
+          },
+          {
+            "canonico": "Núcleos vestibulares del tallo cerebral",
+            "acepta": [
+              "Núcleos vestibulares del tallo cerebral"
+            ]
+          },
+          {
+            "canonico": "Cerebelo",
+            "acepta": [
+              "Cerebelo"
+            ]
+          },
+          {
+            "canonico": "Zona gatillo",
+            "acepta": [
+              "Zona gatillo"
+            ]
+          },
+          {
+            "canonico": "Área postrema",
+            "acepta": [
+              "Área postrema"
+            ]
+          }
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-045",
+      "questionId": "FISIO-GAS-045",
+      "type": "relacion",
+      "tipo": "relacion",
+      "prompt": "Relacione cada hormona gastrointestinal con sus acciones fisiológicas:",
+      "question": "Relacione cada hormona gastrointestinal con sus acciones fisiológicas:",
+      "tema": "Regulación hormonal",
+      "referencia": "Guyton 14.ª ed., p. 792",
+      "difficulty": "moderado",
+      "bloomLevel": "Analizar",
+      "hint": "",
+      "feedback": "Basado en la Tabla 63-1 de Guyton: la gastrina promueve secreción ácida; la CCK contrae la vesícula y frena el vaciamiento gástrico; la secretina neutraliza el ácido vía bicarbonato pancreático/biliar; y el GIP actúa como incretina estimulando insulina.",
+      "justificacion": "Basado en la Tabla 63-1 de Guyton: la gastrina promueve secreción ácida; la CCK contrae la vesícula y frena el vaciamiento gástrico; la secretina neutraliza el ácido vía bicarbonato pancreático/biliar; y el GIP actúa como incretina estimulando insulina.",
+      "respuesta": {
+        "pares": [
+          {
+            "clave": "Estimula la contracción vesicular",
+            "canonico": "Colecistocinina",
+            "acepta": [
+              "Colecistocinina",
+              "CCK"
+            ]
+          },
+          {
+            "clave": "Inhibe el vaciamiento gástrico",
+            "canonico": "Colecistocinina",
+            "acepta": [
+              "Colecistocinina",
+              "CCK"
+            ]
+          },
+          {
+            "clave": "Inhibe la secreción de ácido gástrico",
+            "canonico": "Colecistocinina",
+            "acepta": [
+              "Colecistocinina",
+              "CCK"
+            ]
+          },
+          {
+            "clave": "Estimula la liberación de bicarbonato pancreático",
+            "canonico": "Secretina",
+            "acepta": [
+              "Secretina"
+            ]
+          },
+          {
+            "clave": "Estimula la secreción de bicarbonato biliar",
+            "canonico": "Secretina",
+            "acepta": [
+              "Secretina"
+            ]
+          },
+          {
+            "clave": "Estimula la secreción de pepsina",
+            "canonico": "Secretina",
+            "acepta": [
+              "Secretina"
+            ]
+          },
+          {
+            "clave": "Inhibe la secreción de ácido clorhídrico",
+            "canonico": "Secretina",
+            "acepta": [
+              "Secretina"
+            ]
+          },
+          {
+            "clave": "Estimula la liberación de insulina",
+            "canonico": "Péptido inhibidor gástrico",
+            "acepta": [
+              "Péptido inhibidor gástrico",
+              "GIP"
+            ]
+          },
+          {
+            "clave": "Retarda el vaciamiento gástrico",
+            "canonico": "Péptido inhibidor gástrico",
+            "acepta": [
+              "Péptido inhibidor gástrico",
+              "GIP"
+            ]
+          },
+          {
+            "clave": "Estimula la secreción de ácido clorhídrico (gástrico)",
+            "canonico": "Gastrina",
+            "acepta": [
+              "Gastrina"
+            ]
+          }
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-046",
+      "questionId": "FISIO-GAS-046",
+      "type": "relacion",
+      "tipo": "relacion",
+      "prompt": "Identifique la función de cada elemento asociado al reflejo del vómito:",
+      "question": "Identifique la función de cada elemento asociado al reflejo del vómito:",
+      "tema": "Reflejo del vómito",
+      "referencia": "Guyton 14.ª ed., p. 837",
+      "difficulty": "moderado",
+      "bloomLevel": "Analizar",
+      "hint": "",
+      "feedback": "El reflejo del vómito integra mecanismos propulsivos de presión abdominal con reflejos protectores de la vía aérea coordinados desde el bulbo raquídeo.",
+      "justificacion": "El reflejo del vómito integra mecanismos propulsivos de presión abdominal con reflejos protectores de la vía aérea coordinados desde el bulbo raquídeo.",
+      "respuesta": {
+        "pares": [
+          {
+            "clave": "Antiperistaltismo",
+            "canonico": "Preludio del vómito que desplaza el contenido del intestino delgado hacia el duodeno y estómago",
+            "acepta": [
+              "Preludio del vómito que desplaza el contenido del intestino delgado hacia el duodeno y estómago"
+            ]
+          },
+          {
+            "clave": "Contracción del diafragma y pared abdominal",
+            "canonico": "Eleva bruscamente la presión intraabdominal e intragástrica para expulsar el contenido",
+            "acepta": [
+              "Eleva bruscamente la presión intraabdominal e intragástrica para expulsar el contenido"
+            ]
+          },
+          {
+            "clave": "Cierre de la glotis",
+            "canonico": "Impide el paso del vómito hacia la tráquea y los pulmones",
+            "acepta": [
+              "Impide el paso del vómito hacia la tráquea y los pulmones"
+            ]
+          },
+          {
+            "clave": "Elevación del hioides",
+            "canonico": "Mantiene abierto el esfínter esofágico superior",
+            "acepta": [
+              "Mantiene abierto el esfínter esofágico superior"
+            ]
+          },
+          {
+            "clave": "Centro emético",
+            "canonico": "Ubicado en el bulbo raquídeo; coordina los impulsos motores del acto del vómito",
+            "acepta": [
+              "Ubicado en el bulbo raquídeo; coordina los impulsos motores del acto del vómito"
+            ]
+          }
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-047",
+      "questionId": "FISIO-GAS-047",
+      "type": "relacion",
+      "tipo": "relacion",
+      "prompt": "Relacione cada una de las secreciones con el tipo celular que ha sido descrito como su principal productor:",
+      "question": "Relacione cada una de las secreciones con el tipo celular que ha sido descrito como su principal productor:",
+      "tema": "Secreción gástrica",
+      "referencia": "Guyton 14.ª ed., pp. 811–815",
+      "difficulty": "moderado",
+      "bloomLevel": "Analizar",
+      "hint": "",
+      "feedback": "Cada secreción digestiva depende de una estirpe celular especializada: las células parietales secretan HCl y factor intrínseco; las pépticas, pepsinógeno; las ECL, histamina; las G, gastrina; la mucosa superficial, moco; y los conductillos pancreáticos, bicarbonato.",
+      "justificacion": "Cada secreción digestiva depende de una estirpe celular especializada: las células parietales secretan HCl y factor intrínseco; las pépticas, pepsinógeno; las ECL, histamina; las G, gastrina; la mucosa superficial, moco; y los conductillos pancreáticos, bicarbonato.",
+      "respuesta": {
+        "pares": [
+          {
+            "clave": "Ácido clorhídrico",
+            "canonico": "Células parietales",
+            "acepta": [
+              "Células parietales",
+              "Células oxínticas"
+            ]
+          },
+          {
+            "clave": "Histamina",
+            "canonico": "Células similares a las enterocromafines",
+            "acepta": [
+              "Células similares a las enterocromafines",
+              "Células ECL"
+            ]
+          },
+          {
+            "clave": "Factor intrínseco",
+            "canonico": "Células parietales",
+            "acepta": [
+              "Células parietales",
+              "Células oxínticas"
+            ]
+          },
+          {
+            "clave": "Pepsinógeno",
+            "canonico": "Células pépticas",
+            "acepta": [
+              "Células pépticas",
+              "Células principales"
+            ]
+          },
+          {
+            "clave": "Moco",
+            "canonico": "Células de la mucosa superficial",
+            "acepta": [
+              "Células de la mucosa superficial",
+              "Células mucosas"
+            ]
+          },
+          {
+            "clave": "Bicarbonato",
+            "canonico": "Células epiteliales de los conductillos",
+            "acepta": [
+              "Células epiteliales de los conductillos",
+              "Células ductales"
+            ]
+          },
+          {
+            "clave": "Gastrina",
+            "canonico": "Células G",
+            "acepta": [
+              "Células G"
+            ]
+          }
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-048",
+      "questionId": "FISIO-GAS-048",
+      "type": "secuencia",
+      "tipo": "secuencia",
+      "prompt": "Enumere en orden los eventos ocurridos durante el acto del vómito:",
+      "question": "Enumere en orden los eventos ocurridos durante el acto del vómito:",
+      "tema": "Reflejo del vómito",
+      "referencia": "Guyton 14.ª ed., p. 837",
+      "difficulty": "moderado",
+      "bloomLevel": "Aplicar",
+      "hint": "",
+      "feedback": "Primero se aseguran y protegen las vías respiratorias (inspiración, apertura del EES, cierre glótico y oclusión de coanas), luego aumenta la presión intragástrica y finalmente se relaja el EEI permitiendo la expulsión.",
+      "justificacion": "Primero se aseguran y protegen las vías respiratorias (inspiración, apertura del EES, cierre glótico y oclusión de coanas), luego aumenta la presión intragástrica y finalmente se relaja el EEI permitiendo la expulsión.",
+      "respuesta": {
+        "pasos": [
+          {
+            "canonico": "Inspiración profunda",
+            "acepta": [
+              "Inspiración profunda"
+            ]
+          },
+          {
+            "canonico": "Ascenso del hioides",
+            "acepta": [
+              "Ascenso del hioides"
+            ]
+          },
+          {
+            "canonico": "Cierre de la glotis",
+            "acepta": [
+              "Cierre de la glotis"
+            ]
+          },
+          {
+            "canonico": "Elevación del paladar blando",
+            "acepta": [
+              "Elevación del paladar blando"
+            ]
+          },
+          {
+            "canonico": "Contracción del diafragma (descendente)",
+            "acepta": [
+              "Contracción del diafragma (descendente)"
+            ]
+          },
+          {
+            "canonico": "Contracción simultánea de los músculos de la pared abdominal",
+            "acepta": [
+              "Contracción simultánea de los músculos de la pared abdominal"
+            ]
+          },
+          {
+            "canonico": "Esfínter esofágico inferior se relaja por completo",
+            "acepta": [
+              "Esfínter esofágico inferior se relaja por completo"
+            ]
+          }
+        ],
+        "elementos": [
+          {
+            "canonico": "Inspiración profunda",
+            "acepta": [
+              "Inspiración profunda"
+            ]
+          },
+          {
+            "canonico": "Ascenso del hioides",
+            "acepta": [
+              "Ascenso del hioides"
+            ]
+          },
+          {
+            "canonico": "Cierre de la glotis",
+            "acepta": [
+              "Cierre de la glotis"
+            ]
+          },
+          {
+            "canonico": "Elevación del paladar blando",
+            "acepta": [
+              "Elevación del paladar blando"
+            ]
+          },
+          {
+            "canonico": "Contracción del diafragma (descendente)",
+            "acepta": [
+              "Contracción del diafragma (descendente)"
+            ]
+          },
+          {
+            "canonico": "Contracción simultánea de los músculos de la pared abdominal",
+            "acepta": [
+              "Contracción simultánea de los músculos de la pared abdominal"
+            ]
+          },
+          {
+            "canonico": "Esfínter esofágico inferior se relaja por completo",
+            "acepta": [
+              "Esfínter esofágico inferior se relaja por completo"
+            ]
+          }
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-049",
+      "questionId": "FISIO-GAS-049",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Ion que se intercambia por H+ causado por disociación mediada por la anhidrasa carbónica en las vellosidades intestinales:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 828",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La absorción de sodio en el intestino delgado acopla frecuentemente el contratransporte de Na+ hacia el interior del enterocito a cambio de iones H+ hacia la luz intestinal.",
+      "justificacion": "La absorción de sodio en el intestino delgado acopla frecuentemente el contratransporte de Na+ hacia el interior del enterocito a cambio de iones H+ hacia la luz intestinal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Na",
+          "isCorrect": true,
+          "rationale": "La absorción de sodio en el intestino delgado acopla frecuentemente el contratransporte de Na+ hacia el interior del enterocito a cambio de iones H+ hacia la luz intestinal.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Agua",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "CO2",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Bicarbonato",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "4",
+          "label": "E",
+          "text": "Cl",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-050",
+      "questionId": "FISIO-GAS-050",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Induce la secreción de insulina e inhibe la motilidad gástrica:",
+      "tema": "Regulación hormonal",
+      "referencia": "Guyton 14.ª ed., p. 792",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El péptido inhibidor gástrico (o péptido insulinotrópico dependiente de glucosa, GIP) estimula la liberación de insulina en respuesta a glucosa/lípidos y retrasa ligeramente el vaciamiento gástrico.",
+      "justificacion": "El péptido inhibidor gástrico (o péptido insulinotrópico dependiente de glucosa, GIP) estimula la liberación de insulina en respuesta a glucosa/lípidos y retrasa ligeramente el vaciamiento gástrico.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "GIP",
+          "isCorrect": true,
+          "rationale": "El péptido inhibidor gástrico (o péptido insulinotrópico dependiente de glucosa, GIP) estimula la liberación de insulina en respuesta a glucosa/lípidos y retrasa ligeramente el vaciamiento gástrico.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Secretina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Gastrina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "VIP",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-051",
+      "questionId": "FISIO-GAS-051",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Cuántos gramos de sodio se liberan diariamente en el intestino con las secreciones intestinales?",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 827",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las secreciones gastrointestinales vierten entre 20 y 30 g de sodio al día hacia la luz intestinal, que se suman a los 5-8 g ingeridos y deben reabsorberse casi en su totalidad.",
+      "justificacion": "Las secreciones gastrointestinales vierten entre 20 y 30 g de sodio al día hacia la luz intestinal, que se suman a los 5-8 g ingeridos y deben reabsorberse casi en su totalidad.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "20-30 g",
+          "isCorrect": true,
+          "rationale": "Las secreciones gastrointestinales vierten entre 20 y 30 g de sodio al día hacia la luz intestinal, que se suman a los 5-8 g ingeridos y deben reabsorberse casi en su totalidad.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "0-60 g",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "2 g",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-052",
+      "questionId": "FISIO-GAS-052",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Evidencia evolutiva de la adaptabilidad a la dieta omnívora:",
+      "tema": "Digestión y absorción",
+      "referencia": "Guyton 14.ª ed., p. 824",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El borde en cepillo de los enterocitos posee disacaridasas y peptidasas diversas que permiten digerir simultáneamente fuentes animales y vegetales (el humano carece de celulasa).",
+      "justificacion": "El borde en cepillo de los enterocitos posee disacaridasas y peptidasas diversas que permiten digerir simultáneamente fuentes animales y vegetales (el humano carece de celulasa).",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Enzimas en las vellosidades intestinales",
+          "isCorrect": true,
+          "rationale": "El borde en cepillo de los enterocitos posee disacaridasas y peptidasas diversas que permiten digerir simultáneamente fuentes animales y vegetales (el humano carece de celulasa).",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Celulasa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Peptidasa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Secreción biliar",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-053",
+      "questionId": "FISIO-GAS-053",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Cuando se detiene el avance del contenido intestinal por un esfínter, ¿cuál es el efecto más probable que se produzca?",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 793",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Cuando un esfínter bloquea el avance del bolo, las ondas peristálticas solo pueden amasar y mezclar el contenido intestinal en lugar de propulsarlo.",
+      "justificacion": "Cuando un esfínter bloquea el avance del bolo, las ondas peristálticas solo pueden amasar y mezclar el contenido intestinal en lugar de propulsarlo.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Una mezcla homogénea",
+          "isCorrect": true,
+          "rationale": "Cuando un esfínter bloquea el avance del bolo, las ondas peristálticas solo pueden amasar y mezclar el contenido intestinal en lugar de propulsarlo.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Inhibición del esfínter",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-054",
+      "questionId": "FISIO-GAS-054",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "¿Cuál es la vida media de los enterocitos originados en las criptas de Lieberkühn?",
+      "question": "¿Cuál es la vida media de los enterocitos originados en las criptas de Lieberkühn?",
+      "tema": "Secreción intestinal",
+      "referencia": "Guyton 14.ª ed., p. 822",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "Las células epiteliales nacen por mitosis en las criptas de Lieberkühn, migran hacia la punta de las vellosidades y se descaman en un ciclo vital aproximado de 5 días.",
+      "justificacion": "Las células epiteliales nacen por mitosis en las criptas de Lieberkühn, migran hacia la punta de las vellosidades y se descaman en un ciclo vital aproximado de 5 días.",
+      "respuesta": {
+        "canonico": "Aproximadamente 5 días",
+        "acepta": [
+          "Aproximadamente 5 días",
+          "5 días",
+          "cinco días",
+          "aprox 5 días",
+          "3 a 5 días",
+          "5 dias"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-055",
+      "questionId": "FISIO-GAS-055",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Dónde se produce el bicarbonato y el agua del jugo pancreático?",
+      "tema": "Secreción pancreática",
+      "referencia": "Guyton 14.ª ed., p. 815",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Mientras los ácinos pancreáticos secretan las enzimas digestivas, las células epiteliales de los conductillos y conductos pancreáticos secretan el agua y los iones bicarbonato.",
+      "justificacion": "Mientras los ácinos pancreáticos secretan las enzimas digestivas, las células epiteliales de los conductillos y conductos pancreáticos secretan el agua y los iones bicarbonato.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Conductillos pancreáticos",
+          "isCorrect": true,
+          "rationale": "Mientras los ácinos pancreáticos secretan las enzimas digestivas, las células epiteliales de los conductillos y conductos pancreáticos secretan el agua y los iones bicarbonato.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Duodeno",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-056",
+      "questionId": "FISIO-GAS-056",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "El contenido de esta sustancia del quimo proveniente del estómago promueve la liberación de bicarbonato:",
+      "question": "El contenido de esta sustancia del quimo proveniente del estómago promueve la liberación de bicarbonato:",
+      "tema": "Secreción pancreática",
+      "referencia": "Guyton 14.ª ed., p. 816",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "El ácido clorhídrico del quimo reduce el pH duodenal por debajo de 4.5-5.0, estimulando la liberación de secretina y, por ende, la secreción de bicarbonato pancreático.",
+      "justificacion": "El ácido clorhídrico del quimo reduce el pH duodenal por debajo de 4.5-5.0, estimulando la liberación de secretina y, por ende, la secreción de bicarbonato pancreático.",
+      "respuesta": {
+        "canonico": "Ácido clorhídrico",
+        "acepta": [
+          "Ácido clorhídrico",
+          "Ácido clorhídrico (HCl / iones H+)",
+          "HCl",
+          "iones H+",
+          "H+",
+          "ácido",
+          "acidez",
+          "ácido gástrico"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-057",
+      "questionId": "FISIO-GAS-057",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Qué estímulo causa principalmente la secreción de bicarbonato?",
+      "tema": "Secreción pancreática",
+      "referencia": "Guyton 14.ª ed., p. 816",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La acidez en el duodeno dispara la liberación de secretina para secretar bicarbonato y neutralizar el quimo, mientras que las grasas estimulan principalmente CCK y enzimas.",
+      "justificacion": "La acidez en el duodeno dispara la liberación de secretina para secretar bicarbonato y neutralizar el quimo, mientras que las grasas estimulan principalmente CCK y enzimas.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Comida ácida",
+          "isCorrect": true,
+          "rationale": "La acidez en el duodeno dispara la liberación de secretina para secretar bicarbonato y neutralizar el quimo, mientras que las grasas estimulan principalmente CCK y enzimas.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Comida grasosa",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-058",
+      "questionId": "FISIO-GAS-058",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Qué efecto nervioso regula principalmente la secreción de saliva?",
+      "tema": "Secreción salival",
+      "referencia": "Guyton 14.ª ed., p. 810",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las glándulas salivales están controladas fundamentalmente por señales nerviosas parasimpáticas procedentes de los núcleos salivales superior e inferior del tronco encefálico.",
+      "justificacion": "Las glándulas salivales están controladas fundamentalmente por señales nerviosas parasimpáticas procedentes de los núcleos salivales superior e inferior del tronco encefálico.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Simpático",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Parasimpático",
+          "isCorrect": true,
+          "rationale": "Las glándulas salivales están controladas fundamentalmente por señales nerviosas parasimpáticas procedentes de los núcleos salivales superior e inferior del tronco encefálico.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-059",
+      "questionId": "FISIO-GAS-059",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Nervio que induce el proceso motor de la masticación:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 797",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La mayor parte de los músculos de la masticación están inervados por la rama motora del V par craneal (nervio trigémino).",
+      "justificacion": "La mayor parte de los músculos de la masticación están inervados por la rama motora del V par craneal (nervio trigémino).",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "V",
+          "isCorrect": true,
+          "rationale": "La mayor parte de los músculos de la masticación están inervados por la rama motora del V par craneal (nervio trigémino).",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "X",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "De Hering",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Formación reticular pontina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-060",
+      "questionId": "FISIO-GAS-060",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "A causa de un shock circulatorio las vellosidades intestinales tienden a necrosarse a causa de:",
+      "question": "A causa de un shock circulatorio las vellosidades intestinales tienden a necrosarse a causa de:",
+      "tema": "Circulación esplácnica",
+      "referencia": "Guyton 14.ª ed., p. 795",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "Por la disposición vascular en contracorriente de las vellosidades, gran parte del O2 difunde directamente de la arteriola a la vénula antes de llegar al extremo; en shock, el flujo lento agrava este cortocircuito y necrosa la punta de la vellosidad.",
+      "justificacion": "Por la disposición vascular en contracorriente de las vellosidades, gran parte del O2 difunde directamente de la arteriola a la vénula antes de llegar al extremo; en shock, el flujo lento agrava este cortocircuito y necrosa la punta de la vellosidad.",
+      "respuesta": {
+        "canonico": "Isquemia por mecanismo de flujo a contracorriente de oxígeno",
+        "acepta": [
+          "Isquemia por mecanismo de flujo a contracorriente de oxígeno",
+          "Isquemia por flujo a contracorriente",
+          "Isquemia",
+          "flujo a contracorriente de oxígeno",
+          "mecanismo a contracorriente",
+          "hipoxia"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-061",
+      "questionId": "FISIO-GAS-061",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Cantidad de sales biliares que se reabsorbe en el intestino (circulación enterohepática):",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Alrededor del 94% de las sales biliares se reabsorbe en el intestino delgado (especialmente por transporte activo en el íleon distal) y regresa al hígado por la sangre portal.",
+      "justificacion": "Alrededor del 94% de las sales biliares se reabsorbe en el intestino delgado (especialmente por transporte activo en el íleon distal) y regresa al hígado por la sangre portal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "6%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Más de 90%",
+          "isCorrect": true,
+          "rationale": "Alrededor del 94% de las sales biliares se reabsorbe en el intestino delgado (especialmente por transporte activo en el íleon distal) y regresa al hígado por la sangre portal.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "50%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "40%",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-062",
+      "questionId": "FISIO-GAS-062",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "La vesícula biliar tiene la capacidad de regular el contenido de la secreción biliar. ¿Qué molécula se encuentra en menor cantidad en la vesícula biliar comparada con la secreción hepática?",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Durante la concentración vesicular se reabsorben agua, Na+, Cl- y HCO3- (bicarbonato baja de ~28 a ~10 mEq/l), mientras se concentran colesterol, lecitina, bilirrubina y sales biliares.",
+      "justificacion": "Durante la concentración vesicular se reabsorben agua, Na+, Cl- y HCO3- (bicarbonato baja de ~28 a ~10 mEq/l), mientras se concentran colesterol, lecitina, bilirrubina y sales biliares.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Colesterol",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "HCO3",
+          "isCorrect": true,
+          "rationale": "Durante la concentración vesicular se reabsorben agua, Na+, Cl- y HCO3- (bicarbonato baja de ~28 a ~10 mEq/l), mientras se concentran colesterol, lecitina, bilirrubina y sales biliares.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Lecitina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Bilirrubina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-063",
+      "questionId": "FISIO-GAS-063",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Fenómeno de contracción muscular tónica que puede producirse independientemente de las ondas lentas del músculo liso:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 789",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La contracción tónica continua del músculo liso gastrointestinal puede mantenerse por la entrada continua de iones Ca2+ a través de vías no asociadas a cambios del potencial de membrana ni ondas lentas.",
+      "justificacion": "La contracción tónica continua del músculo liso gastrointestinal puede mantenerse por la entrada continua de iones Ca2+ a través de vías no asociadas a cambios del potencial de membrana ni ondas lentas.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Ondas lentas",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Canales Ca/Na",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Entrada de calcio",
+          "isCorrect": true,
+          "rationale": "La contracción tónica continua del músculo liso gastrointestinal puede mantenerse por la entrada continua de iones Ca2+ a través de vías no asociadas a cambios del potencial de membrana ni ondas lentas.",
+          "errorType": ""
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Potenciales en espiga",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "id": "FISIO-GAS-064",
+      "questionId": "FISIO-GAS-064",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Los efectos de la distensión del recto se propagan por el plexo mientérico al colon sigmoides y provocan:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 806",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El reflejo intrínseco de la defecación mediado por el plexo mientérico genera ondas peristálticas en colon descendente, sigmoides y recto que impulsan las heces hacia el ano.",
+      "justificacion": "El reflejo intrínseco de la defecación mediado por el plexo mientérico genera ondas peristálticas en colon descendente, sigmoides y recto que impulsan las heces hacia el ano.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Reflejo gastroileal",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Movimiento propulsivo de defecación",
+          "isCorrect": true,
+          "rationale": "El reflejo intrínseco de la defecación mediado por el plexo mientérico genera ondas peristálticas en colon descendente, sigmoides y recto que impulsan las heces hacia el ano.",
+          "errorType": ""
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-065",
+      "questionId": "FISIO-GAS-065",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "¿Qué sustancia/hormona provoca un aumento en el peristaltismo intestinal?",
+      "tema": "Regulación hormonal",
+      "referencia": "Guyton 14.ª ed., p. 790",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La serotonina actúa como neurotransmisor/mediador excitador del sistema nervioso entérico que estimula la motilidad y el peristaltismo intestinal.",
+      "justificacion": "La serotonina actúa como neurotransmisor/mediador excitador del sistema nervioso entérico que estimula la motilidad y el peristaltismo intestinal.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Serotonina",
+          "isCorrect": true,
+          "rationale": "La serotonina actúa como neurotransmisor/mediador excitador del sistema nervioso entérico que estimula la motilidad y el peristaltismo intestinal.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Secretina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-066",
+      "questionId": "FISIO-GAS-066",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Estos nervios proporcionan el mayor control en las glándulas salivales, glándulas esofágicas, estómago, páncreas y glándulas de Brunner:",
+      "tema": "Sistema nervioso entérico",
+      "referencia": "Guyton 14.ª ed., p. 808",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "La estimulación parasimpática (principalmente a través del nervio vago junto con el glosofaríngeo en la porción cefálica) ejerce el mayor estímulo secretor sobre estas glándulas del tubo digestivo superior.",
+      "justificacion": "La estimulación parasimpática (principalmente a través del nervio vago junto con el glosofaríngeo en la porción cefálica) ejerce el mayor estímulo secretor sobre estas glándulas del tubo digestivo superior.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Vago",
+          "isCorrect": true,
+          "rationale": "La estimulación parasimpática (principalmente a través del nervio vago junto con el glosofaríngeo en la porción cefálica) ejerce el mayor estímulo secretor sobre estas glándulas del tubo digestivo superior.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "De Hering",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Trigémino",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Hipogloso",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-067",
+      "questionId": "FISIO-GAS-067",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "En caso de una colecistectomía, ¿qué se va a ver afectado principalmente?",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Al perder el reservorio concentrador de bilis, disminuye la disponibilidad rápida de sales biliares tras comidas ricas en lípidos, afectando la emulsión, digestión y absorción de grasas.",
+      "justificacion": "Al perder el reservorio concentrador de bilis, disminuye la disponibilidad rápida de sales biliares tras comidas ricas en lípidos, afectando la emulsión, digestión y absorción de grasas.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Digestión y absorción de ácidos grasos",
+          "isCorrect": true,
+          "rationale": "Al perder el reservorio concentrador de bilis, disminuye la disponibilidad rápida de sales biliares tras comidas ricas en lípidos, afectando la emulsión, digestión y absorción de grasas.",
+          "errorType": ""
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Digestión de carbohidratos",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": "FISIO-GAS-068",
+      "questionId": "FISIO-GAS-068",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "Ejemplo de una conducta refleja en la que, al ser estimulada, la pared intestinal envía señales a los ganglios simpáticos prevertebrales, los cuales regulan la motilidad intestinal:",
+      "question": "Ejemplo de una conducta refleja en la que, al ser estimulada, la pared intestinal envía señales a los ganglios simpáticos prevertebrales, los cuales regulan la motilidad intestinal:",
+      "tema": "Regulación nerviosa y reflejos",
+      "referencia": "Guyton 14.ª ed., p. 790",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "Los reflejos largos que hacen sinapsis en los ganglios simpáticos prevertebrales incluyen el gastrocólico (induce evacuación del colon), el enterogástrico (inhibe vaciamiento gástrico) y el colicoileal (inhibe vaciamiento ileal).",
+      "justificacion": "Los reflejos largos que hacen sinapsis en los ganglios simpáticos prevertebrales incluyen el gastrocólico (induce evacuación del colon), el enterogástrico (inhibe vaciamiento gástrico) y el colicoileal (inhibe vaciamiento ileal).",
+      "respuesta": {
+        "canonico": "Reflejo gastrocólico",
+        "acepta": [
+          "Reflejo gastrocólico",
+          "Reflejo enterogástrico",
+          "Reflejo colicoileal",
+          "gastrocólico",
+          "enterogástrico",
+          "colicoileal",
+          "Reflejo gastrocólico (también reflejos enterogástrico y colicoileal)"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-069",
+      "questionId": "FISIO-GAS-069",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "De las características anatómicas del esfínter esofágico inferior debe inferirse que su función primaria es:",
+      "question": "De las características anatómicas del esfínter esofágico inferior debe inferirse que su función primaria es:",
+      "tema": "Motilidad gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 799",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "El tono constrictor constante del esfínter esofágico inferior (~30 mmHg) y su mecanismo valvular en la porción intraabdominal impiden que el ácido gástrico lesione la mucosa esofágica.",
+      "justificacion": "El tono constrictor constante del esfínter esofágico inferior (~30 mmHg) y su mecanismo valvular en la porción intraabdominal impiden que el ácido gástrico lesione la mucosa esofágica.",
+      "respuesta": {
+        "canonico": "Evitar el reflujo del contenido gástrico ácido hacia el esófago",
+        "acepta": [
+          "Evitar el reflujo del contenido gástrico ácido hacia el esófago",
+          "Evitar el reflujo",
+          "Evitar el reflujo gastroesofágico",
+          "Prevenir el reflujo",
+          "Prevenir el reflujo ácido",
+          "Impedir el reflujo"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-070",
+      "questionId": "FISIO-GAS-070",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "La liberación de esta hormona depende de la presencia de proteosas y peptonas, además es estimulada por la presencia de ácidos grasos de cadena larga:",
+      "question": "La liberación de esta hormona depende de la presencia de proteosas y peptonas, además es estimulada por la presencia de ácidos grasos de cadena larga:",
+      "tema": "Regulación hormonal",
+      "referencia": "Guyton 14.ª ed., p. 792",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "Las células I de la mucosa del duodeno y yeyuno liberan CCK principalmente en respuesta a productos de degradación de grasas (ácidos grasos y monoglicéridos) y proteínas (proteosas y peptonas).",
+      "justificacion": "Las células I de la mucosa del duodeno y yeyuno liberan CCK principalmente en respuesta a productos de degradación de grasas (ácidos grasos y monoglicéridos) y proteínas (proteosas y peptonas).",
+      "respuesta": {
+        "canonico": "Colecistocinina",
+        "acepta": [
+          "Colecistocinina",
+          "Colecistocinina (CCK)",
+          "CCK",
+          "colecistoquinina"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-071",
+      "questionId": "FISIO-GAS-071",
+      "type": "respuesta_corta",
+      "tipo": "respuesta_corta",
+      "prompt": "Las contracciones tónicas del músculo liso gastrointestinal dependen directamente de:",
+      "question": "Las contracciones tónicas del músculo liso gastrointestinal dependen directamente de:",
+      "tema": "Electrofisiología gastrointestinal",
+      "referencia": "Guyton 14.ª ed., p. 789",
+      "difficulty": "moderado",
+      "bloomLevel": "Recordar",
+      "hint": "",
+      "feedback": "Guyton describe tres mecanismos para la contracción tónica sostenida: espigas repetitivas continuas, despolarización parcial por hormonas/factores locales y entrada sostenida de Ca2+.",
+      "justificacion": "Guyton describe tres mecanismos para la contracción tónica sostenida: espigas repetitivas continuas, despolarización parcial por hormonas/factores locales y entrada sostenida de Ca2+.",
+      "respuesta": {
+        "canonico": "Potenciales en espiga repetidos o entrada continua de iones de calcio",
+        "acepta": [
+          "Potenciales en espiga repetidos y continuos, hormonas/factores locales o entrada continua de iones de calcio (Ca2+)",
+          "Potenciales en espiga continuos",
+          "Potenciales en espiga repetidos",
+          "Potenciales en espiga",
+          "Entrada continua de iones de calcio",
+          "Entrada continua de calcio",
+          "Calcio",
+          "Ca2+",
+          "iones de calcio"
+        ]
+      },
+      "answerOptions": []
+    },
+    {
+      "id": "FISIO-GAS-072",
+      "questionId": "FISIO-GAS-072",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Tiene efecto inhibidor sobre el músculo liso gastrointestinal:",
+      "tema": "Sistema nervioso entérico",
+      "referencia": "Guyton 14.ª ed., p. 790",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "El péptido intestinal vasoactivo (VIP), junto con el óxido nítrico y el ATP, es uno de los principales neurotransmisores inhibidores del sistema nervioso entérico.",
+      "justificacion": "El péptido intestinal vasoactivo (VIP), junto con el óxido nítrico y el ATP, es uno de los principales neurotransmisores inhibidores del sistema nervioso entérico.",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Dopamina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "VIP",
+          "isCorrect": true,
+          "rationale": "El péptido intestinal vasoactivo (VIP), junto con el óxido nítrico y el ATP, es uno de los principales neurotransmisores inhibidores del sistema nervioso entérico.",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Gastrina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "3",
+          "label": "D",
+          "text": "Serotonina",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "FISIO-GAS-073",
+      "questionId": "FISIO-GAS-073",
+      "type": "multiple-choice",
+      "tipo": "opcion_multiple",
+      "question": "Es una función de las sales biliares:",
+      "tema": "Secreción biliar",
+      "referencia": "Guyton 14.ª ed., p. 819",
+      "difficulty": "moderado",
+      "bloomLevel": "Comprender",
+      "hint": "",
+      "feedback": "Las sales biliares emulsionan las grasas fragmentándolas en gotículas diminutas (y lo logran reduciendo su tensión superficial, por lo que 'a' es el mecanismo físico de 'b').",
+      "justificacion": "Las sales biliares emulsionan las grasas fragmentándolas en gotículas diminutas (y lo logran reduciendo su tensión superficial, por lo que 'a' es el mecanismo físico de 'b').",
+      "answerOptions": [
+        {
+          "id": "0",
+          "label": "A",
+          "text": "Reducen la tensión superficial",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        },
+        {
+          "id": "1",
+          "label": "B",
+          "text": "Emulsión de grasas",
+          "isCorrect": true,
+          "rationale": "Las sales biliares emulsionan las grasas fragmentándolas en gotículas diminutas (y lo logran reduciendo su tensión superficial, por lo que 'a' es el mecanismo físico de 'b').",
+          "errorType": ""
+        },
+        {
+          "id": "2",
+          "label": "C",
+          "text": "Amortiguador de pH",
+          "isCorrect": false,
+          "rationale": "",
+          "errorType": "distractor"
+        }
+      ],
+      "correctAnswer": 1
+    }
+  ],
+  "total_questions": 73
+}

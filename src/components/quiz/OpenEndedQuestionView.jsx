@@ -155,7 +155,7 @@ export default function OpenEndedQuestionView({
   const candidateOptions = useMemo(() => {
     if (tipo !== 'relacion') return [];
     const pares = question?.respuesta?.pares || [];
-    const canons = pares.map(p => p.canonico);
+    const canons = Array.from(new Set(pares.map(p => p.canonico).filter(Boolean)));
     return shuffleArray(canons);
   }, [question, tipo, shuffleArray]);
 
