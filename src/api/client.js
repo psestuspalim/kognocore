@@ -310,16 +310,30 @@ const queuePendingDelete = (entityName, id) => {
   savePendingDeletes(pending);
 };
 
+const belongsToUser = (item, user) => {
+  if (!item || !user) return false;
+  const itemLearner = item.learner_id ? String(item.learner_id).trim() : '';
+  const userLearner = user.learner_id ? String(user.learner_id).trim() : '';
+  const itemEmail = String(item.user_email || '').trim().toLowerCase();
+  const userEmail = String(user.email || '').trim().toLowerCase();
+  if (itemLearner && userLearner) return itemLearner === userLearner;
+  if (itemEmail && userEmail) return itemEmail === userEmail;
+  return false;
+};
+
 const flushPendingSync = async (entityName) => {
   const config = REMOTE_ENTITIES[entityName];
   if (!config?.offline) return;
+
+  const viewer = await mockClient.auth.me().catch(() => null);
+  if (!viewer) return;
 
   const items = getItems(entityName);
   let itemsChanged = false;
   const nextItems = [];
 
   for (const item of items) {
-    if (item?._sync_status !== 'pending') {
+    if (item?._sync_status !== 'pending' || !belongsToUser(item, viewer)) {
       nextItems.push(item);
       continue;
     }
@@ -633,14 +647,21 @@ const mockClient = {
           }
 
           if (entityName === 'QuizAttempt') {
+            const viewer = await mockClient.auth.me().catch(() => null);
             const local = getItems('QuizAttempt');
             try {
               const remote = await fetchRemoteAttempts();
-              const merged = mergeById(remote, local);
-              saveItems('QuizAttempt', merged);
+              if (viewer?.is_admin || viewer?.role === 'admin') {
+                return sortByField(remote, orderBy);
+              }
+              const ownLocal = viewer ? local.filter(item => belongsToUser(item, viewer)) : local;
+              const merged = mergeById(remote, ownLocal);
+              const othersPending = local.filter(item => item?._sync_status === 'pending' && viewer && !belongsToUser(item, viewer));
+              saveItems('QuizAttempt', [...merged, ...othersPending]);
               return sortByField(merged, orderBy);
             } catch (_err) {
-              return sortByField(local, orderBy);
+              const ownLocal = viewer && !(viewer.is_admin || viewer.role === 'admin') ? local.filter(item => belongsToUser(item, viewer)) : local;
+              return sortByField(ownLocal, orderBy);
             }
           }
 

@@ -90,6 +90,15 @@ export async function POST(req) {
     const effectiveLearnerId = authorization.actor.learnerId || attempt.learner_id || (authorization.actor.user?.id ? `user_${authorization.actor.user.id}` : null)
     if (authorization.actor.kind === 'student' && !authorization.actor.student && (String(effectiveLearnerId).startsWith('user_') || attempt.user_email?.endsWith('@students.kognocore.local'))) return Response.json({ error: 'Acceso denegado.' }, { status: 403 })
     if (authorization.actor.student) {
+      const payloadLearner = attempt.learner_id ? String(attempt.learner_id).trim() : ''
+      const payloadEmail = attempt.user_email ? String(attempt.user_email).trim().toLowerCase() : ''
+      const actorEmail = String(authorization.actor.student.email || '').trim().toLowerCase()
+      if (
+        (payloadLearner && payloadLearner !== String(authorization.actor.learnerId)) ||
+        (payloadEmail && actorEmail && payloadEmail !== actorEmail)
+      ) {
+        return Response.json({ error: 'Este intento pertenece a otro estudiante.' }, { status: 403 })
+      }
       const { data: quiz, error } = await supabase.from('quizzes').select('payload').eq('id', attempt.quiz_id).maybeSingle()
       if (error) return Response.json({ error: 'No se pudo validar el cuestionario.' }, { status: 500 })
       const courseId = quiz?.payload?.course_id

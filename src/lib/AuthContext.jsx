@@ -199,7 +199,7 @@ export const AuthProvider = ({ children }) => {
 
       localLoginUnavailable = response.status === 404 || response.status === 503;
       if (!localLoginUnavailable) {
-        throw new Error(data.error || 'Usuario o contraseña incorrectos');
+        throw new Error(data.error || 'Usuario o contraseÃ±a incorrectos');
       }
     } catch (error) {
       if (!localLoginUnavailable && error instanceof Error && error.message !== 'Failed to fetch') {
@@ -215,22 +215,23 @@ export const AuthProvider = ({ children }) => {
         email: normalizedUsername.toLowerCase(),
         password
       });
-      if (error) throw new Error('Usuario o contraseña incorrectos');
+      if (error) throw new Error('Usuario o contraseÃ±a incorrectos');
 
       const accepted = await applySupabaseSession(data.session);
       if (!accepted) throw new Error('Esta cuenta no tiene acceso administrativo.');
       return true;
     }
 
-    throw new Error('El acceso administrativo no está configurado en el servidor.');
+    throw new Error('El acceso administrativo no estÃ¡ configurado en el servidor.');
   };
 
   const loginStudent = async (username, password) => {
     const normalized = username.trim().toLowerCase();
-    if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(normalized)) throw new Error('Usuario o contraseña incorrectos.');
+    if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(normalized)) throw new Error('Usuario o contraseÃ±a incorrectos.');
     const { data, error } = await supabase.auth.signInWithPassword({ email: normalized + '@students.kognocore.local', password });
-    if (error) throw new Error('Usuario o contraseña incorrectos, o cuenta suspendida.');
+    if (error) throw new Error('Usuario o contraseÃ±a incorrectos, o cuenta suspendida.');
     localStorage.removeItem('kc_admin_token');
+    localStorage.removeItem('kc_token');
     const accepted = await applySupabaseSession(data.session);
     if (!accepted) {
       await supabase.auth.signOut();

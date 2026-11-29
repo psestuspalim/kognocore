@@ -66,8 +66,13 @@ const Login = () => {
 
         if (!resolved.token) throw new Error('INVALID_CODE');
 
-        localStorage.setItem('kc_token', resolved.token);
+        localStorage.removeItem('kc_admin_token');
         localStorage.removeItem('app_mock_token');
+        try {
+            const { supabase } = await import('@/lib/supabase');
+            await supabase.auth.signOut();
+        } catch (_err) { /* ignore signOut errors during code login */ }
+        localStorage.setItem('kc_token', resolved.token);
 
         try {
             const existing = await client.entities.CourseEnrollment.filter({
